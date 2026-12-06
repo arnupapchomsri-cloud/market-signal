@@ -1,6 +1,6 @@
 {
-  "generated_at_utc": "2026-12-05T13:57:13+00:00",
-  "methodology": "SET100 watchlist (~99 Thai stocks, .BK Yahoo Finance tickers). EMA20/EMA50 = % price is above/below the 20- and 50-day exponential moving average. TP/SL reference = 52-week high/low of daily closes. R:R = remaining upside % to 52w high divided by remaining downside % to 52w low. Status is mechanical: UPTREND if price is above both EMAs, DOWNTREND if below both, otherwise SIDEWAYS / MIXED. Ticker list compiled from public sources and may not match the official SET100 rebalance 100% at all times. Educational use only, not investment advice.",
+  "generated_at_utc": "2026-12-06T07:08:06+00:00",
+  "methodology": "SET100 watchlist (~99 Thai stocks, Yahoo .BK tickers). EMA20/EMA50 = % price is above/below the 20- and 50-day exponential moving average. TP/SL reference = 52-week high/low of daily closes. R:R = remaining upside % to 52w high divided by remaining downside % to 52w low. Status is mechanical: UPTREND if price is above both EMAs, DOWNTREND if below both, otherwise SIDEWAYS / MIXED. Ticker list compiled from public sources and may not match the official SET100 rebalance 100%% at all times. Educational use only, not investment advice.",
   "signals": {
     "ADVANC": {
       "ticker": "ADVANC.BK",
@@ -158,7 +158,7 @@
     },
     "BDMS": {
       "ticker": "BDMS.BK",
-      "label": "Bangkok Dusit Medical Services",
+      "label": "Bangkok Dusit Medical",
       "price": 20.75,
       "chg1d_pct": 0.97,
       "ema20_pct": 1.33,
@@ -578,7 +578,7 @@
     },
     "M": {
       "ticker": "M.BK",
-      "label": "MK Restaurant Group",
+      "label": "MK Restaurant",
       "price": 20.2,
       "chg1d_pct": 1.76,
       "ema20_pct": 1.64,
@@ -620,7 +620,7 @@
     },
     "PTTEP": {
       "ticker": "PTTEP.BK",
-      "label": "PTT Exploration and Production",
+      "label": "PTT Exploration & Production",
       "price": 142.5,
       "chg1d_pct": -0.7,
       "ema20_pct": -1.52,
@@ -704,7 +704,7 @@
     },
     "SCC": {
       "ticker": "SCC.BK",
-      "label": "Siam Cement Group",
+      "label": "Siam Cement",
       "price": 237.0,
       "chg1d_pct": 0.0,
       "ema20_pct": -0.14,
@@ -732,7 +732,7 @@
     },
     "STA": {
       "ticker": "STA.BK",
-      "label": "Sri Trang Agro-Industry",
+      "label": "Sri Trang Agro",
       "price": 18.15,
       "chg1d_pct": -1.36,
       "ema20_pct": -2.0,
@@ -774,7 +774,7 @@
     },
     "THAI": {
       "ticker": "THAI.BK",
-      "label": "Thai Airways International",
+      "label": "Thai Airways",
       "price": 4.96,
       "chg1d_pct": -0.8,
       "ema20_pct": -2.41,
@@ -835,7 +835,7 @@
     },
     "TISCO": {
       "ticker": "TISCO.BK",
-      "label": "Tisco Financial Group",
+      "label": "Tisco Financial",
       "price": 126.0,
       "chg1d_pct": 0.0,
       "ema20_pct": 0.19,
@@ -961,7 +961,7 @@
     },
     "BEM": {
       "ticker": "BEM.BK",
-      "label": "Bangkok Expressway and Metro",
+      "label": "Bangkok Expressway & Metro",
       "price": 6.84,
       "chg1d_pct": 1.18,
       "ema20_pct": 3.85,
@@ -1031,7 +1031,7 @@
     },
     "TU": {
       "ticker": "TU.BK",
-      "label": "Thai Union Group",
+      "label": "Thai Union",
       "price": 14.1,
       "chg1d_pct": 2.55,
       "ema20_pct": 6.51,
@@ -1059,7 +1059,7 @@
     },
     "WHAUP": {
       "ticker": "WHAUP.BK",
-      "label": "WHA Utilities and Power",
+      "label": "WHA Utilities & Power",
       "price": 6.42,
       "chg1d_pct": -1.23,
       "ema20_pct": -3.4,
@@ -1101,7 +1101,7 @@
     },
     "TOA": {
       "ticker": "TOA.BK",
-      "label": "TOA Paint (Thailand)",
+      "label": "TOA Paint",
       "price": 15.5,
       "chg1d_pct": 0.65,
       "ema20_pct": 1.69,
@@ -1171,7 +1171,7 @@
     },
     "BAM": {
       "ticker": "BAM.BK",
-      "label": "Bangkok Commercial Asset Management",
+      "label": "Bangkok Commercial Asset Mgmt",
       "price": 6.22,
       "chg1d_pct": -0.32,
       "ema20_pct": -0.95,
@@ -1199,7 +1199,7 @@
     },
     "CRC": {
       "ticker": "CRC.BK",
-      "label": "Central Retail Corporation",
+      "label": "Central Retail",
       "price": 31.1,
       "chg1d_pct": -5.18,
       "ema20_pct": -3.73,
@@ -1213,7 +1213,7 @@
     },
     "STGT": {
       "ticker": "STGT.BK",
-      "label": "Sri Trang Gloves (Thailand)",
+      "label": "Sri Trang Gloves",
       "price": 8.82,
       "chg1d_pct": -0.23,
       "ema20_pct": -2.08,
@@ -1241,7 +1241,7 @@
     },
     "OR": {
       "ticker": "OR.BK",
-      "label": "PTT Oil and Retail Business",
+      "label": "PTT Oil and Retail",
       "price": 12.45,
       "chg1d_pct": 0.0,
       "ema20_pct": 0.32,
@@ -1311,7 +1311,7 @@
     },
     "MOSHI": {
       "ticker": "MOSHI.BK",
-      "label": "Moshi Moshi Retail Corporation",
+      "label": "Moshi Moshi Retail",
       "price": 34.8,
       "chg1d_pct": 0.0,
       "ema20_pct": -0.53,

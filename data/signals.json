@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-05T13:56:55+00:00",
+  "generated_at_utc": "2026-12-06T07:07:34+00:00",
   "methodology": "EMA20/EMA50 = % price is above/below the 20- and 50-day exponential moving average. TP/SL reference = 52-week high/low of daily closes. R:R = remaining upside % to 52w high divided by remaining downside % to 52w low. Status is mechanical: UPTREND if price is above both EMAs, DOWNTREND if below both, otherwise SIDEWAYS / MIXED. Educational use only, not investment advice.",
   "signals": {
     "XLE": {
@@ -98,6 +98,34 @@
       "up_pct_to_high": 0.1,
       "down_pct_to_low": 17.3,
       "rr": 0.0,
+      "status": "UPTREND"
+    },
+    "XLC": {
+      "ticker": "XLC",
+      "label": "Communication Services Select SPDR",
+      "price": 108.03,
+      "chg1d_pct": -0.55,
+      "ema20_pct": 0.97,
+      "ema50_pct": 0.41,
+      "high_52w": 120.08,
+      "low_52w": 99.9,
+      "up_pct_to_high": 11.2,
+      "down_pct_to_low": 7.5,
+      "rr": 1.48,
+      "status": "UPTREND"
+    },
+    "XLRE": {
+      "ticker": "XLRE",
+      "label": "Real Estate Select Sector SPDR",
+      "price": 44.36,
+      "chg1d_pct": 1.07,
+      "ema20_pct": 1.57,
+      "ema50_pct": 2.24,
+      "high_52w": 46.01,
+      "low_52w": 40.01,
+      "up_pct_to_high": 3.7,
+      "down_pct_to_low": 9.8,
+      "rr": 0.38,
       "status": "UPTREND"
     },
     "SOXX": {
@@ -217,6 +245,21 @@
       "label": "CSI 300 Index (China)",
       "error": "insufficient_data"
     },
+    "SET": {
+      "ticker": "^SET.BK",
+      "label": "SET Index (Thailand)",
+      "error": "insufficient_data"
+    },
+    "VNI": {
+      "ticker": "^VNINDEX.VN",
+      "label": "VN-Index (Vietnam)",
+      "error": "insufficient_data"
+    },
+    "PSEI": {
+      "ticker": "PSEI.PS",
+      "label": "Philippine Stock Exchange Index",
+      "error": "insufficient_data"
+    },
     "GOLD": {
       "ticker": "GLD",
       "label": "SPDR Gold Shares ETF",
@@ -230,91 +273,6 @@
       "down_pct_to_low": 6.9,
       "rr": 6.2,
       "status": "SIDEWAYS / MIXED"
-    },
-    "BTCUSD": {
-      "ticker": "BTC-USD",
-      "label": "Bitcoin / USD",
-      "price": 42398.5781,
-      "chg1d_pct": -6.53,
-      "ema20_pct": -27.53,
-      "ema50_pct": -36.16,
-      "high_52w": 96929.3281,
-      "low_52w": 42398.5781,
-      "up_pct_to_high": 128.6,
-      "down_pct_to_low": 0.0,
-      "rr": null,
-      "status": "DOWNTREND"
-    },
-    "ETHUSD": {
-      "ticker": "ETH-USD",
-      "label": "Ethereum / USD",
-      "price": 1300.65,
-      "chg1d_pct": -7.91,
-      "ema20_pct": -22.38,
-      "ema50_pct": -32.45,
-      "high_52w": 3354.7227,
-      "low_52w": 1300.65,
-      "up_pct_to_high": 157.9,
-      "down_pct_to_low": 0.0,
-      "rr": null,
-      "status": "DOWNTREND"
-    },
-    "ESPO": {
-      "ticker": "ESPO",
-      "label": "VanEck Video Gaming & eSports ETF",
-      "price": 101.91,
-      "chg1d_pct": 0.63,
-      "ema20_pct": 0.24,
-      "ema50_pct": 1.6,
-      "high_52w": 109.35,
-      "low_52w": 85.25,
-      "up_pct_to_high": 7.3,
-      "down_pct_to_low": 16.3,
-      "rr": 0.45,
-      "status": "UPTREND"
-    },
-    "PSEI": {
-      "ticker": "PSEI.PS",
-      "label": "Philippine Stock Exchange Index",
-      "error": "insufficient_data"
-    },
-    "SET": {
-      "ticker": "^SET.BK",
-      "label": "SET Index (Thailand)",
-      "error": "insufficient_data"
-    },
-    "VNI": {
-      "ticker": "^VNINDEX.VN",
-      "label": "VN-Index (Vietnam)",
-      "error": "insufficient_data"
-    },
-    "XLC": {
-      "ticker": "XLC",
-      "label": "Communication Services Select Sector SPDR",
-      "price": 108.03,
-      "chg1d_pct": -0.55,
-      "ema20_pct": 0.97,
-      "ema50_pct": 0.41,
-      "high_52w": 120.08,
-      "low_52w": 99.9,
-      "up_pct_to_high": 11.2,
-      "down_pct_to_low": 7.5,
-      "rr": 1.48,
-      "status": "UPTREND"
-    },
-    "XLRE": {
-      "ticker": "XLRE",
-      "label": "Real Estate Select Sector SPDR",
-      "price": 44.36,
-      "chg1d_pct": 1.07,
-      "ema20_pct": 1.57,
-      "ema50_pct": 2.24,
-      "high_52w": 46.01,
-      "low_52w": 40.01,
-      "up_pct_to_high": 3.7,
-      "down_pct_to_low": 9.8,
-      "rr": 0.38,
-      "status": "UPTREND"
     },
     "WTI": {
       "ticker": "CL=F",
@@ -399,6 +357,48 @@
       "down_pct_to_low": 2.2,
       "rr": 3.63,
       "status": "DOWNTREND"
+    },
+    "BTCUSD": {
+      "ticker": "BTC-USD",
+      "label": "Bitcoin / USD",
+      "price": 43517.5117,
+      "chg1d_pct": -4.06,
+      "ema20_pct": -25.75,
+      "ema50_pct": -34.52,
+      "high_52w": 96929.3281,
+      "low_52w": 43517.5117,
+      "up_pct_to_high": 122.7,
+      "down_pct_to_low": 0.0,
+      "rr": null,
+      "status": "DOWNTREND"
+    },
+    "ETHUSD": {
+      "ticker": "ETH-USD",
+      "label": "Ethereum / USD",
+      "price": 1387.8,
+      "chg1d_pct": -1.74,
+      "ema20_pct": -17.59,
+      "ema50_pct": -28.05,
+      "high_52w": 3354.7227,
+      "low_52w": 1387.8,
+      "up_pct_to_high": 141.7,
+      "down_pct_to_low": 0.0,
+      "rr": null,
+      "status": "DOWNTREND"
+    },
+    "ESPO": {
+      "ticker": "ESPO",
+      "label": "VanEck Video Gaming & eSports ETF",
+      "price": 101.91,
+      "chg1d_pct": 0.63,
+      "ema20_pct": 0.24,
+      "ema50_pct": 1.6,
+      "high_52w": 109.35,
+      "low_52w": 85.25,
+      "up_pct_to_high": 7.3,
+      "down_pct_to_low": 16.3,
+      "rr": 0.45,
+      "status": "UPTREND"
     }
   }
 }
