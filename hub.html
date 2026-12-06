@@ -24,9 +24,9 @@
   iframe.active{display:block;}
 
   /* ── Native tabs (own data, not iframes) ── */
-  #panel-signals,#panel-etf,#panel-rrg,#panel-bt,#panel-cot{position:absolute;top:0;left:0;width:100%;height:100%;overflow-y:auto;
+  #panel-overview,#panel-signals,#panel-etf,#panel-rrg,#panel-bt,#panel-cot{position:absolute;top:0;left:0;width:100%;height:100%;overflow-y:auto;
     background:#fff;display:none;padding:20px 24px 56px;box-sizing:border-box;}
-  #panel-signals.active,#panel-etf.active,#panel-rrg.active,#panel-bt.active,#panel-cot.active{display:block;}
+  #panel-overview.active,#panel-signals.active,#panel-etf.active,#panel-rrg.active,#panel-bt.active,#panel-cot.active{display:block;}
   .sig-wrap{max-width:1240px;margin:0 auto;}
   .sig-head{margin-bottom:14px;}
   .sig-head h1{font-size:20px;margin:0 0 4px;color:var(--ink);}
@@ -98,6 +98,26 @@
   .sg-sum div.on{border-color:var(--scb-d);}
   .sg-tbl td.rd{text-align:left;font-size:11.5px;color:#444;font-family:inherit;max-width:380px;}
   .sg-tbl td,.sg-tbl th{white-space:nowrap;} .sg-tbl td.rd{white-space:normal;}
+  .ov-head{background:linear-gradient(135deg,#f5effd,#eef7fd);border:1px solid #d9c9f0;border-radius:12px;padding:14px 18px;font-size:14px;line-height:1.8;max-width:1000px;}
+  .ov-head b{color:var(--scb-d);}
+  .ov-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(440px,1fr));gap:14px;margin-top:14px;}
+  .ov-card{background:#fff;border:1px solid #e5def2;border-radius:12px;padding:14px 18px;}
+  .ov-card h2{font-size:14.5px;margin:0 0 4px;color:var(--ink);} .ov-card h3{font-size:12.5px;margin:6px 0;color:#555;}
+  .ov-sub{font-size:11.5px;color:#777;line-height:1.6;margin:0 0 8px;}
+  .ov-bar{display:flex;align-items:center;gap:8px;margin:5px 0;font-size:12px;cursor:pointer;border-radius:6px;padding:2px 4px;}
+  .ov-bar:hover{background:#faf7ff;}
+  .ov-bar .nm{width:170px;flex:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .ov-bar .tr{flex:1;height:14px;background:#eee;border-radius:7px;overflow:hidden;display:flex;}
+  .ov-bar .v{width:54px;text-align:right;font-weight:700;flex:none;}
+  .ov-bar .tx{width:96px;font-size:11px;color:#666;flex:none;}
+  .ov-two{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+  .ov-it{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12.5px;padding:3px 0;border-bottom:1px solid #f0f0f0;}
+  .ov-it span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:150px;}
+  .ov-guide div{font-size:12.5px;line-height:1.9;} .ov-guide b{color:var(--scb-d);}
+  .rrg-sw{display:flex;gap:8px;margin-bottom:12px;}
+  .rrg-sw button{border:1px solid #d9c9f0;background:#fff;color:var(--scb-d);border-radius:8px;padding:7px 16px;font-size:13px;font-weight:700;cursor:pointer;}
+  .rrg-sw button.on{background:var(--scb-d);color:#fff;border-color:var(--scb-d);}
+  @media(max-width:560px){.ov-grid{grid-template-columns:1fr}.ov-two{grid-template-columns:1fr}.ov-bar .nm{width:110px}.ov-bar .tx{display:none}}
   .pos{color:#047857;font-weight:700;} .neg{color:#dc2626;font-weight:700;}
   .sig-loading,.sig-error{color:#888;font-size:13px;padding:20px 0;}
 </style>
@@ -105,10 +125,11 @@
 <body>
   <div class="site-nav-wrap">
     <nav class="site-nav">
-      <a data-target="panel-signals" class="active">Market Signals</a>
+      <a data-target="panel-overview" class="active">ภาพรวม</a>
+      <a data-target="panel-signals">Market Signals</a>
       <a data-target="panel-etf">Performance</a>
       <a data-target="panel-rrg">RRG</a>
-      <a data-target="panel-bt">RRG Backtest</a>
+      <a data-target="panel-bt" style="display:none">RRG Backtest</a>
       <a data-target="panel-cot">COT</a>
       <a data-target="frame-longterm">Long-term Markets</a>
     </nav>
@@ -116,7 +137,49 @@
   <div class="frame-wrap">
     <iframe id="frame-longterm" data-src="https://pippono9g-cloud.github.io/longterm-markets-chart/" title="Long-term Markets"></iframe>
 
-    <div id="panel-signals" class="active">
+    <div id="panel-overview" class="active">
+      <div class="sig-wrap">
+        <div class="sig-head">
+          <h1>ภาพรวมตลาด</h1>
+          <p id="ov-updated">กำลังโหลด...</p>
+        </div>
+        <div id="ov-headline" class="ov-head"></div>
+        <div class="ov-grid">
+          <div class="ov-card">
+            <h2>ความกว้างของตลาด: กี่ % ของหลักทรัพย์อยู่เหนือ EMA50</h2>
+            <p class="ov-sub">ยิ่งสูง แปลว่าแนวโน้มขึ้นกระจายไปทั่ว ไม่ใช่แค่ไม่กี่ตัวลากตลาด · กดแถวเพื่อดูรายตัวในแท็บ Market Signals</p>
+            <div id="ov-breadth"></div>
+          </div>
+          <div class="ov-card">
+            <h2>เด่น / ด้อย ใน 1 เดือน</h2>
+            <div class="rrg-ctl" style="margin:4px 0 8px"><span id="ov-kind"></span></div>
+            <div class="ov-two"><div><h3>เด่นสุด</h3><div id="ov-top"></div></div><div><h3>ด้อยสุด</h3><div id="ov-bot"></div></div></div>
+          </div>
+          <div class="ov-card">
+            <h2>RRG: ใครกำลังนำ ใครกำลังตาม (เทียบ ACWI หรือ SET Index)</h2>
+            <p class="ov-sub">Leading = แรงกว่าตลาดและกำลังแรงขึ้น · Weakening = ยังแรงแต่เริ่มชะลอ · Improving = ยังอ่อนแต่กำลังดีขึ้น · Lagging = อ่อนกว่าตลาดและยังแย่ลง · กดเพื่อไปแท็บ RRG</p>
+            <div id="ov-rrg"></div>
+          </div>
+          <div class="ov-card">
+            <h2>COT: สถานะผู้เล่นในตลาดฟิวเจอร์ส</h2>
+            <div id="ov-cot"></div>
+          </div>
+        </div>
+        <div class="ov-card" style="margin-top:14px;max-width:1000px">
+          <h2>แต่ละแท็บใช้ทำอะไร</h2>
+          <div class="ov-guide">
+            <div><b>Market Signals</b> สภาพแนวโน้มรายตัว (ขาขึ้น/พักตัว/ขาลง) ของทุกหลักทรัพย์ รวมหุ้นไทย</div>
+            <div><b>Performance</b> ผลตอบแทน 1D ถึง 1Y ของทุกกลุ่ม เรียงลำดับได้</div>
+            <div><b>RRG</b> ใครแรงกว่าตลาดและกำลังหมุนไปทางไหน (มี Backtest อยู่ในหน้าเดียวกัน)</div>
+            <div><b>COT</b> ใครถือสถานะสุดโต่งในฟิวเจอร์ส พร้อมรายงานพิมพ์เป็น PDF</div>
+            <div><b>Long-term Markets</b> กราฟระยะยาวของตลาดต่างๆ</div>
+          </div>
+          <p class="ov-sub" style="margin-top:8px">ทุกป้ายและสรุปบนหน้านี้สร้างอัตโนมัติจากกฎคงที่ บอกสภาพปัจจุบัน ไม่ใช่การพยากรณ์ และไม่ใช่คำแนะนำการลงทุน</p>
+        </div>
+      </div>
+    </div>
+
+    <div id="panel-signals">
       <div class="sig-wrap">
         <div class="sig-head">
           <h1>Market Signals - สภาพแนวโน้มของทุกหลักทรัพย์</h1>
@@ -152,6 +215,7 @@
 
     <div id="panel-rrg">
       <div class="sig-wrap">
+      <div class="rrg-sw"><button data-go="panel-rrg" class="on">แผนภาพ RRG</button><button data-go="panel-bt">Backtest: quadrant ไหนพยากรณ์ได้</button></div>
         <div class="sig-head">
           <h1>RRG - Relative Rotation Graph</h1>
           <p id="rrg-note">กำลังโหลด...</p>
@@ -195,6 +259,7 @@
     </div>
     <div id="panel-bt">
       <div class="sig-wrap">
+      <div class="rrg-sw"><button data-go="panel-rrg">แผนภาพ RRG</button><button data-go="panel-bt" class="on">Backtest: quadrant ไหนพยากรณ์ได้</button></div>
         <div class="sig-head">
           <h1>RRG Backtest - quadrant ไหนพยากรณ์ได้</h1>
           <p id="bt-note">กำลังโหลด...</p>
@@ -232,18 +297,24 @@
   var BT_URL      = 'https://arnupapchomsri-cloud.github.io/market-signal/data/rrg_backtest.json';
   var ETF_URL     = 'https://arnupapchomsri-cloud.github.io/market-signal/data/etf_perf.json';
 
+  var _jc = {};
+  function getJ(url){ return _jc[url] || (_jc[url] = fetch(url, {cache: 'no-store'}).then(function(r){ if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })); }
+  function goTab(id){ var a = document.querySelector('.site-nav a[data-target="' + id + '"]'); if (a) a.click(); }
+
   // Each panel loads its data the first time its tab is opened.
   document.querySelectorAll('.site-nav a').forEach(function(link){
     link.addEventListener('click', function(){
       var targetId = link.getAttribute('data-target');
       document.querySelectorAll('.site-nav a').forEach(function(a){ a.classList.remove('active'); });
       link.classList.add('active');
-      document.querySelectorAll('iframe, #panel-signals, #panel-etf, #panel-rrg, #panel-bt, #panel-cot').forEach(function(f){ f.classList.remove('active'); });
+      if (targetId === 'panel-bt') document.querySelector('.site-nav a[data-target="panel-rrg"]').classList.add('active');
+      document.querySelectorAll('iframe, #panel-overview, #panel-signals, #panel-etf, #panel-rrg, #panel-bt, #panel-cot').forEach(function(f){ f.classList.remove('active'); });
       var frame = document.getElementById(targetId);
       if (frame.tagName === 'IFRAME' && !frame.getAttribute('src') && frame.getAttribute('data-src')) {
         frame.setAttribute('src', frame.getAttribute('data-src'));
       }
       frame.classList.add('active');
+      if (targetId === 'panel-overview' && !window._ovLoaded) { window._ovLoaded = true; loadOverview(); }
       if (targetId === 'panel-signals' && !window._sigLoaded) {
         window._sigLoaded = true;
         loadSignals();
@@ -361,8 +432,7 @@
     });
   }
   function loadSignals(){
-    fetch(SIGNALS_URL, {cache: 'no-store'})
-      .then(function(r){ if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+    getJ(SIGNALS_URL)
       .then(function(d){
         if (!d.groups) d.groups = {'Watchlist': d.signals || {}};   // old data file
         _sg = d;
@@ -860,9 +930,85 @@
       });
   }
 
-  // First tab is Market Signals: load it right away.
-  window._sigLoaded = true;
-  loadSignals(SIGNALS_URL, 'sig-methodology', 'sig-updated', 'sig-body');
+
+  // ── Overview ──
+  var _ovKind = 'etf';
+  var OV_ETF_GROUPS = ['Sector & Key ETFs','US Broad ETFs','Country ETFs','Thematic ETFs','Bond/Commodity/Crypto ETFs','Major Indices'];
+  function ovUnique(sg, pick){
+    var seen = {}, rows = [];
+    Object.keys(sg.groups).forEach(function(g){
+      if (g === 'Watchlist') return;
+      if (pick && !pick(g)) return;
+      Object.keys(sg.groups[g]).forEach(function(k){
+        var r = sg.groups[g][k]; if (r.error) return; var id = r.ticker || k;
+        if (seen[id]) return; seen[id] = 1; var o = Object.assign({}, r); o._k = k; o._g = g; rows.push(o);
+      });
+    });
+    return rows;
+  }
+  function ovBreadthText(p){ return p >= 70 ? 'แข็งแรงทั่วถึง' : (p >= 50 ? 'ค่อนข้างดี' : (p >= 30 ? 'อ่อน/ปนกัน' : 'อ่อนแรงทั่วไป')); }
+  function ovBreadthCol(p){ return p >= 70 ? '#16a34a' : (p >= 50 ? '#84cc16' : (p >= 30 ? '#f59e0b' : '#dc2626')); }
+  function ovTopBot(sg){
+    var rows = ovUnique(sg, function(g){ return _ovKind === 'etf' ? OV_ETF_GROUPS.indexOf(g) >= 0 : (_ovKind === 'stock' ? OV_ETF_GROUPS.indexOf(g) < 0 : true); })
+      .filter(function(r){ return r.chg1m_pct != null; }).sort(function(a, b){ return b.chg1m_pct - a.chg1m_pct; });
+    var item = function(r){ return '<div class="ov-it"><span title="' + esc(r.label || '') + '"><b>' + esc(r._k) + '</b> <span style="color:#888;font-size:11px">' + esc((r.label || '').slice(0, 22)) + '</span></span><span class="' + (r.chg1m_pct >= 0 ? 'pos' : 'neg') + '">' + (r.chg1m_pct >= 0 ? '+' : '') + r.chg1m_pct.toFixed(1) + '%</span></div>'; };
+    document.getElementById('ov-top').innerHTML = rows.slice(0, 8).map(item).join('') || '-';
+    document.getElementById('ov-bot').innerHTML = rows.slice(-8).reverse().map(item).join('') || '-';
+    document.getElementById('ov-kind').innerHTML = [['etf','ETF / ดัชนี'],['stock','หุ้นรายตัว'],['all','ทั้งหมด']].map(function(k){
+      return '<button class="mini ' + (_ovKind === k[0] ? 'on' : '') + '" data-k="' + k[0] + '">' + k[1] + '</button>'; }).join(' ');
+    document.querySelectorAll('#ov-kind button').forEach(function(b){ b.addEventListener('click', function(){ _ovKind = b.getAttribute('data-k'); ovTopBot(sg); }); });
+  }
+  function loadOverview(){
+    getJ(SIGNALS_URL).then(function(sg){
+      if (!sg.groups) sg.groups = {'Watchlist': sg.signals || {}};
+      document.getElementById('ov-updated').textContent = 'ข้อมูลสัญญาณ ณ ' + (sg.generated_at_utc || '-') + ' (UTC) · ราคาปิดรายวัน ไม่ใช่เรียลไทม์';
+      var all = ovUnique(sg); if (!all.length) all = ovUnique(sg, null);
+      var gl = Object.keys(sg.groups).filter(function(g){ return g !== 'Watchlist' || Object.keys(sg.groups).length === 1; });
+      var stats = gl.map(function(g){
+        var rs = Object.keys(sg.groups[g]).map(function(k){ return sg.groups[g][k]; }).filter(function(r){ return !r.error && r.ema50_pct != null; });
+        var up = rs.filter(function(r){ return r.ema50_pct > 0; }).length;
+        return {g: g, n: rs.length, p: rs.length ? Math.round(up / rs.length * 100) : null, rs: rs};
+      }).filter(function(x){ return x.n >= 3; }).sort(function(a, b){ return b.p - a.p; });
+      var tot = all.length, upAll = all.filter(function(r){ return r.ema50_pct > 0; }).length, pAll = tot ? Math.round(upAll / tot * 100) : 0;
+      var downAll = all.filter(function(r){ return r.state === 'DOWN'; }).length;
+      var strong = stats[0], weak = stats[stats.length - 1];
+      document.getElementById('ov-headline').innerHTML = '<b>สรุปวันนี้:</b> จาก ' + tot + ' หลักทรัพย์ มี <b>' + pAll + '%</b> อยู่เหนือ EMA50 (' + ovBreadthText(pAll) + ') และ ' + Math.round(downAll / (tot || 1) * 100) + '% อยู่ในขาลงเต็มตัว' +
+        (strong && weak ? ' · กลุ่มที่แข็งแรงสุดคือ <b>' + esc(strong.g) + '</b> (' + strong.p + '%) ส่วนที่อ่อนสุดคือ <b>' + esc(weak.g) + '</b> (' + weak.p + '%)' : '') +
+        '<div style="font-size:11.5px;color:#666;margin-top:4px">อ่านง่ายๆ: ถ้าส่วนใหญ่อยู่เหนือ EMA50 ตลาดมีแรงขึ้นทั่วถึง ถ้าเหลือไม่ถึงครึ่ง แรงขึ้นเริ่มแคบหรือตลาดอ่อนตัว</div>';
+      document.getElementById('ov-breadth').innerHTML = stats.map(function(x){
+        return '<div class="ov-bar" data-g="' + esc(x.g) + '"><span class="nm" title="' + esc(x.g) + '">' + esc(x.g) + '</span><span class="tr"><span style="width:' + x.p + '%;background:' + ovBreadthCol(x.p) + '"></span></span><span class="v">' + x.p + '%</span><span class="tx">' + ovBreadthText(x.p) + '</span></div>'; }).join('');
+      document.querySelectorAll('#ov-breadth .ov-bar').forEach(function(d){
+        d.addEventListener('click', function(){ _sgGroup = d.getAttribute('data-g'); _sgState = ''; goTab('panel-signals'); if (_sg) { sgGroups(); sgStateBtns(); sgDraw(); } });
+      });
+      ovTopBot(sg);
+    }).catch(function(e){ document.getElementById('ov-headline').innerHTML = '<span class="sig-error">โหลดสัญญาณไม่สำเร็จ: ' + esc(e.message) + '</span>'; });
+
+    getJ(RRG_URL).then(function(rg){
+      var QC = {Leading:'#16a34a', Weakening:'#eab308', Improving:'#38bdf8', Lagging:'#dc2626'};
+      var html = Object.keys(rg.groups).map(function(g){
+        var pts = rg.groups[g].points, c = {Leading:0, Weakening:0, Improving:0, Lagging:0}, n = 0, lead = [];
+        Object.keys(pts).forEach(function(k){ var p = pts[k]; if (p.quadrant) { c[p.quadrant]++; n++; if (p.quadrant === 'Leading') lead.push(k); } });
+        if (!n) return '';
+        var bar = ['Leading','Weakening','Improving','Lagging'].map(function(q){ return '<span style="width:' + (c[q] / n * 100) + '%;background:' + QC[q] + '" title="' + q + ' ' + c[q] + '"></span>'; }).join('');
+        return '<div class="ov-bar" data-g="rrg"><span class="nm" title="' + esc(g) + '">' + esc(g) + '</span><span class="tr">' + bar + '</span><span class="v" style="width:70px">' + c.Leading + '/' + n + '</span><span class="tx" style="width:120px" title="' + esc(lead.join(', ')) + '">' + esc(lead.slice(0, 3).join(', ')) + (lead.length > 3 ? '…' : '') + '</span></div>';
+      }).join('');
+      document.getElementById('ov-rrg').innerHTML = html + '<div class="cot-legend" style="font-size:11px"><span><i style="background:#16a34a"></i>Leading</span><span><i style="background:#eab308"></i>Weakening</span><span><i style="background:#38bdf8"></i>Improving</span><span><i style="background:#dc2626"></i>Lagging</span><span style="color:#777">ตัวเลข = จำนวน Leading / ทั้งกลุ่ม</span></div>';
+      document.querySelectorAll('#ov-rrg .ov-bar').forEach(function(d){ d.addEventListener('click', function(){ goTab('panel-rrg'); }); });
+    }).catch(function(e){ document.getElementById('ov-rrg').innerHTML = '<span class="sig-error">โหลด RRG ไม่สำเร็จ</span>'; });
+
+    getJ(COT_URL).then(function(ct){
+      var cnt = {}; (ct.markets || []).forEach(function(m){ cnt[m.tilt_code] = (cnt[m.tilt_code] || 0) + 1; });
+      var names = {UP:'เอนขึ้น', WATCH_UP:'เฝ้าดู (เอนขึ้น)', DOWN:'เอนลง', WATCH_DOWN:'เฝ้าดู (เอนลง)', CAUTION:'ระวัง (รายย่อยแออัด)', CONFLICT:'สัญญาณขัดกัน', UNRELIABLE:'ตีความไม่ได้', NEUTRAL:'กลาง'};
+      var chips = Object.keys(names).filter(function(k){ return cnt[k]; }).map(function(k){
+        var m = (ct.markets || []).filter(function(x){ return x.tilt_code === k; }).map(function(x){ return x.name; });
+        return '<div class="ov-it"><span><span class="cot-chip" style="background:' + (COT_TILT_BG[k] || '#eee') + '">' + names[k] + '</span> ' + cnt[k] + ' ตลาด</span><span style="font-size:11px;color:#777;max-width:230px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="' + esc(m.join(', ')) + '">' + esc(m.slice(0, 3).join(', ')) + (m.length > 3 ? '…' : '') + '</span></div>'; }).join('');
+      document.getElementById('ov-cot').innerHTML = '<p class="ov-sub">ข้อมูล COT ณ ' + esc(ct.cot_date || '') + ' · ป้ายบอกสถานะตามกฎ ไม่ใช่คำทำนาย (ผล backtest ของคุณไม่พบว่าทำนายราคาได้เชื่อถือได้) · กดเพื่อไปแท็บ COT</p>' + chips;
+      document.getElementById('ov-cot').style.cursor = 'pointer';
+      document.getElementById('ov-cot').addEventListener('click', function(){ goTab('panel-cot'); });
+    }).catch(function(e){ document.getElementById('ov-cot').innerHTML = '<span class="sig-error">ยังไม่มีข้อมูล COT (รัน workflow Update COT ก่อน)</span>'; });
+  }
+  document.querySelectorAll('.rrg-sw button').forEach(function(b){ b.addEventListener('click', function(){ goTab(b.getAttribute('data-go')); }); });
+  window._ovLoaded = true; loadOverview();
 </script>
 </body>
 </html>
