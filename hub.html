@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Thailand Fund Dashboards</title>
+<title>Market Dashboards</title>
 <style>
   :root{
     --scb:#4F2D7F; --scb-d:#2d1a4a; --cyan:#00A3D9; --ink:#1a1a1a;
@@ -22,13 +22,11 @@
   .frame-wrap{position:relative;width:100%;height:calc(100vh - 49px);}
   iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:0;background:#fff;display:none;}
   iframe.active{display:block;}
-  .loading{position:absolute;top:0;left:0;width:100%;height:100%;display:flex;
-    align-items:center;justify-content:center;color:#999;font-size:13px;background:#fff;}
 
-  /* ── Market Signals tab (own data, own tab — not an iframe) ── */
-  #panel-signals,#panel-set100{position:absolute;top:0;left:0;width:100%;height:100%;overflow-y:auto;
+  /* ── Native tabs (own data, not iframes) ── */
+  #panel-signals,#panel-set100,#panel-etf{position:absolute;top:0;left:0;width:100%;height:100%;overflow-y:auto;
     background:#fff;display:none;padding:20px 24px 56px;box-sizing:border-box;}
-  #panel-signals.active,#panel-set100.active{display:block;}
+  #panel-signals.active,#panel-set100.active,#panel-etf.active{display:block;}
   .sig-wrap{max-width:1240px;margin:0 auto;}
   .sig-head{margin-bottom:14px;}
   .sig-head h1{font-size:20px;margin:0 0 4px;color:var(--ink);}
@@ -46,27 +44,32 @@
   .sig-status.mixed{background:rgba(180,83,9,.12);color:#b45309;}
   .sig-row{font-size:11.5px;color:#444;line-height:1.7;}
   .sig-err{font-size:12px;color:#b45309;}
+  .perf-table{border-collapse:collapse;width:100%;margin-top:16px;font-size:13px;}
+  .perf-table th{background:var(--scb-d);color:#fff;text-align:right;padding:9px 12px;cursor:pointer;white-space:nowrap;}
+  .perf-table th:first-child,.perf-table td:first-child{text-align:left;}
+  .perf-table td{padding:8px 12px;text-align:right;border-bottom:1px solid #eee;font-family:monospace;}
+  .perf-table td:first-child{font-family:inherit;}
+  .perf-table .lbl{display:block;font-size:11px;color:#888;font-weight:400;}
+  .grp-bar{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;}
+  .grp-bar button{border:1px solid #d9c9f0;background:#fff;color:var(--scb-d);border-radius:100px;padding:6px 14px;font-size:12.5px;font-weight:700;cursor:pointer;}
+  .grp-bar button.on{background:var(--scb-d);color:#fff;border-color:var(--scb-d);}
+  .pos{color:#047857;font-weight:700;} .neg{color:#dc2626;font-weight:700;}
   .sig-loading,.sig-error{color:#888;font-size:13px;padding:20px 0;}
 </style>
 </head>
 <body>
   <div class="site-nav-wrap">
     <nav class="site-nav">
-      <a data-target="frame-index" class="active">Risk vs Return</a>
-      <a data-target="frame-trend">Trend</a>
-      <a data-target="frame-growth">Growth Comparison</a>
-      <a data-target="panel-signals">Market Signals</a>
+      <a data-target="panel-signals" class="active">Market Signals</a>
       <a data-target="panel-set100">SET100 Signals</a>
+      <a data-target="panel-etf">Performance</a>
       <a data-target="frame-longterm">Long-term Markets</a>
     </nav>
   </div>
   <div class="frame-wrap">
-    <iframe id="frame-index" class="active" src="https://pippono9g-cloud.github.io/thailand-fund-risk-return/index.html" title="Risk vs Return"></iframe>
-    <iframe id="frame-trend" data-src="https://pippono9g-cloud.github.io/thailand-fund-risk-return/trend.html" title="Trend"></iframe>
-    <iframe id="frame-growth" data-src="https://pippono9g-cloud.github.io/thailand-fund-risk-return/growth.html" title="Growth Comparison"></iframe>
     <iframe id="frame-longterm" data-src="https://pippono9g-cloud.github.io/longterm-markets-chart/" title="Long-term Markets"></iframe>
 
-    <div id="panel-signals">
+    <div id="panel-signals" class="active">
       <div class="sig-wrap">
         <div class="sig-head">
           <h1>Market Signals</h1>
@@ -87,22 +90,32 @@
         <div id="sig100-body"><div class="sig-loading">กำลังโหลดข้อมูล...</div></div>
       </div>
     </div>
+
+    <div id="panel-etf">
+      <div class="sig-wrap">
+        <div class="sig-head">
+          <h1>Performance</h1>
+          <p id="etf-note">กำลังโหลด...</p>
+          <p id="etf-updated" style="margin-top:4px"></p>
+        </div>
+        <div id="etf-groups" class="grp-bar"></div>
+        <div id="etf-body"><div class="sig-loading">กำลังโหลดข้อมูล...</div></div>
+      </div>
+    </div>
   </div>
 
 <script>
-  // ── EDIT THESE after you publish the signals repo via GitHub Pages ──
-  // e.g. 'https://<your-username>.github.io/<signals-repo>/data/signals.json'
   var SIGNALS_URL = 'https://arnupapchomsri-cloud.github.io/market-signal/data/signals.json';
   var SET100_URL  = 'https://arnupapchomsri-cloud.github.io/market-signal/data/set100_signals.json';
+  var ETF_URL     = 'https://arnupapchomsri-cloud.github.io/market-signal/data/etf_perf.json';
 
-  // Lazy-load each iframe/panel only the first time its tab is opened, so the
-  // page doesn't have to pull all data on first load.
+  // Each panel loads its data the first time its tab is opened.
   document.querySelectorAll('.site-nav a').forEach(function(link){
     link.addEventListener('click', function(){
       var targetId = link.getAttribute('data-target');
       document.querySelectorAll('.site-nav a').forEach(function(a){ a.classList.remove('active'); });
       link.classList.add('active');
-      document.querySelectorAll('iframe, #panel-signals, #panel-set100').forEach(function(f){ f.classList.remove('active'); });
+      document.querySelectorAll('iframe, #panel-signals, #panel-set100, #panel-etf').forEach(function(f){ f.classList.remove('active'); });
       var frame = document.getElementById(targetId);
       if (frame.tagName === 'IFRAME' && !frame.getAttribute('src') && frame.getAttribute('data-src')) {
         frame.setAttribute('src', frame.getAttribute('data-src'));
@@ -115,6 +128,10 @@
       if (targetId === 'panel-set100' && !window._sig100Loaded) {
         window._sig100Loaded = true;
         loadSignals(SET100_URL, 'sig100-methodology', 'sig100-updated', 'sig100-body');
+      }
+      if (targetId === 'panel-etf' && !window._etfLoaded) {
+        window._etfLoaded = true;
+        loadEtf();
       }
     });
   });
@@ -154,11 +171,6 @@
   }
 
   function loadSignals(url, methId, updatedId, bodyId) {
-    if (url.indexOf('REPLACE_WITH') === 0) {
-      document.getElementById(bodyId).innerHTML =
-        '<div class="sig-error">ยังไม่ได้ตั้งค่า URL ในไฟล์นี้</div>';
-      return;
-    }
     fetch(url, {cache: 'no-store'})
       .then(function(r){ if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
       .then(function(data){ renderSignals(data, methId, updatedId, bodyId); })
@@ -167,6 +179,73 @@
           '<div class="sig-error">โหลดข้อมูลไม่สำเร็จ: ' + err.message + '</div>';
       });
   }
+
+  // ── Performance tab (group pills + sortable table) ──
+  var _etfData = null, _etfGroup = null, _etfSort = {key:'ytd', dir:-1};
+  function fmtPct(v){
+    if (v == null) return '—';
+    return '<span class="' + (v >= 0 ? 'pos' : 'neg') + '">' + (v >= 0 ? '+' : '') + v.toFixed(2) + '%</span>';
+  }
+  function renderGroups(){
+    var names = Object.keys(_etfData.groups || {});
+    document.getElementById('etf-groups').innerHTML = names.map(function(n){
+      return '<button data-g="' + n + '" class="' + (n === _etfGroup ? 'on' : '') + '">' + n +
+        ' (' + Object.keys(_etfData.groups[n]).length + ')</button>';
+    }).join('');
+    document.querySelectorAll('#etf-groups button').forEach(function(btn){
+      btn.addEventListener('click', function(){ _etfGroup = btn.getAttribute('data-g'); renderGroups(); renderEtf(); });
+    });
+  }
+  function renderEtf(){
+    var grp = (_etfData.groups || {})[_etfGroup] || {};
+    var rows = Object.keys(grp).map(function(k){ var o = grp[k]; o._k = k; return o; });
+    if (!rows.length) { document.getElementById('etf-body').innerHTML = '<div class="sig-error">ไม่มีข้อมูล</div>'; return; }
+    var key = _etfSort.key, dir = _etfSort.dir;
+    rows.sort(function(a, b){
+      if (key === '_k') return dir * a._k.localeCompare(b._k);
+      var x = a[key], y = b[key];
+      if (x == null) return 1; if (y == null) return -1;
+      return dir * (x - y);
+    });
+    var cols = [['_k','Name'],['price','Price'],['d1','1D'],['w1','1W'],['m1','1M'],['mtd','MTD'],['ytd','YTD'],['y1','1Y']];
+    var h = '<table class="perf-table"><thead><tr>' + cols.map(function(c){
+      return '<th data-k="' + c[0] + '">' + c[1] + (key === c[0] ? (dir > 0 ? ' ▲' : ' ▼') : '') + '</th>';
+    }).join('') + '</tr></thead><tbody>';
+    h += rows.map(function(r){
+      if (r.error) return '<tr><td>' + r._k + '</td><td colspan="7" class="sig-err">ดึงข้อมูลไม่สำเร็จ: ' + r.error + '</td></tr>';
+      return '<tr><td><b>' + r._k + '</b><span class="lbl">' + (r.label || '') + '</span></td><td>' + r.price +
+        '</td><td>' + fmtPct(r.d1) + '</td><td>' + fmtPct(r.w1) + '</td><td>' + fmtPct(r.m1) +
+        '</td><td>' + fmtPct(r.mtd) + '</td><td>' + fmtPct(r.ytd) + '</td><td>' + fmtPct(r.y1) + '</td></tr>';
+    }).join('');
+    document.getElementById('etf-body').innerHTML = h + '</tbody></table>';
+    document.querySelectorAll('.perf-table th').forEach(function(th){
+      th.addEventListener('click', function(){
+        var k = th.getAttribute('data-k');
+        _etfSort = {key: k, dir: (_etfSort.key === k ? -_etfSort.dir : (k === '_k' ? 1 : -1))};
+        renderEtf();
+      });
+    });
+  }
+  function loadEtf(){
+    fetch(ETF_URL, {cache: 'no-store'})
+      .then(function(r){ if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(function(d){
+        _etfData = d;
+        var names = Object.keys(d.groups || {});
+        _etfGroup = names[0];
+        document.getElementById('etf-note').textContent = d.note || '';
+        document.getElementById('etf-updated').textContent = d.generated_at_utc ? ('อัปเดตล่าสุด (UTC): ' + d.generated_at_utc) : '';
+        if (!names.length) { document.getElementById('etf-body').innerHTML = '<div class="sig-error">ไม่มีข้อมูล</div>'; return; }
+        renderGroups(); renderEtf();
+      })
+      .catch(function(err){
+        document.getElementById('etf-body').innerHTML = '<div class="sig-error">โหลดข้อมูลไม่สำเร็จ: ' + err.message + '</div>';
+      });
+  }
+
+  // First tab is Market Signals: load it right away.
+  window._sigLoaded = true;
+  loadSignals(SIGNALS_URL, 'sig-methodology', 'sig-updated', 'sig-body');
 </script>
 </body>
 </html>
