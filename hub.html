@@ -24,9 +24,9 @@
   iframe.active{display:block;}
 
   /* ── Native tabs (own data, not iframes) ── */
-  #panel-signals,#panel-set100,#panel-etf,#panel-rrg,#panel-bt,#panel-cot{position:absolute;top:0;left:0;width:100%;height:100%;overflow-y:auto;
+  #panel-signals,#panel-etf,#panel-rrg,#panel-bt,#panel-cot{position:absolute;top:0;left:0;width:100%;height:100%;overflow-y:auto;
     background:#fff;display:none;padding:20px 24px 56px;box-sizing:border-box;}
-  #panel-signals.active,#panel-set100.active,#panel-etf.active,#panel-rrg.active,#panel-bt.active,#panel-cot.active{display:block;}
+  #panel-signals.active,#panel-etf.active,#panel-rrg.active,#panel-bt.active,#panel-cot.active{display:block;}
   .sig-wrap{max-width:1240px;margin:0 auto;}
   .sig-head{margin-bottom:14px;}
   .sig-head h1{font-size:20px;margin:0 0 4px;color:var(--ink);}
@@ -85,6 +85,19 @@
   .cot-detail ul{margin:8px 0 0;padding-left:18px;font-size:12.5px;line-height:1.75;color:#333;}
   .cot-legend{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;margin:6px 0;}
   .cot-legend i{display:inline-block;width:14px;height:3px;vertical-align:middle;margin-right:5px;}
+  .sg-how{background:#fff;border:1px solid #e5def2;border-radius:8px;padding:10px 14px;margin:10px 0;max-width:1000px;}
+  .sg-how summary{cursor:pointer;font-weight:700;font-size:13px;color:var(--scb-d);}
+  .sg-lg{display:flex;gap:10px;align-items:baseline;margin:6px 0;font-size:12.5px;line-height:1.6;}
+  .sg-hint{font-size:11.5px;color:#666;margin-top:8px;line-height:1.7;}
+  .st{display:inline-block;border-radius:100px;padding:2px 10px;font-size:11.5px;font-weight:700;white-space:nowrap;}
+  .st.g2{background:#bbf7d0;color:#14532d;} .st.g1{background:#dcfce7;color:#166534;} .st.y1{background:#fef9c3;color:#854d0e;}
+  .st.y2{background:#fde68a;color:#78350f;} .st.o1{background:#fed7aa;color:#9a3412;} .st.r1{background:#fecaca;color:#991b1b;} .st.n0{background:#e5e7eb;color:#374151;}
+  .sg-sum{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px;}
+  .sg-sum div{border-radius:10px;padding:8px 14px;font-size:12px;min-width:92px;text-align:center;cursor:pointer;border:2px solid transparent;}
+  .sg-sum div b{display:block;font-size:20px;line-height:1.2;}
+  .sg-sum div.on{border-color:var(--scb-d);}
+  .sg-tbl td.rd{text-align:left;font-size:11.5px;color:#444;font-family:inherit;max-width:380px;}
+  .sg-tbl td,.sg-tbl th{white-space:nowrap;} .sg-tbl td.rd{white-space:normal;}
   .pos{color:#047857;font-weight:700;} .neg{color:#dc2626;font-weight:700;}
   .sig-loading,.sig-error{color:#888;font-size:13px;padding:20px 0;}
 </style>
@@ -93,7 +106,6 @@
   <div class="site-nav-wrap">
     <nav class="site-nav">
       <a data-target="panel-signals" class="active">Market Signals</a>
-      <a data-target="panel-set100">SET100 Signals</a>
       <a data-target="panel-etf">Performance</a>
       <a data-target="panel-rrg">RRG</a>
       <a data-target="panel-bt">RRG Backtest</a>
@@ -107,22 +119,22 @@
     <div id="panel-signals" class="active">
       <div class="sig-wrap">
         <div class="sig-head">
-          <h1>Market Signals</h1>
-          <p id="sig-methodology">กำลังโหลด...</p>
+          <h1>Market Signals - สภาพแนวโน้มของทุกหลักทรัพย์</h1>
+          <p>แต่ละตัวถูกจัดเป็นหนึ่งในสถานะแนวโน้มตามตำแหน่งของราคาเทียบเส้น EMA20 และ EMA50 บอกว่า "ตอนนี้แนวโน้มเป็นอย่างไร" ไม่ใช่การพยากรณ์ (กฎนี้ยังไม่เคย backtest)</p>
           <p id="sig-updated" style="margin-top:4px"></p>
         </div>
-        <div id="sig-body"><div class="sig-loading">กำลังโหลดข้อมูล...</div></div>
-      </div>
-    </div>
-
-    <div id="panel-set100">
-      <div class="sig-wrap">
-        <div class="sig-head">
-          <h1>SET100 Signals</h1>
-          <p id="sig100-methodology">กำลังโหลด...</p>
-          <p id="sig100-updated" style="margin-top:4px"></p>
+        <details class="sg-how" open>
+          <summary>วิธีอ่านสถานะ (กดเพื่อซ่อน/แสดง)</summary>
+          <div id="sg-legend"></div>
+          <div class="sg-hint">ลำดับจากแข็งแรงไปอ่อนแรง: ขาขึ้นแข็งแรง &rarr; เริ่มฟื้นตัว / พักตัวในขาขึ้น &rarr; เด้งในขาลง &rarr; ขาขึ้นเริ่มเสีย &rarr; ขาลง · R:R = ที่ว่างขึ้นถึงจุดสูง 52 สัปดาห์ หารด้วยที่ว่างลงถึงจุดต่ำ 52 สัปดาห์ (ยิ่งสูงยิ่งเหลือที่ขึ้นมากเทียบกับที่ลง) · ราคาเป็นสกุลเงินของแต่ละตัว</div>
+        </details>
+        <div id="sg-groups" class="grp-bar"></div>
+        <div class="rrg-ctl">
+          <span class="lbl2">สถานะ:</span><span id="sg-states"></span>
+          <input type="text" id="sg-search" placeholder="ค้นหา (ชื่อ/ตัวย่อ)">
         </div>
-        <div id="sig100-body"><div class="sig-loading">กำลังโหลดข้อมูล...</div></div>
+        <div id="sg-summary" class="sg-sum"></div>
+        <div id="sig-body"><div class="sig-loading">กำลังโหลดข้อมูล...</div></div>
       </div>
     </div>
 
@@ -226,7 +238,7 @@
       var targetId = link.getAttribute('data-target');
       document.querySelectorAll('.site-nav a').forEach(function(a){ a.classList.remove('active'); });
       link.classList.add('active');
-      document.querySelectorAll('iframe, #panel-signals, #panel-set100, #panel-etf, #panel-rrg, #panel-bt, #panel-cot').forEach(function(f){ f.classList.remove('active'); });
+      document.querySelectorAll('iframe, #panel-signals, #panel-etf, #panel-rrg, #panel-bt, #panel-cot').forEach(function(f){ f.classList.remove('active'); });
       var frame = document.getElementById(targetId);
       if (frame.tagName === 'IFRAME' && !frame.getAttribute('src') && frame.getAttribute('data-src')) {
         frame.setAttribute('src', frame.getAttribute('data-src'));
@@ -234,11 +246,7 @@
       frame.classList.add('active');
       if (targetId === 'panel-signals' && !window._sigLoaded) {
         window._sigLoaded = true;
-        loadSignals(SIGNALS_URL, 'sig-methodology', 'sig-updated', 'sig-body');
-      }
-      if (targetId === 'panel-set100' && !window._sig100Loaded) {
-        window._sig100Loaded = true;
-        loadSignals(SET100_URL, 'sig100-methodology', 'sig100-updated', 'sig100-body');
+        loadSignals();
       }
       if (targetId === 'panel-cot' && !window._cotLoaded) {
         window._cotLoaded = true;
@@ -259,47 +267,114 @@
     });
   });
 
-  function statusClass(status) {
-    if (status === 'UPTREND') return 'up';
-    if (status === 'DOWNTREND') return 'down';
-    return 'mixed';
+  // ── Market Signals (all groups) ──
+  var _sg = null, _sgGroup = 'ALL', _sgState = '', _sgSort = {key:'_ord', dir:1}, _sgQ = '';
+  var SG_DEFAULT = {
+    STRONG_UP:{label:'ขาขึ้นแข็งแรง',cls:'g2',meaning:'ราคาอยู่เหนือทั้ง EMA20 และ EMA50 และ EMA20 อยู่เหนือ EMA50'},
+    EARLY_UP:{label:'เริ่มฟื้นตัว',cls:'g1',meaning:'ราคากลับขึ้นเหนือทั้งสองเส้นแล้ว แต่ EMA20 ยังต่ำกว่า EMA50'},
+    PULLBACK:{label:'พักตัวในขาขึ้น',cls:'y1',meaning:'ราคาย่อลงต่ำกว่า EMA20 แต่ยังเหนือ EMA50 ซึ่งยังเป็นแนวรับของขาขึ้น'},
+    BOUNCE:{label:'เด้งในขาลง',cls:'y2',meaning:'ราคาเด้งเหนือ EMA20 แต่ยังต่ำกว่า EMA50 ยังไม่ยืนยันกลับตัว'},
+    BREAKDOWN:{label:'ขาขึ้นเริ่มเสีย',cls:'o1',meaning:'ราคาหลุดต่ำกว่าทั้งสองเส้น ขณะที่ EMA20 ยังเหนือ EMA50 แนวโน้มเริ่มอ่อน'},
+    DOWN:{label:'ขาลง',cls:'r1',meaning:'ราคาอยู่ต่ำกว่าทั้ง EMA20 และ EMA50 และ EMA20 ต่ำกว่า EMA50'},
+    MIXED:{label:'สัญญาณขัดกัน',cls:'n0',meaning:'เส้นต่างๆ ไม่เรียงตัวชัดเจน'}
+  };
+  var SG_ORDER = ['STRONG_UP','EARLY_UP','PULLBACK','BOUNCE','BREAKDOWN','DOWN','MIXED'];
+  function sgStates(){ return (_sg && _sg.states) || SG_DEFAULT; }
+  function sgRows(){
+    var groups = _sg.groups, seen = {}, rows = [];
+    var names = _sgGroup === 'ALL' ? Object.keys(groups) : [_sgGroup];
+    names.forEach(function(g){
+      Object.keys(groups[g]).forEach(function(k){
+        var r = groups[g][k]; var id = r.ticker || k;
+        if (_sgGroup === 'ALL' && seen[id]) return;
+        seen[id] = 1;
+        var o = Object.assign({}, r); o._k = k; o._g = g; o._ord = SG_ORDER.indexOf(r.state); if (o._ord < 0) o._ord = 99;
+        rows.push(o);
+      });
+    });
+    return rows;
   }
-
-  function renderSignals(data, methId, updatedId, bodyId) {
-    document.getElementById(methId).textContent = data.methodology || '';
-    var updated = data.generated_at_utc ? ('อัปเดตล่าสุด (UTC): ' + data.generated_at_utc) : '';
-    document.getElementById(updatedId).textContent = updated;
-    var body = document.getElementById(bodyId);
-    var keys = Object.keys(data.signals || {});
-    if (!keys.length) { body.innerHTML = '<div class="sig-error">ไม่มีข้อมูล</div>'; return; }
-    body.innerHTML = '<div class="sig-grid">' + keys.map(function(k){
-      var s = data.signals[k];
-      if (s.error) {
-        return '<div class="sig-card"><div class="sig-ticker">' + k + '</div>' +
-          '<div class="sig-err">ดึงข้อมูลไม่สำเร็จ: ' + s.error + '</div></div>';
-      }
-      var cls = statusClass(s.status);
-      var chg = (s.chg1d_pct >= 0 ? '+' : '') + s.chg1d_pct + '%';
-      return '<div class="sig-card">' +
-        '<div class="sig-card-head"><span class="sig-ticker">' + k + '</span>' +
-        '<span class="sig-price">' + s.price + ' <span style="color:' + (s.chg1d_pct>=0?'#047857':'#dc2626') + '">' + chg + '</span></span></div>' +
-        '<div class="sig-label">' + (s.label || '') + '</div>' +
-        '<span class="sig-status ' + cls + '">' + s.status + '</span>' +
-        '<div class="sig-row">EMA20: ' + (s.ema20_pct>=0?'+':'') + s.ema20_pct + '% &nbsp;·&nbsp; EMA50: ' + (s.ema50_pct>=0?'+':'') + s.ema50_pct + '%</div>' +
-        '<div class="sig-row">52w High (ref TP): ' + s.high_52w + ' &nbsp;(เหลือ +' + s.up_pct_to_high + '%)</div>' +
-        '<div class="sig-row">52w Low (ref SL): ' + s.low_52w + ' &nbsp;(เหลือ -' + s.down_pct_to_low + '%)</div>' +
-        '<div class="sig-row">R:R: ' + (s.rr != null ? s.rr : '—') + '</div>' +
-        '</div>';
-    }).join('') + '</div>';
+  function sgPct(v, d){ if (v == null) return '—'; return '<span class="' + (v >= 0 ? 'pos' : 'neg') + '">' + (v >= 0 ? '+' : '') + v.toFixed(d == null ? 1 : d) + '%</span>'; }
+  function sgDraw(){
+    var st = sgStates(), rows = sgRows();
+    // summary counts (before state filter)
+    var cnt = {}; rows.forEach(function(r){ if (r.state) cnt[r.state] = (cnt[r.state] || 0) + 1; });
+    var okN = rows.filter(function(r){ return !r.error; }).length;
+    document.getElementById('sg-summary').innerHTML = SG_ORDER.filter(function(s){ return cnt[s]; }).map(function(s){
+      var pctv = okN ? Math.round(cnt[s] / okN * 100) : 0;
+      return '<div class="st ' + st[s].cls + (s === _sgState ? ' on' : '') + '" data-s="' + s + '"><b>' + cnt[s] + '</b>' + st[s].label + ' · ' + pctv + '%</div>';
+    }).join('');
+    document.querySelectorAll('#sg-summary div').forEach(function(d){
+      d.addEventListener('click', function(){ var s = d.getAttribute('data-s'); _sgState = (_sgState === s) ? '' : s; sgStateBtns(); sgDraw(); });
+    });
+    var q = _sgQ.toLowerCase();
+    var vis = rows.filter(function(r){
+      if (_sgState && r.state !== _sgState) return false;
+      if (q && (r._k + ' ' + (r.label || '') + ' ' + (r.ticker || '')).toLowerCase().indexOf(q) < 0) return false;
+      return true;
+    });
+    var key = _sgSort.key, dir = _sgSort.dir;
+    vis.sort(function(a, b){
+      if (a.error && !b.error) return 1; if (b.error && !a.error) return -1;
+      var x = a[key], y = b[key];
+      if (typeof x === 'string' || typeof y === 'string') return dir * String(x || '').localeCompare(String(y || ''));
+      if (x == null) return 1; if (y == null) return -1; return dir * (x - y);
+    });
+    var cols = [['_k','หลักทรัพย์'],['_ord','สถานะ'],['price','ราคา'],['chg1d_pct','1D'],['chg1m_pct','1M'],['ema20_pct','vs EMA20'],['ema50_pct','vs EMA50'],['from_high_pct','ห่างจุดสูง 52w'],['rr','R:R'],['reading','คำอธิบาย']];
+    var h = '<table class="perf-table sg-tbl"><thead><tr>' + cols.map(function(c){
+      return '<th data-k="' + c[0] + '">' + c[1] + (_sgSort.key === c[0] ? (_sgSort.dir > 0 ? ' &#9650;' : ' &#9660;') : '') + '</th>'; }).join('') + '</tr></thead><tbody>';
+    h += vis.map(function(r){
+      if (r.error) return '<tr><td><b>' + esc(r._k) + '</b><span class="lbl">' + esc(r.label || '') + '</span></td><td colspan="9" class="sig-err" style="text-align:left">ดึงข้อมูลไม่สำเร็จ: ' + esc(r.error) + '</td></tr>';
+      var s = st[r.state] || st.MIXED;
+      return '<tr><td><b>' + esc(r._k) + '</b><span class="lbl">' + esc(r.label || '') + '</span></td>' +
+        '<td><span class="st ' + s.cls + '" title="' + esc(s.meaning) + '">' + esc(s.label) + '</span></td>' +
+        '<td>' + r.price + '</td><td>' + sgPct(r.chg1d_pct, 2) + '</td><td>' + sgPct(r.chg1m_pct) + '</td>' +
+        '<td>' + sgPct(r.ema20_pct) + '</td><td>' + sgPct(r.ema50_pct) + '</td>' +
+        '<td>' + (r.from_high_pct != null ? '-' + r.from_high_pct + '%' : '—') + '</td><td>' + (r.rr != null ? r.rr : '—') + '</td>' +
+        '<td class="rd">' + esc(r.reading || '') + '</td></tr>';
+    }).join('');
+    document.getElementById('sig-body').innerHTML = h + '</tbody></table><div class="sg-hint">แสดง ' + vis.length + ' จาก ' + rows.length + ' รายการ · กดหัวคอลัมน์เพื่อเรียง · กดกล่องสีด้านบนเพื่อกรองตามสถานะ · เอาเมาส์ชี้ที่ป้ายสถานะเพื่อดูความหมาย</div>';
+    document.querySelectorAll('#sig-body th').forEach(function(th){
+      th.addEventListener('click', function(){
+        var k = th.getAttribute('data-k');
+        _sgSort = {key: k, dir: (_sgSort.key === k ? -_sgSort.dir : (k === '_k' || k === '_ord' ? 1 : -1))};
+        sgDraw();
+      });
+    });
   }
-
-  function loadSignals(url, methId, updatedId, bodyId) {
-    fetch(url, {cache: 'no-store'})
+  function sgGroups(){
+    var names = ['ALL'].concat(Object.keys(_sg.groups));
+    document.getElementById('sg-groups').innerHTML = names.map(function(n){
+      var lbl = n === 'ALL' ? 'ทั้งหมด' : (n === 'Watchlist' ? 'Watchlist' : n);
+      return '<button data-g="' + esc(n) + '" class="' + (n === _sgGroup ? 'on' : '') + '">' + esc(lbl) + '</button>';
+    }).join('');
+    document.querySelectorAll('#sg-groups button').forEach(function(b){
+      b.addEventListener('click', function(){ _sgGroup = b.getAttribute('data-g'); sgGroups(); sgDraw(); });
+    });
+  }
+  function sgStateBtns(){
+    var st = sgStates();
+    document.getElementById('sg-states').innerHTML = ['<button class="mini ' + (_sgState === '' ? 'on' : '') + '" data-s="">ทั้งหมด</button>']
+      .concat(SG_ORDER.map(function(s){ return '<button class="mini ' + (_sgState === s ? 'on' : '') + '" data-s="' + s + '">' + st[s].label + '</button>'; })).join(' ');
+    document.querySelectorAll('#sg-states button').forEach(function(b){
+      b.addEventListener('click', function(){ _sgState = b.getAttribute('data-s'); sgStateBtns(); sgDraw(); });
+    });
+  }
+  function loadSignals(){
+    fetch(SIGNALS_URL, {cache: 'no-store'})
       .then(function(r){ if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
-      .then(function(data){ renderSignals(data, methId, updatedId, bodyId); })
+      .then(function(d){
+        if (!d.groups) d.groups = {'Watchlist': d.signals || {}};   // old data file
+        _sg = d;
+        document.getElementById('sig-updated').textContent = d.generated_at_utc ? ('อัปเดตล่าสุด (UTC): ' + d.generated_at_utc) : '';
+        var st = sgStates();
+        document.getElementById('sg-legend').innerHTML = SG_ORDER.map(function(s){
+          return '<div class="sg-lg"><span class="st ' + st[s].cls + '">' + st[s].label + '</span><span>' + esc(st[s].meaning) + '</span></div>'; }).join('');
+        sgGroups(); sgStateBtns(); sgDraw();
+        document.getElementById('sg-search').addEventListener('input', function(e){ _sgQ = e.target.value; sgDraw(); });
+      })
       .catch(function(err){
-        document.getElementById(bodyId).innerHTML =
-          '<div class="sig-error">โหลดข้อมูลไม่สำเร็จ: ' + err.message + '</div>';
+        document.getElementById('sig-body').innerHTML = '<div class="sig-error">โหลดข้อมูลไม่สำเร็จ: ' + err.message + '</div>';
       });
   }
 
