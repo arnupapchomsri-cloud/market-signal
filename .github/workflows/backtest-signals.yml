@@ -1,0 +1,40 @@
+name: Backtest Signals
+
+on:
+  schedule:
+    # Sundays 07:00 UTC (14:00 Bangkok) - weekly is enough for a back-test
+    - cron: '0 7 * * 0'
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+jobs:
+  backtest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run Signals back-test
+        run: python scripts/fetch_signals_backtest.py
+
+      - name: Commit results
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/signals_backtest.json
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: weekly Signals back-test update"
+            git pull --rebase origin main
+            git push
+          else
+            echo "No changes to commit."
+          fi
