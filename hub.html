@@ -24,9 +24,9 @@
   iframe.active{display:block;}
 
   /* ── Native tabs (own data, not iframes) ── */
-  #panel-signals,#panel-set100,#panel-etf,#panel-rrg,#panel-bt{position:absolute;top:0;left:0;width:100%;height:100%;overflow-y:auto;
+  #panel-signals,#panel-set100,#panel-etf,#panel-rrg,#panel-bt,#panel-cot{position:absolute;top:0;left:0;width:100%;height:100%;overflow-y:auto;
     background:#fff;display:none;padding:20px 24px 56px;box-sizing:border-box;}
-  #panel-signals.active,#panel-set100.active,#panel-etf.active,#panel-rrg.active,#panel-bt.active{display:block;}
+  #panel-signals.active,#panel-set100.active,#panel-etf.active,#panel-rrg.active,#panel-bt.active,#panel-cot.active{display:block;}
   .sig-wrap{max-width:1240px;margin:0 auto;}
   .sig-head{margin-bottom:14px;}
   .sig-head h1{font-size:20px;margin:0 0 4px;color:var(--ink);}
@@ -73,6 +73,17 @@
   .bt-table .sub{display:block;font-size:10.5px;color:#777;font-weight:400;}
   .bt-table td.best{outline:2px solid var(--cyan);outline-offset:-2px;}
   .bt-read{font-size:12.5px;line-height:1.8;margin-top:14px;max-width:980px;color:#333;}
+  .cot-chip{display:inline-block;border-radius:100px;padding:2px 10px;font-size:11.5px;font-weight:700;white-space:nowrap;}
+  .cot-table td,.cot-table th{text-align:center;}
+  .cot-table td:first-child,.cot-table th:first-child{text-align:left;}
+  .cot-table td{font-family:inherit;}
+  .cot-table tr.row{cursor:pointer;} .cot-table tr.row:hover td{background:#faf7ff;}
+  .cot-table tr.sel td{background:#f1e9fb;}
+  .cot-hi{background:#fff;border:1px solid #e5def2;border-radius:8px;padding:10px 14px;font-size:12.5px;line-height:1.8;margin-top:12px;max-width:980px;}
+  .cot-detail{background:#fff;border:1px solid #d9c9f0;border-radius:10px;padding:14px 18px;margin:8px 0 16px;}
+  .cot-detail ul{margin:8px 0 0;padding-left:18px;font-size:12.5px;line-height:1.75;color:#333;}
+  .cot-legend{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;margin:6px 0;}
+  .cot-legend i{display:inline-block;width:14px;height:3px;vertical-align:middle;margin-right:5px;}
   .pos{color:#047857;font-weight:700;} .neg{color:#dc2626;font-weight:700;}
   .sig-loading,.sig-error{color:#888;font-size:13px;padding:20px 0;}
 </style>
@@ -85,6 +96,7 @@
       <a data-target="panel-etf">Performance</a>
       <a data-target="panel-rrg">RRG</a>
       <a data-target="panel-bt">RRG Backtest</a>
+      <a data-target="panel-cot">COT</a>
       <a data-target="frame-longterm">Long-term Markets</a>
     </nav>
   </div>
@@ -150,6 +162,20 @@
       </div>
     </div>
     <div id="rrg-tip"></div>
+    <div id="panel-cot">
+      <div class="sig-wrap">
+        <div class="sig-head">
+          <h1>COT - สถานะของผู้เล่นในตลาดฟิวเจอร์ส (CFTC)</h1>
+          <p>แสดงว่าแต่ละกลุ่ม (Commercial, Non-commercial, รายย่อย, กองทุน) ถือสถานะสุดโต่งแค่ไหนเมื่อเทียบกับ 3 ปีที่ผ่านมา (COT Index 0-100) ป้ายสัญญาณสร้างตามกฎคงที่ ไม่ใช่การพยากรณ์</p>
+          <p id="cot-updated" style="margin-top:4px"></p>
+        </div>
+        <div class="bt-warn" id="cot-caveat" style="margin-top:0;margin-bottom:10px"></div>
+        <div id="cot-hl" class="cot-hi" style="display:none"></div>
+        <div id="cot-cats" class="grp-bar"></div>
+        <div id="cot-body"><div class="sig-loading">กำลังโหลดข้อมูล...</div></div>
+        <p style="font-size:11.5px;color:#777;max-width:980px;margin-top:10px">COT Index: 0 = ถือ short มากสุด/long น้อยสุดในรอบ 3 ปี, 100 = ถือ long มากสุด · สีส้ม = สุดโต่งฝั่งสูง (≥90), สีฟ้า = สุดโต่งฝั่งต่ำ (≤10) · ข้อมูลรายสัปดาห์ (CFTC ประกาศวันศุกร์ ข้อมูล ณ วันอังคาร) · ราคาจาก Yahoo Finance (ฟิวเจอร์สต่อเนื่อง)</p>
+      </div>
+    </div>
     <div id="panel-bt">
       <div class="sig-wrap">
         <div class="sig-head">
@@ -185,6 +211,7 @@
   var SIGNALS_URL = 'https://arnupapchomsri-cloud.github.io/market-signal/data/signals.json';
   var SET100_URL  = 'https://arnupapchomsri-cloud.github.io/market-signal/data/set100_signals.json';
   var RRG_URL     = 'https://arnupapchomsri-cloud.github.io/market-signal/data/rrg.json';
+  var COT_URL     = 'https://arnupapchomsri-cloud.github.io/market-signal/data/cot.json';
   var BT_URL      = 'https://arnupapchomsri-cloud.github.io/market-signal/data/rrg_backtest.json';
   var ETF_URL     = 'https://arnupapchomsri-cloud.github.io/market-signal/data/etf_perf.json';
 
@@ -194,7 +221,7 @@
       var targetId = link.getAttribute('data-target');
       document.querySelectorAll('.site-nav a').forEach(function(a){ a.classList.remove('active'); });
       link.classList.add('active');
-      document.querySelectorAll('iframe, #panel-signals, #panel-set100, #panel-etf, #panel-rrg, #panel-bt').forEach(function(f){ f.classList.remove('active'); });
+      document.querySelectorAll('iframe, #panel-signals, #panel-set100, #panel-etf, #panel-rrg, #panel-bt, #panel-cot').forEach(function(f){ f.classList.remove('active'); });
       var frame = document.getElementById(targetId);
       if (frame.tagName === 'IFRAME' && !frame.getAttribute('src') && frame.getAttribute('data-src')) {
         frame.setAttribute('src', frame.getAttribute('data-src'));
@@ -207,6 +234,10 @@
       if (targetId === 'panel-set100' && !window._sig100Loaded) {
         window._sig100Loaded = true;
         loadSignals(SET100_URL, 'sig100-methodology', 'sig100-updated', 'sig100-body');
+      }
+      if (targetId === 'panel-cot' && !window._cotLoaded) {
+        window._cotLoaded = true;
+        loadCot();
       }
       if (targetId === 'panel-bt' && !window._btLoaded) {
         window._btLoaded = true;
@@ -567,6 +598,108 @@
       .catch(function(err){
         document.getElementById('bt-note').textContent = '';
         document.getElementById('bt-body').innerHTML = '<div class="sig-error">โหลดข้อมูลไม่สำเร็จ: ' + err.message + '</div>';
+      });
+  }
+
+  // ── COT tab ──
+  var _cot = null, _cotCat = 'All', _cotSel = null;
+  var COT_TILT_BG = {UP:'#c6efce', WATCH_UP:'#ffeb9c', DOWN:'#ffc7ce', WATCH_DOWN:'#ffeb9c', CAUTION:'#fce4d6', CONFLICT:'#e5e5e5', UNRELIABLE:'#e5e5e5', NEUTRAL:'#f4f4f4'};
+  var COT_GCOL = {comm:'#8b0000', large:'#008000', small:'#0000ff', fund:'#ff8c00'};
+  var COT_TREND = {UP:'ขาขึ้น', DOWN:'ขาลง', SIDEWAYS:'แกว่ง'};
+  function cotIdxCell(v){
+    if (v == null) return '<td>-</td>';
+    var bg = v >= 90 ? 'background:#ffd9a8;font-weight:700' : (v <= 10 ? 'background:#bfe3f5;font-weight:700' : '');
+    return '<td style="' + bg + '">' + Math.round(v) + '</td>';
+  }
+  function cotCats(){
+    var cats = ['All'].concat(_cot.categories || []);
+    document.getElementById('cot-cats').innerHTML = cats.map(function(c){
+      return '<button data-c="' + c + '" class="' + (c === _cotCat ? 'on' : '') + '">' + (c === 'All' ? 'ทั้งหมด' : c) + '</button>';
+    }).join('');
+    document.querySelectorAll('#cot-cats button').forEach(function(b){
+      b.addEventListener('click', function(){ _cotCat = b.getAttribute('data-c'); cotCats(); cotDraw(); });
+    });
+  }
+  function cotChart(m){
+    var s = m.series || [];
+    if (s.length < 5) return '';
+    var W = 900, H1 = 150, H2 = 130, L = 52, R = 12, T = 8, GAP = 26, n = s.length;
+    var x = function(i){ return L + (W - L - R) * i / (n - 1); };
+    var px = s.map(function(r){ return r[1]; }).filter(function(v){ return v != null; });
+    var pmin = Math.min.apply(null, px), pmax = Math.max.apply(null, px), pr = (pmax - pmin) || 1;
+    var yp = function(v){ return T + H1 - (v - pmin) / pr * H1; };
+    var y2 = function(v){ return T + H1 + GAP + H2 - v / 100 * H2; };
+    var svg = '<svg viewBox="0 0 ' + W + ' ' + (T + H1 + GAP + H2 + 22) + '" style="width:100%;max-width:900px;height:auto;background:#fff">';
+    var d = '', started = false;
+    s.forEach(function(r, i){ if (r[1] == null) return; d += (started ? 'L' : 'M') + x(i).toFixed(1) + ' ' + yp(r[1]).toFixed(1); started = true; });
+    svg += '<text x="' + (L + 6) + '" y="' + (T + 14) + '" font-size="11" fill="#666">ราคา</text>';
+    svg += '<text x="' + (L - 4) + '" y="' + (T + 10) + '" font-size="10" fill="#666" text-anchor="end">' + pmax.toPrecision(4) + '</text>';
+    svg += '<text x="' + (L - 4) + '" y="' + (T + H1) + '" font-size="10" fill="#666" text-anchor="end">' + pmin.toPrecision(4) + '</text>';
+    svg += '<rect x="' + L + '" y="' + T + '" width="' + (W - L - R) + '" height="' + H1 + '" fill="none" stroke="#e5e5e5"/>';
+    svg += '<path d="' + d + '" fill="none" stroke="#222" stroke-width="1.6"/>';
+    svg += '<text x="' + (L + 6) + '" y="' + (T + H1 + GAP + 14) + '" font-size="11" fill="#666">COT Index</text>';
+    [0, 10, 50, 90, 100].forEach(function(v){
+      svg += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + y2(v) + '" y2="' + y2(v) + '" stroke="' + ((v === 10 || v === 90) ? '#bbb' : '#eee') + '" stroke-dasharray="' + ((v === 10 || v === 90) ? '4 3' : '0') + '"/>';
+      svg += '<text x="' + (L - 4) + '" y="' + (y2(v) + 3) + '" font-size="10" fill="#666" text-anchor="end">' + v + '</text>';
+    });
+    ['comm','large','small','fund'].forEach(function(g, gi){
+      var dd = '', st = false;
+      s.forEach(function(r, i){ var v = r[2 + gi]; if (v == null) return; dd += (st ? 'L' : 'M') + x(i).toFixed(1) + ' ' + y2(v).toFixed(1); st = true; });
+      svg += '<path d="' + dd + '" fill="none" stroke="' + COT_GCOL[g] + '" stroke-width="1.4"/>';
+    });
+    var step = Math.max(1, Math.floor(n / 6));
+    for (var i = 0; i < n; i += step) svg += '<text x="' + x(i) + '" y="' + (T + H1 + GAP + H2 + 16) + '" font-size="10" fill="#666" text-anchor="middle">' + s[i][0].slice(0, 7) + '</text>';
+    svg += '</svg>';
+    var lg = '<div class="cot-legend"><span><i style="background:#222"></i>ราคา</span>' +
+      '<span><i style="background:#8b0000"></i>Commercial</span><span><i style="background:#008000"></i>Non-commercial</span>' +
+      '<span><i style="background:#0000ff"></i>รายย่อย</span><span><i style="background:#ff8c00"></i>' + esc(m.fund_type || 'กองทุน') + '</span></div>';
+    return lg + svg;
+  }
+  function cotDraw(){
+    var ms = (_cot.markets || []).filter(function(m){ return _cotCat === 'All' || m.category === _cotCat; });
+    var h = '<table class="perf-table cot-table"><thead><tr><th>ตลาด</th><th>ป้ายสัญญาณ</th><th>ราคา</th><th>13 สัปดาห์</th><th>Commercial</th><th>Non-comm</th><th>รายย่อย</th><th>กองทุน</th><th>OI+ราคา</th></tr></thead><tbody>';
+    ms.forEach(function(m){
+      var g = m.groups || {};
+      var ch = m.price_chg_13w_pct;
+      h += '<tr class="row' + (m.key === _cotSel ? ' sel' : '') + '" data-k="' + m.key + '"><td><b>' + esc(m.name) + '</b><span class="lbl">' + esc(m.category) + ' · COT ' + m.cot_date + '</span></td>' +
+        '<td><span class="cot-chip" style="background:' + (COT_TILT_BG[m.tilt_code] || '#eee') + '">' + esc(m.tilt_label) + '</span></td>' +
+        '<td>' + m.price + '</td><td>' + (COT_TREND[m.price_trend_13w] || '-') + (ch != null ? ' <span class="' + (ch >= 0 ? 'pos' : 'neg') + '">' + (ch >= 0 ? '+' : '') + ch + '%</span>' : '') + '</td>' +
+        cotIdxCell(g.comm && g.comm.idx3y) + cotIdxCell(g.large && g.large.idx3y) + cotIdxCell(g.small && g.small.idx3y) + cotIdxCell(g.fund && g.fund.idx3y) +
+        '<td style="font-size:12px">' + esc(m.oi_read || '-') + '</td></tr>';
+      if (m.key === _cotSel) {
+        h += '<tr><td colspan="9" style="padding:0"><div class="cot-detail"><b>' + esc(m.name) + '</b> - ' + esc(m.tilt_text || '') +
+          '<ul>' + (m.analysis || []).map(function(a){ return '<li>' + esc(a[1]) + '</li>'; }).join('') + '</ul>' + cotChart(m) + '</div></td></tr>';
+      }
+    });
+    document.getElementById('cot-body').innerHTML = h + '</tbody></table>';
+    document.querySelectorAll('#cot-body tr.row').forEach(function(tr){
+      tr.addEventListener('click', function(){
+        var k = tr.getAttribute('data-k');
+        _cotSel = (_cotSel === k) ? null : k;
+        cotDraw();
+      });
+    });
+  }
+  function loadCot(){
+    fetch(COT_URL, {cache: 'no-store'})
+      .then(function(r){ if (!r.ok) throw new Error('HTTP ' + r.status + ' (ยังไม่ได้รัน workflow Update COT?)'); return r.json(); })
+      .then(function(d){
+        _cot = d;
+        document.getElementById('cot-updated').textContent = 'ข้อมูล COT ณ ' + d.cot_date + ' · อัปเดตล่าสุด (UTC): ' + d.generated_at_utc;
+        document.getElementById('cot-caveat').innerHTML = '<b>ข้อควรระวัง:</b> ' + esc(d.caveat || '');
+        var hl = document.getElementById('cot-hl');
+        if ((d.highlights || []).length) {
+          hl.style.display = 'block';
+          hl.innerHTML = '<b>ไฮไลต์สัปดาห์นี้</b><br>' + d.highlights.map(esc).join('<br>');
+        }
+        if ((d.skipped || []).length) {
+          hl.style.display = 'block';
+          hl.innerHTML += '<br><span style="color:#9a3412">ดึงไม่สำเร็จ: ' + d.skipped.map(function(s){ return esc(s.name + ' (' + s.reason + ')'); }).join(', ') + '</span>';
+        }
+        cotCats(); cotDraw();
+      })
+      .catch(function(err){
+        document.getElementById('cot-body').innerHTML = '<div class="sig-error">โหลดข้อมูลไม่สำเร็จ: ' + err.message + '</div>';
       });
   }
 
