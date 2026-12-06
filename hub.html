@@ -24,9 +24,9 @@
   iframe.active{display:block;}
 
   /* ── Native tabs (own data, not iframes) ── */
-  #panel-signals,#panel-set100,#panel-etf{position:absolute;top:0;left:0;width:100%;height:100%;overflow-y:auto;
+  #panel-signals,#panel-set100,#panel-etf,#panel-rrg{position:absolute;top:0;left:0;width:100%;height:100%;overflow-y:auto;
     background:#fff;display:none;padding:20px 24px 56px;box-sizing:border-box;}
-  #panel-signals.active,#panel-set100.active,#panel-etf.active{display:block;}
+  #panel-signals.active,#panel-set100.active,#panel-etf.active,#panel-rrg.active{display:block;}
   .sig-wrap{max-width:1240px;margin:0 auto;}
   .sig-head{margin-bottom:14px;}
   .sig-head h1{font-size:20px;margin:0 0 4px;color:var(--ink);}
@@ -53,6 +53,19 @@
   .grp-bar{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;}
   .grp-bar button{border:1px solid #d9c9f0;background:#fff;color:var(--scb-d);border-radius:100px;padding:6px 14px;font-size:12.5px;font-weight:700;cursor:pointer;}
   .grp-bar button.on{background:var(--scb-d);color:#fff;border-color:var(--scb-d);}
+  .rrg-ctl{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:10px;}
+  .rrg-ctl .lbl2{font-size:12px;color:#666;font-weight:700;}
+  .rrg-ctl input[type=text]{border:1px solid #d9c9f0;border-radius:100px;padding:6px 14px;font-size:12.5px;width:150px;}
+  .rrg-ctl button.mini{border:1px solid #d9c9f0;background:#fff;color:var(--scb-d);border-radius:6px;padding:4px 10px;font-size:12px;font-weight:700;cursor:pointer;}
+  .rrg-ctl button.mini.on{background:var(--scb-d);color:#fff;border-color:var(--scb-d);}
+  #rrg-svg-wrap{margin-top:12px;width:100%;max-width:980px;}
+  #rrg-svg{width:100%;height:auto;background:#fff;border:1px solid #e5e7eb;border-radius:10px;}
+  #rrg-tip{position:fixed;pointer-events:none;background:#1a1a1a;color:#fff;font-size:12px;padding:6px 9px;border-radius:6px;display:none;z-index:9;line-height:1.5;}
+  .rrg-legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12px;margin-top:10px;color:#444;}
+  .rrg-legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;}
+  .rrg-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin-top:14px;}
+  .rrg-q{border:1px solid #e5e7eb;border-radius:10px;padding:10px 12px;font-size:12px;line-height:1.7;}
+  .rrg-q b{display:block;margin-bottom:2px;}
   .pos{color:#047857;font-weight:700;} .neg{color:#dc2626;font-weight:700;}
   .sig-loading,.sig-error{color:#888;font-size:13px;padding:20px 0;}
 </style>
@@ -63,6 +76,7 @@
       <a data-target="panel-signals" class="active">Market Signals</a>
       <a data-target="panel-set100">SET100 Signals</a>
       <a data-target="panel-etf">Performance</a>
+      <a data-target="panel-rrg">RRG</a>
       <a data-target="frame-longterm">Long-term Markets</a>
     </nav>
   </div>
@@ -102,11 +116,38 @@
         <div id="etf-body"><div class="sig-loading">กำลังโหลดข้อมูล...</div></div>
       </div>
     </div>
+
+    <div id="panel-rrg">
+      <div class="sig-wrap">
+        <div class="sig-head">
+          <h1>RRG - Relative Rotation Graph</h1>
+          <p id="rrg-note">กำลังโหลด...</p>
+          <p id="rrg-updated" style="margin-top:4px"></p>
+        </div>
+        <div id="rrg-groups" class="grp-bar"></div>
+        <div class="rrg-ctl">
+          <span class="lbl2">ความยาวหาง (สัปดาห์):</span><span id="rrg-tails"></span>
+          <input type="text" id="rrg-search" placeholder="ค้นหา เช่น NVDA">
+          <button class="mini" id="rrg-clear">ล้างการเลือก</button>
+        </div>
+        <div id="rrg-bench" class="sig-head" style="margin:8px 0 0"></div>
+        <div id="rrg-svg-wrap"><svg id="rrg-svg" viewBox="0 0 900 600"></svg></div>
+        <div class="rrg-legend">
+          <span><i style="background:#16a34a"></i>Leading (แข็งแรง+เร่ง)</span>
+          <span><i style="background:#ca8a04"></i>Weakening (แข็งแรงแต่ชะลอ)</span>
+          <span><i style="background:#dc2626"></i>Lagging (อ่อนแอ+ชะลอ)</span>
+          <span><i style="background:#2563eb"></i>Improving (อ่อนแอแต่เริ่มเร่ง)</span>
+        </div>
+        <div id="rrg-list" class="rrg-list"></div>
+      </div>
+    </div>
+    <div id="rrg-tip"></div>
   </div>
 
 <script>
   var SIGNALS_URL = 'https://arnupapchomsri-cloud.github.io/market-signal/data/signals.json';
   var SET100_URL  = 'https://arnupapchomsri-cloud.github.io/market-signal/data/set100_signals.json';
+  var RRG_URL     = 'https://arnupapchomsri-cloud.github.io/market-signal/data/rrg.json';
   var ETF_URL     = 'https://arnupapchomsri-cloud.github.io/market-signal/data/etf_perf.json';
 
   // Each panel loads its data the first time its tab is opened.
@@ -115,7 +156,7 @@
       var targetId = link.getAttribute('data-target');
       document.querySelectorAll('.site-nav a').forEach(function(a){ a.classList.remove('active'); });
       link.classList.add('active');
-      document.querySelectorAll('iframe, #panel-signals, #panel-set100, #panel-etf').forEach(function(f){ f.classList.remove('active'); });
+      document.querySelectorAll('iframe, #panel-signals, #panel-set100, #panel-etf, #panel-rrg').forEach(function(f){ f.classList.remove('active'); });
       var frame = document.getElementById(targetId);
       if (frame.tagName === 'IFRAME' && !frame.getAttribute('src') && frame.getAttribute('data-src')) {
         frame.setAttribute('src', frame.getAttribute('data-src'));
@@ -128,6 +169,10 @@
       if (targetId === 'panel-set100' && !window._sig100Loaded) {
         window._sig100Loaded = true;
         loadSignals(SET100_URL, 'sig100-methodology', 'sig100-updated', 'sig100-body');
+      }
+      if (targetId === 'panel-rrg' && !window._rrgLoaded) {
+        window._rrgLoaded = true;
+        loadRrg();
       }
       if (targetId === 'panel-etf' && !window._etfLoaded) {
         window._etfLoaded = true;
@@ -241,6 +286,111 @@
       .catch(function(err){
         document.getElementById('etf-body').innerHTML = '<div class="sig-error">โหลดข้อมูลไม่สำเร็จ: ' + err.message + '</div>';
       });
+  }
+
+  // ── RRG tab ──
+  var _rrg = null, _rrgGroup = null, _rrgTail = 8, _rrgSel = {}, _rrgQuery = '';
+  var QCOL = {Leading:'#16a34a', Weakening:'#ca8a04', Lagging:'#dc2626', Improving:'#2563eb'};
+  var QBG  = {Leading:'#f0fdf4', Weakening:'#fefce8', Lagging:'#fef2f2', Improving:'#eff6ff'};
+  function rrgGroups(){
+    var names = Object.keys(_rrg.groups || {});
+    document.getElementById('rrg-groups').innerHTML = names.map(function(n){
+      var c = _rrg.groups[n].points ? Object.keys(_rrg.groups[n].points).length : 0;
+      return '<button data-g="' + n + '" class="' + (n === _rrgGroup ? 'on' : '') + '">' + n + ' (' + c + ')</button>';
+    }).join('');
+    document.querySelectorAll('#rrg-groups button').forEach(function(b){
+      b.addEventListener('click', function(){ _rrgGroup = b.getAttribute('data-g'); _rrgSel = {}; rrgGroups(); rrgDraw(); });
+    });
+    var maxT = _rrg.tail_weeks || 8;
+    document.getElementById('rrg-tails').innerHTML = [4,8,13,26].filter(function(t){ return t <= maxT; }).map(function(t){
+      return '<button class="mini ' + (t === _rrgTail ? 'on' : '') + '" data-t="' + t + '">' + t + '</button>';
+    }).join(' ');
+    document.querySelectorAll('#rrg-tails button').forEach(function(b){
+      b.addEventListener('click', function(){ _rrgTail = parseInt(b.getAttribute('data-t'), 10); rrgGroups(); rrgDraw(); });
+    });
+  }
+  function esc(t){ return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;'); }
+  function rrgDraw(){
+    var g = _rrg.groups[_rrgGroup];
+    document.getElementById('rrg-bench').innerHTML = '<p>เทียบกับ: <b>' + esc(g.benchmark_label) + '</b> (' + esc(g.benchmark) + ') · ข้อมูลถึง ' + (g.as_of || '-') + '</p>';
+    var keys = Object.keys(g.points).filter(function(k){ return !g.points[k].error; });
+    var bad = Object.keys(g.points).filter(function(k){ return g.points[k].error; });
+    var T = _rrgTail;
+    var W = 900, H = 600, L = 54, R = 16, Tp = 14, B = 40;
+    var maxx = 0.5, maxy = 0.5;
+    keys.forEach(function(k){
+      g.points[k].tail.slice(-T).forEach(function(p){ maxx = Math.max(maxx, Math.abs(p[0]-100)); maxy = Math.max(maxy, Math.abs(p[1]-100)); });
+    });
+    maxx *= 1.12; maxy *= 1.12;
+    function X(v){ return L + (v - (100 - maxx)) / (2*maxx) * (W - L - R); }
+    function Y(v){ return Tp + (1 - (v - (100 - maxy)) / (2*maxy)) * (H - Tp - B); }
+    var cx = X(100), cy = Y(100);
+    var s = '';
+    s += '<rect x="' + cx + '" y="' + Tp + '" width="' + (W-R-cx) + '" height="' + (cy-Tp) + '" fill="' + QBG.Leading + '"/>';
+    s += '<rect x="' + cx + '" y="' + cy + '" width="' + (W-R-cx) + '" height="' + (H-B-cy) + '" fill="' + QBG.Weakening + '"/>';
+    s += '<rect x="' + L + '" y="' + cy + '" width="' + (cx-L) + '" height="' + (H-B-cy) + '" fill="' + QBG.Lagging + '"/>';
+    s += '<rect x="' + L + '" y="' + Tp + '" width="' + (cx-L) + '" height="' + (cy-Tp) + '" fill="' + QBG.Improving + '"/>';
+    s += '<text x="' + (W-R-8) + '" y="' + (Tp+18) + '" text-anchor="end" font-size="14" font-weight="700" fill="' + QCOL.Leading + '">LEADING</text>';
+    s += '<text x="' + (W-R-8) + '" y="' + (H-B-8) + '" text-anchor="end" font-size="14" font-weight="700" fill="' + QCOL.Weakening + '">WEAKENING</text>';
+    s += '<text x="' + (L+8) + '" y="' + (H-B-8) + '" font-size="14" font-weight="700" fill="' + QCOL.Lagging + '">LAGGING</text>';
+    s += '<text x="' + (L+8) + '" y="' + (Tp+18) + '" font-size="14" font-weight="700" fill="' + QCOL.Improving + '">IMPROVING</text>';
+    s += '<line x1="' + cx + '" y1="' + Tp + '" x2="' + cx + '" y2="' + (H-B) + '" stroke="#9ca3af"/>';
+    s += '<line x1="' + L + '" y1="' + cy + '" x2="' + (W-R) + '" y2="' + cy + '" stroke="#9ca3af"/>';
+    s += '<text x="' + ((L+W-R)/2) + '" y="' + (H-8) + '" text-anchor="middle" font-size="12" fill="#555">RS-Ratio (ความแข็งแรงเทียบตลาดอ้างอิง) →</text>';
+    s += '<text transform="translate(14,' + ((Tp+H-B)/2) + ') rotate(-90)" text-anchor="middle" font-size="12" fill="#555">RS-Momentum →</text>';
+    var hasSel = Object.keys(_rrgSel).length > 0, q = _rrgQuery.toLowerCase();
+    var showLabels = keys.length <= 40;
+    var order = keys.slice().sort(function(a, b){ return (_rrgSel[a] ? 1 : 0) - (_rrgSel[b] ? 1 : 0); });
+    order.forEach(function(k){
+      var p = g.points[k], tail = p.tail.slice(-T), col = QCOL[p.quadrant];
+      var match = q && (k.toLowerCase().indexOf(q) >= 0 || (p.label || '').toLowerCase().indexOf(q) >= 0);
+      var sel = _rrgSel[k] || match;
+      var dim = (hasSel && !_rrgSel[k]) || (q && !match);
+      var op = dim ? 0.12 : 1;
+      var pts = tail.map(function(t){ return X(t[0]).toFixed(1) + ',' + Y(t[1]).toFixed(1); }).join(' ');
+      var last = tail[tail.length-1];
+      s += '<g data-k="' + esc(k) + '" style="cursor:pointer" opacity="' + op + '">';
+      s += '<polyline points="' + pts + '" fill="none" stroke="' + col + '" stroke-width="' + (sel ? 2.2 : 1.1) + '" stroke-opacity="0.65"/>';
+      tail.slice(0, -1).forEach(function(t){ s += '<circle cx="' + X(t[0]).toFixed(1) + '" cy="' + Y(t[1]).toFixed(1) + '" r="2" fill="' + col + '" fill-opacity="0.5"/>'; });
+      s += '<circle cx="' + X(last[0]).toFixed(1) + '" cy="' + Y(last[1]).toFixed(1) + '" r="' + (sel ? 7 : 5) + '" fill="' + col + '" stroke="#fff" stroke-width="1.2"/>';
+      if (showLabels || sel) s += '<text x="' + (X(last[0]) + 8).toFixed(1) + '" y="' + (Y(last[1]) + 4).toFixed(1) + '" font-size="11" font-weight="700" fill="#1a1a1a">' + esc(k) + '</text>';
+      s += '</g>';
+    });
+    var svg = document.getElementById('rrg-svg');
+    svg.innerHTML = s;
+    var tip = document.getElementById('rrg-tip');
+    svg.querySelectorAll('g[data-k]').forEach(function(el){
+      var k = el.getAttribute('data-k'), p = g.points[k];
+      el.addEventListener('mousemove', function(e){
+        tip.style.display = 'block'; tip.style.left = (e.clientX + 12) + 'px'; tip.style.top = (e.clientY + 12) + 'px';
+        tip.innerHTML = '<b>' + esc(k) + '</b> ' + esc(p.label || '') + '<br>' + p.quadrant + ' · Ratio ' + p.x.toFixed(2) + ' · Mom ' + p.y.toFixed(2);
+      });
+      el.addEventListener('mouseleave', function(){ tip.style.display = 'none'; });
+      el.addEventListener('click', function(){ if (_rrgSel[k]) delete _rrgSel[k]; else _rrgSel[k] = true; rrgDraw(); });
+    });
+    var byQ = {Leading:[], Weakening:[], Lagging:[], Improving:[]};
+    keys.forEach(function(k){ byQ[g.points[k].quadrant].push(k); });
+    var lst = ['Leading','Weakening','Improving','Lagging'].map(function(qn){
+      return '<div class="rrg-q" style="border-top:3px solid ' + QCOL[qn] + '"><b style="color:' + QCOL[qn] + '">' + qn + ' (' + byQ[qn].length + ')</b>' + (byQ[qn].map(esc).join(', ') || '-') + '</div>';
+    }).join('');
+    if (bad.length) lst += '<div class="rrg-q"><b>ข้อมูลไม่พอ (' + bad.length + ')</b>' + bad.map(esc).join(', ') + '</div>';
+    document.getElementById('rrg-list').innerHTML = lst;
+  }
+  function loadRrg(){
+    fetch(RRG_URL, {cache: 'no-store'})
+      .then(function(r){ if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(function(d){
+        _rrg = d;
+        var names = Object.keys(d.groups || {});
+        if (!names.length) { document.getElementById('rrg-note').textContent = 'ไม่มีข้อมูล'; return; }
+        _rrgGroup = names[0];
+        document.getElementById('rrg-note').textContent = d.note || '';
+        document.getElementById('rrg-updated').textContent = d.generated_at_utc ? ('อัปเดตล่าสุด (UTC): ' + d.generated_at_utc) : '';
+        rrgGroups(); rrgDraw();
+        document.getElementById('rrg-search').addEventListener('input', function(e){ _rrgQuery = e.target.value.trim(); rrgDraw(); });
+        document.getElementById('rrg-clear').addEventListener('click', function(){ _rrgSel = {}; _rrgQuery = ''; document.getElementById('rrg-search').value = ''; rrgDraw(); });
+      })
+      .catch(function(err){ document.getElementById('rrg-note').textContent = 'โหลดข้อมูลไม่สำเร็จ: ' + err.message; });
   }
 
   // First tab is Market Signals: load it right away.
