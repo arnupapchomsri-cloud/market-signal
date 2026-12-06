@@ -81,6 +81,7 @@
   .cot-table tr.sel td{background:#f1e9fb;}
   .cot-hi{background:#fff;border:1px solid #e5def2;border-radius:8px;padding:10px 14px;font-size:12.5px;line-height:1.8;margin-top:12px;max-width:980px;}
   .cot-detail{background:#fff;border:1px solid #d9c9f0;border-radius:10px;padding:14px 18px;margin:8px 0 16px;}
+  .cot-an .b{font-size:12.5px;line-height:1.75;color:#222;margin:2px 0 2px 4px;}
   .cot-detail ul{margin:8px 0 0;padding-left:18px;font-size:12.5px;line-height:1.75;color:#333;}
   .cot-legend{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;margin:6px 0;}
   .cot-legend i{display:inline-block;width:14px;height:3px;vertical-align:middle;margin-right:5px;}
@@ -624,40 +625,68 @@
       b.addEventListener('click', function(){ _cotCat = b.getAttribute('data-c'); cotCats(); cotDraw(); });
     });
   }
-  function cotChart(m){
+  function cotChart(m, big){
     var s = m.series || [];
     if (s.length < 5) return '';
-    var W = 900, H1 = 150, H2 = 130, L = 52, R = 12, T = 8, GAP = 26, n = s.length;
+    var W = 900, L = 58, R = 54, n = s.length;
+    var H1 = big ? 190 : 150, H2 = big ? 150 : 120, H3 = 80, G = 14, T = 8;
+    var Y1 = T, Y2 = Y1 + H1 + G, Y3 = Y2 + H2 + G, HT = Y3 + H3 + 22;
     var x = function(i){ return L + (W - L - R) * i / (n - 1); };
-    var px = s.map(function(r){ return r[1]; }).filter(function(v){ return v != null; });
-    var pmin = Math.min.apply(null, px), pmax = Math.max.apply(null, px), pr = (pmax - pmin) || 1;
-    var yp = function(v){ return T + H1 - (v - pmin) / pr * H1; };
-    var y2 = function(v){ return T + H1 + GAP + H2 - v / 100 * H2; };
-    var svg = '<svg viewBox="0 0 ' + W + ' ' + (T + H1 + GAP + H2 + 22) + '" style="width:100%;max-width:900px;height:auto;background:#fff">';
-    var d = '', started = false;
-    s.forEach(function(r, i){ if (r[1] == null) return; d += (started ? 'L' : 'M') + x(i).toFixed(1) + ' ' + yp(r[1]).toFixed(1); started = true; });
-    svg += '<text x="' + (L + 6) + '" y="' + (T + 14) + '" font-size="11" fill="#666">ราคา</text>';
-    svg += '<text x="' + (L - 4) + '" y="' + (T + 10) + '" font-size="10" fill="#666" text-anchor="end">' + pmax.toPrecision(4) + '</text>';
-    svg += '<text x="' + (L - 4) + '" y="' + (T + H1) + '" font-size="10" fill="#666" text-anchor="end">' + pmin.toPrecision(4) + '</text>';
-    svg += '<rect x="' + L + '" y="' + T + '" width="' + (W - L - R) + '" height="' + H1 + '" fill="none" stroke="#e5e5e5"/>';
-    svg += '<path d="' + d + '" fill="none" stroke="#222" stroke-width="1.6"/>';
-    svg += '<text x="' + (L + 6) + '" y="' + (T + H1 + GAP + 14) + '" font-size="11" fill="#666">COT Index</text>';
-    [0, 10, 50, 90, 100].forEach(function(v){
-      svg += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + y2(v) + '" y2="' + y2(v) + '" stroke="' + ((v === 10 || v === 90) ? '#bbb' : '#eee') + '" stroke-dasharray="' + ((v === 10 || v === 90) ? '4 3' : '0') + '"/>';
-      svg += '<text x="' + (L - 4) + '" y="' + (y2(v) + 3) + '" font-size="10" fill="#666" text-anchor="end">' + v + '</text>';
-    });
-    ['comm','large','small','fund'].forEach(function(g, gi){
-      var dd = '', st = false;
-      s.forEach(function(r, i){ var v = r[2 + gi]; if (v == null) return; dd += (st ? 'L' : 'M') + x(i).toFixed(1) + ' ' + y2(v).toFixed(1); st = true; });
-      svg += '<path d="' + dd + '" fill="none" stroke="' + COT_GCOL[g] + '" stroke-width="1.4"/>';
-    });
-    var step = Math.max(1, Math.floor(n / 6));
-    for (var i = 0; i < n; i += step) svg += '<text x="' + x(i) + '" y="' + (T + H1 + GAP + H2 + 16) + '" font-size="10" fill="#666" text-anchor="middle">' + s[i][0].slice(0, 7) + '</text>';
+    var col = function(j){ return s.map(function(r){ return r[j]; }).filter(function(v){ return v != null; }); };
+    var path = function(j, yf){ var d = '', st = false; s.forEach(function(r, i){ if (r[j] == null) return; d += (st ? 'L' : 'M') + x(i).toFixed(1) + ' ' + yf(r[j]).toFixed(1); st = true; }); return d; };
+    var rng = function(vals, pad){ var mn = Math.min.apply(null, vals), mx = Math.max.apply(null, vals); var p = (mx - mn) * (pad || 0.05) || 1; return [mn - p, mx + p]; };
+    var svg = '<svg viewBox="0 0 ' + W + ' ' + HT + '" style="width:100%;max-width:900px;height:auto;background:#fff;font-family:inherit">';
+    var tag = function(y, txt, fill){ return '<rect x="' + (W - R + 3) + '" y="' + (y - 8) + '" width="' + (R - 5) + '" height="15" fill="' + fill + '"/><text x="' + (W - R + 3 + (R - 5) / 2) + '" y="' + (y + 3) + '" font-size="9.5" fill="#fff" text-anchor="middle">' + txt + '</text>'; };
+    var fmtK = function(v){ return (Math.abs(v) >= 100 ? v.toFixed(0) : v.toFixed(1)); };
+    // price
+    var pr = rng(col(1)), yp = function(v){ return Y1 + H1 - (v - pr[0]) / (pr[1] - pr[0]) * H1; };
+    svg += '<rect x="' + L + '" y="' + Y1 + '" width="' + (W - L - R) + '" height="' + H1 + '" fill="none" stroke="#999"/>';
+    for (var k = 0; k <= 4; k++){ var pv = pr[0] + (pr[1] - pr[0]) * k / 4, yy = yp(pv);
+      svg += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + yy + '" y2="' + yy + '" stroke="#eee"/><text x="' + (L - 4) + '" y="' + (yy + 3) + '" font-size="10" fill="#555" text-anchor="end">' + (pv >= 1000 ? pv.toFixed(0) : pv.toPrecision(3)) + '</text>'; }
+    svg += '<path d="' + path(1, yp) + '" fill="none" stroke="#111" stroke-width="1.3"/>';
+    var lp = col(1); if (lp.length) svg += tag(yp(lp[lp.length - 1]), lp[lp.length - 1] >= 1000 ? lp[lp.length - 1].toFixed(0) : lp[lp.length - 1].toPrecision(4), '#111');
+    svg += '<text x="6" y="' + (Y1 + H1 / 2) + '" font-size="10" fill="#555" transform="rotate(-90 6 ' + (Y1 + H1 / 2) + ')" text-anchor="middle">ราคา (รายสัปดาห์)</text>';
+    // net positions
+    var all = col(2).concat(col(3), col(4), col(5)); var nr = rng(all), yn = function(v){ return Y2 + H2 - (v - nr[0]) / (nr[1] - nr[0]) * H2; };
+    svg += '<rect x="' + L + '" y="' + Y2 + '" width="' + (W - L - R) + '" height="' + H2 + '" fill="none" stroke="#999"/>';
+    for (var k2 = 0; k2 <= 4; k2++){ var nv = nr[0] + (nr[1] - nr[0]) * k2 / 4, y2 = yn(nv);
+      svg += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + y2 + '" y2="' + y2 + '" stroke="#eee"/><text x="' + (L - 4) + '" y="' + (y2 + 3) + '" font-size="10" fill="#555" text-anchor="end">' + fmtK(nv) + '</text>'; }
+    if (nr[0] < 0 && nr[1] > 0) svg += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + yn(0) + '" y2="' + yn(0) + '" stroke="#000" stroke-dasharray="2 2"/>';
+    var GC = [['comm','#8b0000',2,''], ['large','#008000',3,''], ['small','#0000ff',4,''], ['fund','#ff8c00',5,'5 3']];
+    GC.forEach(function(g){ svg += '<path d="' + path(g[2], yn) + '" fill="none" stroke="' + g[1] + '" stroke-width="1.3"' + (g[3] ? ' stroke-dasharray="' + g[3] + '"' : '') + '/>';
+      var cv = col(g[2]); if (cv.length) svg += tag(yn(cv[cv.length - 1]), fmtK(cv[cv.length - 1]), g[1]); });
+    svg += '<text x="6" y="' + (Y2 + H2 / 2) + '" font-size="10" fill="#555" transform="rotate(-90 6 ' + (Y2 + H2 / 2) + ')" text-anchor="middle">net position (พันสัญญา)</text>';
+    // OI
+    var orr = rng(col(6), 0.08), yo = function(v){ return Y3 + H3 - (v - orr[0]) / (orr[1] - orr[0]) * H3; };
+    svg += '<rect x="' + L + '" y="' + Y3 + '" width="' + (W - L - R) + '" height="' + H3 + '" fill="none" stroke="#999"/>';
+    var od = path(6, yo); if (od) svg += '<path d="' + od + 'L' + x(n - 1).toFixed(1) + ' ' + (Y3 + H3) + 'L' + x(0).toFixed(1) + ' ' + (Y3 + H3) + 'Z" fill="#ddd" stroke="none"/><path d="' + od + '" fill="none" stroke="#444" stroke-width="1.2"/>';
+    [0, 1, 2].forEach(function(k3){ var ov = orr[0] + (orr[1] - orr[0]) * k3 / 2; svg += '<text x="' + (L - 4) + '" y="' + (yo(ov) + 3) + '" font-size="10" fill="#555" text-anchor="end">' + fmtK(ov) + '</text>'; });
+    var lo = col(6); if (lo.length) svg += tag(yo(lo[lo.length - 1]), fmtK(lo[lo.length - 1]), '#444');
+    svg += '<text x="6" y="' + (Y3 + H3 / 2) + '" font-size="10" fill="#555" transform="rotate(-90 6 ' + (Y3 + H3 / 2) + ')" text-anchor="middle">OI (พัน)</text>';
+    // x ticks (years)
+    var lastYr = '';
+    s.forEach(function(r, i){ var yr = r[0].slice(0, 4); if (yr !== lastYr && r[0].slice(5, 7) <= '01' && i > 0 && i < n - 8) { svg += '<line x1="' + x(i) + '" x2="' + x(i) + '" y1="' + Y3 + '" y2="' + (Y3 + H3 + 3) + '" stroke="#999"/><text x="' + x(i) + '" y="' + (Y3 + H3 + 15) + '" font-size="10" fill="#555" text-anchor="middle">' + yr + '</text>'; } lastYr = yr; });
     svg += '</svg>';
-    var lg = '<div class="cot-legend"><span><i style="background:#222"></i>ราคา</span>' +
-      '<span><i style="background:#8b0000"></i>Commercial</span><span><i style="background:#008000"></i>Non-commercial</span>' +
-      '<span><i style="background:#0000ff"></i>รายย่อย</span><span><i style="background:#ff8c00"></i>' + esc(m.fund_type || 'กองทุน') + '</span></div>';
+    var lg = '<div class="cot-legend"><span><i style="background:#111"></i>ราคา</span>' +
+      '<span><i style="background:#8b0000"></i>Commercial</span><span><i style="background:#008000"></i>Large Spec (Non-commercial)</span>' +
+      '<span><i style="background:#0000ff"></i>Small Spec (รายย่อย)</span><span><i style="background:#ff8c00"></i>' + esc(m.fund_type || 'กองทุน') + ' (เส้นประ)</span><span><i style="background:#999"></i>OI</span></div>';
     return lg + svg;
+  }
+  function cotIdxBox(m){
+    var g = m.groups || {}, f = function(v){ return v == null ? ' n/a' : ('    ' + v).slice(-4); };
+    var rows = [['Commercial','comm'],['Non-commercial','large'],['Non-reportable','small'],[m.fund_type || 'Fund','fund']];
+    var t = 'COT Index (0-100)   3y   5y   (100 = สูงสุดในช่วงนั้น)\n';
+    rows.forEach(function(r){ var gg = g[r[1]] || {}; t += (r[0] + '                  ').slice(0, 18) + f(gg.idx3y) + ' ' + f(gg.idx5y) + '\n'; });
+    var oi = m.oi_idx || []; t += ('Open interest' + '                  ').slice(0, 18) + f(oi[0]) + ' ' + f(oi[1]);
+    return '<pre style="display:inline-block;border:1px solid #999;border-radius:4px;padding:6px 10px;font-size:11.5px;background:#fafafa;margin:8px 0">' + esc(t) + '</pre>';
+  }
+  function cotItems(m){
+    return '<div class="cot-an">' + (m.analysis || []).map(function(a){
+      if (a[0] === 'h') return '<div style="font-weight:700;margin-top:6px">' + esc(a[1]) + '</div>';
+      if (a[0] === 'b') return '<div class="b">&bull; ' + esc(a[1]) + '</div>';
+      if (a[0] === 's') return '<div class="b" style="font-weight:700">' + esc(a[1]) + '</div>';
+      return '<div class="b" style="color:#555;margin-top:4px">' + esc(a[1]) + '</div>';
+    }).join('') + '</div>';
   }
   function cotDraw(){
     var ms = (_cot.markets || []).filter(function(m){ return _cotCat === 'All' || m.category === _cotCat; });
@@ -671,8 +700,8 @@
         cotIdxCell(g.comm && g.comm.idx3y) + cotIdxCell(g.large && g.large.idx3y) + cotIdxCell(g.small && g.small.idx3y) + cotIdxCell(g.fund && g.fund.idx3y) +
         '<td style="font-size:12px">' + esc(m.oi_read || '-') + '</td></tr>';
       if (m.key === _cotSel) {
-        h += '<tr><td colspan="9" style="padding:0"><div class="cot-detail"><b>' + esc(m.name) + '</b> - ' + esc(m.tilt_text || '') +
-          '<ul>' + (m.analysis || []).map(function(a){ return '<li>' + esc(a[1]) + '</li>'; }).join('') + '</ul>' + cotChart(m) + '</div></td></tr>';
+        h += '<tr><td colspan="9" style="padding:0"><div class="cot-detail"><b>' + esc(m.name) + '</b> | COT (Futures Only) + Open Interest' +
+          cotChart(m) + cotIdxBox(m) + cotItems(m) + '</div></td></tr>';
       }
     });
     document.getElementById('cot-body').innerHTML = h + '</tbody></table>';
@@ -687,32 +716,45 @@
   function cotReport(){
     if (!_cot) { alert('ข้อมูลยังไม่โหลด'); return; }
     var ms = _cot.markets || [];
-    var css = 'body{font-family:Tahoma,"Noto Sans Thai","Leelawadee UI",sans-serif;color:#1a1a1a;margin:0;padding:24px;max-width:1000px;margin:0 auto;font-size:13px}' +
-      'h1{font-size:22px;margin:0 0 4px}h2{font-size:17px;margin:0 0 6px}.sub{color:#666;font-size:12px;margin-bottom:10px}' +
+    var css = 'body{font-family:Tahoma,"Noto Sans Thai","Leelawadee UI",sans-serif;color:#1a1a1a;margin:0 auto;padding:24px;max-width:1000px;font-size:13px}' +
+      'h1{font-size:20px;text-align:center;margin:0 0 12px}h2{font-size:15px;margin:14px 0 4px}p,li{line-height:1.7}.sub{color:#666;font-size:12px;margin-bottom:8px}' +
+      '.pg{page-break-after:always}.pg:last-child{page-break-after:auto}.sit td.l{font-size:10px}' +
       '.warn{background:#fff7ed;border:1px solid #fed7aa;color:#9a3412;border-radius:6px;padding:8px 12px;font-size:12px;margin:10px 0}' +
-      'table{border-collapse:collapse;width:100%;font-size:12px}th{background:#2d1a4a;color:#fff;padding:6px 8px;text-align:center}td{padding:5px 8px;border-bottom:1px solid #eee;text-align:center}' +
-      'td:first-child,th:first-child{text-align:left}.chip{border-radius:100px;padding:1px 8px;font-weight:700;font-size:11px;white-space:nowrap}' +
-      '.pos{color:#047857;font-weight:700}.neg{color:#dc2626;font-weight:700}.mk{page-break-before:always;padding-top:6px}' +
-      'ul{margin:6px 0;padding-left:18px;line-height:1.7}.cot-legend{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;margin:6px 0}' +
-      '.cot-legend i{display:inline-block;width:14px;height:3px;vertical-align:middle;margin-right:5px}' +
+      'table{border-collapse:collapse;width:100%;font-size:10.5px}th{background:#1f3864;color:#fff;padding:4px 5px;text-align:center}td{padding:2px 5px;border:1px solid #ccc;text-align:center;line-height:1.35}.pg h1{margin-top:0}' +
+      'td.l{text-align:left}.chip{border-radius:3px;padding:2px 6px;font-size:11px}' +
+      '.pos{color:#047857}.neg{color:#dc2626}ul{margin:4px 0;padding-left:18px}.b{margin:3px 0}' +
+      '.cot-legend{display:flex;flex-wrap:wrap;gap:12px;font-size:11px;margin:4px 0}.cot-legend i{display:inline-block;width:14px;height:3px;vertical-align:middle;margin-right:4px}' +
       '.btn{position:fixed;top:12px;right:12px;background:#2d1a4a;color:#fff;border:0;border-radius:6px;padding:10px 16px;font-size:14px;cursor:pointer}' +
-      '@media print{.btn{display:none}body{padding:0}}';
+      '@media print{.btn{display:none}body{padding:0}@page{margin:12mm}}';
+    var chip = function(m){ return '<span class="chip" style="background:' + (COT_TILT_BG[m.tilt_code] || '#eee') + '">' + esc(m.tilt_label) + '</span>'; };
+    var pct = function(v, d){ return v == null ? '-' : ((v >= 0 ? '+' : '') + v.toFixed(d == null ? 0 : d) + '%'); };
+    var idx2 = function(g){ return g && g.idx3y != null ? g.idx3y + '/' + (g.idx5y == null ? '-' : g.idx5y) : '-'; };
     var b = '<button class="btn" onclick="window.print()">พิมพ์ / บันทึกเป็น PDF</button>';
-    b += '<h1>รายงาน COT ทุกตลาด</h1><div class="sub">ข้อมูล COT ณ ' + esc(_cot.cot_date) + ' · สร้างเมื่อ ' + esc(_cot.generated_at_utc) + ' (UTC) · ที่มา CFTC และ Yahoo Finance</div>';
-    b += '<div class="warn"><b>ข้อควรระวัง:</b> ' + esc(_cot.caveat || '') + '</div>';
-    if ((_cot.highlights || []).length) b += '<h2>ไฮไลต์สัปดาห์นี้</h2><ul>' + _cot.highlights.map(function(t){ return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>';
-    b += '<h2>สรุปทุกตลาด</h2><table><thead><tr><th>ตลาด</th><th>ป้าย</th><th>ราคา</th><th>13 สัปดาห์</th><th>Comm</th><th>Non-comm</th><th>รายย่อย</th><th>กองทุน</th></tr></thead><tbody>';
-    ms.forEach(function(m){
-      var g = m.groups || {}, ch = m.price_chg_13w_pct;
-      var ix = function(k){ var v = g[k] && g[k].idx3y; return v == null ? '-' : Math.round(v); };
-      b += '<tr><td><b>' + esc(m.name) + '</b></td><td><span class="chip" style="background:' + (COT_TILT_BG[m.tilt_code] || '#eee') + '">' + esc(m.tilt_label) + '</span></td><td>' + m.price + '</td><td>' +
-        (COT_TREND[m.price_trend_13w] || '-') + (ch != null ? ' ' + (ch >= 0 ? '+' : '') + ch + '%' : '') + '</td><td>' + ix('comm') + '</td><td>' + ix('large') + '</td><td>' + ix('small') + '</td><td>' + ix('fund') + '</td></tr>';
+    // guide pages
+    (_cot.guide || []).forEach(function(pg){
+      b += '<div class="pg"><h1>' + esc(pg.title) + '</h1>';
+      pg.sections.forEach(function(sec){
+        b += '<h2>' + esc(sec.heading) + '</h2>';
+        sec.items.forEach(function(it){ b += (it[0] === 'b' ? '<div class="b">&bull; ' : '<p>') + esc(it[1]) + (it[0] === 'b' ? '</div>' : '</p>'); });
+      });
+      b += '</div>';
     });
-    b += '</tbody></table><div class="sub" style="margin-top:8px">COT Index 0-100 เทียบ 3 ปี: ≥90 สุดโต่งฝั่ง long, ≤10 สุดโต่งฝั่ง short ป้ายสร้างตามกฎคงที่ ไม่ใช่คำแนะนำการลงทุน</div>';
+    // summary page
+    b += '<div class="pg"><h1>สรุปการวิเคราะห์ทุกตลาด (COT ณ ' + esc(_cot.cot_date) + ')</h1>';
+    if ((_cot.highlights || []).length) b += '<h2>ไฮไลต์สัปดาห์นี้</h2>' + _cot.highlights.map(function(t){ return '<div class="b">&bull; ' + esc(t) + '</div>'; }).join('');
+    b += '<div class="sub" style="margin-top:6px">' + esc(_cot.caveat || '') + '</div>';
+    b += '<table><thead><tr><th>ตลาด</th><th>ราคา</th><th>13 สัปดาห์</th><th>ห่างจุดสูงสุด 52w</th><th>OI 4 สัปดาห์</th><th>ราคา+OI</th><th>Comm idx</th><th>Large idx</th><th>กองทุน idx</th><th>สรุป COT</th></tr></thead><tbody>';
+    ms.forEach(function(m){ var g = m.groups || {};
+      b += '<tr><td>' + esc(m.name) + '</td><td>' + m.price + '</td><td>' + pct(m.price_chg_13w_pct) + '</td><td>' + pct(m.pct_from_52w_high) + '</td><td>' + pct(m.oi_chg_4w_pct, 1) + '</td><td>' + esc(m.oi_read || '-') + '</td><td>' + idx2(g.comm) + '</td><td>' + idx2(g.large) + '</td><td>' + idx2(g.fund) + '</td><td>' + chip(m) + '</td></tr>'; });
+    b += '</tbody></table><div class="sub" style="margin-top:6px">idx = COT Index 3 ปี/5 ปี (0-100, 100 = net สูงสุดในช่วงนั้น) · สรุป COT: ดูนิยามในคู่มือ หัวข้อ 9</div></div>';
+    // situation page
+    b += '<div class="pg"><h1>สถานการณ์ตอนนี้ของแต่ละตลาด (COT ณ ' + esc(_cot.cot_date) + ')</h1><div class="sub">บอกว่าใครถืออะไรอยู่และสุดโต่งแค่ไหน ไม่ได้บอกว่าราคาจะขึ้นลง (ผล backtest ดูคู่มือ หัวข้อ 10)</div>';
+    b += '<table class="sit"><thead><tr><th>ตลาด</th><th>ป้าย</th><th>สถานการณ์ตอนนี้</th></tr></thead><tbody>';
+    ms.forEach(function(m){ b += '<tr><td class="l">' + esc(m.name) + '</td><td>' + chip(m) + '</td><td class="l">' + esc(m.situation || '') + '</td></tr>'; });
+    b += '</tbody></table></div>';
+    // market pages
     ms.forEach(function(m){
-      b += '<div class="mk"><h2>' + esc(m.name) + ' <span class="chip" style="background:' + (COT_TILT_BG[m.tilt_code] || '#eee') + '">' + esc(m.tilt_label) + '</span></h2>' +
-        '<div class="sub">' + esc(m.category) + ' · COT ' + esc(m.cot_date) + ' · ' + esc(m.tilt_text || '') + '</div>' +
-        cotChart(m) + '<ul>' + (m.analysis || []).map(function(a){ return '<li>' + esc(a[1]) + '</li>'; }).join('') + '</ul></div>';
+      b += '<div class="pg"><h1>' + esc(m.name) + ' | COT (Futures Only) + Open Interest</h1>' + cotChart(m, true) + cotIdxBox(m) + cotItems(m) + '</div>';
     });
     var doc = '<!doctype html><html lang="th"><head><meta charset="utf-8"><title>COT Report ' + esc(_cot.cot_date) + '</title><style>' + css + '</style></head><body>' + b + '</body></html>';
     var url = URL.createObjectURL(new Blob([doc], {type: 'text/html;charset=utf-8'}));
