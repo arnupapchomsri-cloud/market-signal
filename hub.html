@@ -24,9 +24,9 @@
   iframe.active{display:block;}
 
   /* ── Native tabs (own data, not iframes) ── */
-  #panel-overview,#panel-signals,#panel-etf,#panel-rrg,#panel-bt,#panel-cot{position:absolute;top:0;left:0;width:100%;height:100%;overflow-y:auto;
+  #panel-overview,#panel-signals,#panel-etf,#panel-rrg,#panel-bt,#panel-sbt,#panel-cot{position:absolute;top:0;left:0;width:100%;height:100%;overflow-y:auto;
     background:#fff;display:none;padding:20px 24px 56px;box-sizing:border-box;}
-  #panel-overview.active,#panel-signals.active,#panel-etf.active,#panel-rrg.active,#panel-bt.active,#panel-cot.active{display:block;}
+  #panel-overview.active,#panel-signals.active,#panel-etf.active,#panel-rrg.active,#panel-bt.active,#panel-sbt.active,#panel-cot.active{display:block;}
   .sig-wrap{max-width:1240px;margin:0 auto;}
   .sig-head{margin-bottom:14px;}
   .sig-head h1{font-size:20px;margin:0 0 4px;color:var(--ink);}
@@ -130,6 +130,7 @@
       <a data-target="panel-etf">Performance</a>
       <a data-target="panel-rrg">RRG</a>
       <a data-target="panel-bt" style="display:none">RRG Backtest</a>
+      <a data-target="panel-sbt" style="display:none">Signals Backtest</a>
       <a data-target="panel-cot">COT</a>
       <a data-target="frame-longterm">Long-term Markets</a>
     </nav>
@@ -181,9 +182,10 @@
 
     <div id="panel-signals">
       <div class="sig-wrap">
+        <div class="rrg-sw"><button data-go="panel-signals" class="on">สถานะปัจจุบัน</button><button data-go="panel-sbt">Backtest: สถานะไหนพยากรณ์ได้</button></div>
         <div class="sig-head">
           <h1>Market Signals - สภาพแนวโน้มของทุกหลักทรัพย์</h1>
-          <p>แต่ละตัวถูกจัดเป็นหนึ่งในสถานะแนวโน้มตามตำแหน่งของราคาเทียบเส้น EMA20 และ EMA50 บอกว่า "ตอนนี้แนวโน้มเป็นอย่างไร" ไม่ใช่การพยากรณ์ (กฎนี้ยังไม่เคย backtest)</p>
+          <p>แต่ละตัวถูกจัดเป็นหนึ่งในสถานะแนวโน้มตามตำแหน่งของราคาเทียบเส้น EMA20 และ EMA50 บอกว่า "ตอนนี้แนวโน้มเป็นอย่างไร" ไม่ใช่การพยากรณ์ (ดูผล backtest ของกฎนี้ได้ที่ปุ่ม Backtest ด้านบน)</p>
           <p id="sig-updated" style="margin-top:4px"></p>
         </div>
         <details class="sg-how" open>
@@ -257,6 +259,32 @@
         <p style="font-size:11.5px;color:#777;max-width:980px;margin-top:10px">COT Index: 0 = ถือ short มากสุด/long น้อยสุดในรอบ 3 ปี, 100 = ถือ long มากสุด · สีส้ม = สุดโต่งฝั่งสูง (≥90), สีฟ้า = สุดโต่งฝั่งต่ำ (≤10) · ข้อมูลรายสัปดาห์ (CFTC ประกาศวันศุกร์ ข้อมูล ณ วันอังคาร) · ราคาจาก Yahoo Finance (ฟิวเจอร์สต่อเนื่อง)</p>
       </div>
     </div>
+    <div id="panel-sbt">
+      <div class="sig-wrap">
+        <div class="rrg-sw"><button data-go="panel-signals">สถานะปัจจุบัน</button><button data-go="panel-sbt" class="on">Backtest: สถานะไหนพยากรณ์ได้</button></div>
+        <div class="sig-head">
+          <h1>Signals Backtest - สถานะ EMA20/EMA50 พยากรณ์ได้แค่ไหน</h1>
+          <p id="sbt-note">กำลังโหลด...</p>
+          <p id="sbt-updated" style="margin-top:4px"></p>
+        </div>
+        <div id="sbt-groups" class="grp-bar"></div>
+        <div class="rrg-ctl"><span class="lbl2">ดูผลล่วงหน้า (สัปดาห์):</span><span id="sbt-hz"></span></div>
+        <div class="rrg-ctl">
+          <span class="lbl2">แสดงผลแบบ:</span>
+          <button class="mini on" id="sbt-m-ret">ราคาจริง (ขึ้น/ลง)</button>
+          <button class="mini" id="sbt-m-diff">ต่างจาก baseline</button>
+        </div>
+        <div class="rrg-ctl">
+          <span class="lbl2">ช่วงตลาด:</span>
+          <button class="mini on" id="sbt-r-all">ทุกช่วง</button>
+          <button class="mini" id="sbt-r-bear">ตลาดอยู่ขาลง (ณ วันซื้อ)</button>
+          <button class="mini" id="sbt-r-fall">ตลาดลงจริงในช่วงถือ</button>
+        </div>
+        <div id="sbt-body"><div class="sig-loading">กำลังโหลดข้อมูล...</div></div>
+        <div id="sbt-read" class="bt-read"></div>
+        <div class="bt-warn"><b>ข้อควรระวังก่อนเชื่อผล:</b> (1) รายชื่อหลักทรัพย์เป็นของ "วันนี้" ซึ่งมักเป็นตัวที่รอดและโตมา ผลย้อนหลังจึงดูดีเกินจริง โดยเฉพาะหุ้นรายตัว (2) ข้อมูลรายสัปดาห์ซ้อนทับกันและหลักทรัพย์เคลื่อนไหวพร้อมกัน ค่า t จึงมองโลกในแง่ดีเกินจริง (3) ไม่รวมค่าธรรมเนียม/ส่วนต่างราคา (4) ตลาดส่วนใหญ่ขึ้นในช่วงที่ทดสอบ ทุกสถานะจึงมักเป็นบวก ให้เทียบกับ baseline ไม่ใช่เทียบกับศูนย์ (5) ใช้กฎเดียวไม่ได้ปรับพารามิเตอร์ แต่ก็ยังเป็นเพียงอดีต ไม่รับประกันอนาคต</div>
+      </div>
+    </div>
     <div id="panel-bt">
       <div class="sig-wrap">
       <div class="rrg-sw"><button data-go="panel-rrg">แผนภาพ RRG</button><button data-go="panel-bt" class="on">Backtest: quadrant ไหนพยากรณ์ได้</button></div>
@@ -294,6 +322,7 @@
   var SET100_URL  = 'https://arnupapchomsri-cloud.github.io/market-signal/data/set100_signals.json';
   var RRG_URL     = 'https://arnupapchomsri-cloud.github.io/market-signal/data/rrg.json';
   var COT_URL     = 'https://arnupapchomsri-cloud.github.io/market-signal/data/cot.json';
+  var SBT_URL     = 'https://arnupapchomsri-cloud.github.io/market-signal/data/signals_backtest.json';
   var BT_URL      = 'https://arnupapchomsri-cloud.github.io/market-signal/data/rrg_backtest.json';
   var ETF_URL     = 'https://arnupapchomsri-cloud.github.io/market-signal/data/etf_perf.json';
 
@@ -308,7 +337,8 @@
       document.querySelectorAll('.site-nav a').forEach(function(a){ a.classList.remove('active'); });
       link.classList.add('active');
       if (targetId === 'panel-bt') document.querySelector('.site-nav a[data-target="panel-rrg"]').classList.add('active');
-      document.querySelectorAll('iframe, #panel-overview, #panel-signals, #panel-etf, #panel-rrg, #panel-bt, #panel-cot').forEach(function(f){ f.classList.remove('active'); });
+      if (targetId === 'panel-sbt') document.querySelector('.site-nav a[data-target="panel-signals"]').classList.add('active');
+      document.querySelectorAll('iframe, #panel-overview, #panel-signals, #panel-etf, #panel-rrg, #panel-bt, #panel-sbt, #panel-cot').forEach(function(f){ f.classList.remove('active'); });
       var frame = document.getElementById(targetId);
       if (frame.tagName === 'IFRAME' && !frame.getAttribute('src') && frame.getAttribute('data-src')) {
         frame.setAttribute('src', frame.getAttribute('data-src'));
@@ -323,6 +353,7 @@
         window._cotLoaded = true;
         loadCot();
       }
+      if (targetId === 'panel-sbt' && !window._sbtLoaded) { window._sbtLoaded = true; loadSbt(); }
       if (targetId === 'panel-bt' && !window._btLoaded) {
         window._btLoaded = true;
         loadBt();
@@ -749,6 +780,96 @@
         document.getElementById('bt-note').textContent = '';
         document.getElementById('bt-body').innerHTML = '<div class="sig-error">โหลดข้อมูลไม่สำเร็จ: ' + err.message + '</div>';
       });
+  }
+
+  // ── Signals Backtest tab ──
+  var _sbt = null, _sbtGroup = '', _sbtHz = '13', _sbtMode = 'ret', _sbtReg = '';
+  function sbtSet(){
+    document.getElementById('sbt-m-ret').className = 'mini' + (_sbtMode === 'ret' ? ' on' : '');
+    document.getElementById('sbt-m-diff').className = 'mini' + (_sbtMode === 'diff' ? ' on' : '');
+    document.getElementById('sbt-r-all').className = 'mini' + (_sbtReg === '' ? ' on' : '');
+    document.getElementById('sbt-r-bear').className = 'mini' + (_sbtReg === 'BEAR_T' ? ' on' : '');
+    document.getElementById('sbt-r-fall').className = 'mini' + (_sbtReg === 'FALL' ? ' on' : '');
+    if (_sbt) sbtDraw();
+  }
+  document.getElementById('sbt-m-ret').addEventListener('click', function(){ _sbtMode = 'ret'; sbtSet(); });
+  document.getElementById('sbt-m-diff').addEventListener('click', function(){ _sbtMode = 'diff'; sbtSet(); });
+  document.getElementById('sbt-r-all').addEventListener('click', function(){ _sbtReg = ''; sbtSet(); });
+  document.getElementById('sbt-r-bear').addEventListener('click', function(){ _sbtReg = 'BEAR_T'; sbtSet(); });
+  document.getElementById('sbt-r-fall').addEventListener('click', function(){ _sbtReg = 'FALL'; sbtSet(); });
+  function sbtGroups(){
+    var names = Object.keys(_sbt.groups || {});
+    document.getElementById('sbt-groups').innerHTML = names.map(function(n){
+      return '<button data-g="' + esc(n) + '" class="' + (n === _sbtGroup ? 'on' : '') + '">' + esc(n) + '</button>';
+    }).join('');
+    document.querySelectorAll('#sbt-groups button').forEach(function(b){
+      b.addEventListener('click', function(){ _sbtGroup = b.getAttribute('data-g'); sbtGroups(); sbtDraw(); });
+    });
+    document.getElementById('sbt-hz').innerHTML = (_sbt.horizons_weeks || []).map(function(t){
+      return '<button class="mini ' + (String(t) === _sbtHz ? 'on' : '') + '" data-t="' + t + '">' + t + '</button>';
+    }).join(' ');
+    document.querySelectorAll('#sbt-hz button').forEach(function(b){
+      b.addEventListener('click', function(){ _sbtHz = b.getAttribute('data-t'); sbtGroups(); sbtDraw(); });
+    });
+  }
+  function sbtDraw(){
+    var g = _sbt.groups[_sbtGroup];
+    if (!g) return;
+    var blk = (g.horizons || {})[_sbtHz] || {};
+    if (_sbtReg) blk = blk[_sbtReg] || {};
+    var st = _sbt.states || {}, order = ['STRONG_UP','EARLY_UP','PULLBACK','BOUNCE','BREAKDOWN','DOWN','MIXED'];
+    var all = blk.ALL || {};
+    var f = function(v, d){ return (v >= 0 ? '+' : '') + v.toFixed(d == null ? 2 : d); };
+    var rows = order.map(function(k){ return {k: k, c: blk[k] || {}}; });
+    var val = function(c){ return _sbtMode === 'diff' ? c.diff : c.ret; };
+    var h = '<div class="sg-hint" style="margin:6px 0">' + esc(_sbtGroup) + ' · ' + (g.securities || 0) + ' หลักทรัพย์ · ค่าเฉลี่ยทุกครั้ง (baseline): ' + (all.ret != null ? f(all.ret) + '% ราคาขึ้น ' + all.up + '% ของครั้ง (n=' + all.n + ')' : '-') + '</div>';
+    h += '<table class="perf-table bt-table"><thead><tr><th>สถานะ ณ สิ้นสัปดาห์</th><th>' + (_sbtMode === 'diff' ? 'ต่างจาก baseline (จุด)' : 'ราคาเปลี่ยนเฉลี่ย') + '</th><th>ราคาขึ้น % ของครั้ง</th><th>มัธยฐาน</th><th>ต่างจาก baseline</th><th>จำนวนครั้ง</th></tr></thead><tbody>';
+    h += rows.map(function(x){
+      var c = x.c, s = st[x.k] || {label: x.k, cls: 'n0'};
+      var chip = '<span class="st ' + s.cls + '">' + esc(s.label) + '</span>';
+      var v = val(c);
+      if (v == null) return '<tr><td>' + chip + '</td><td colspan="5"><span class="sub">ตัวอย่างน้อยเกินไป (n=' + (c.n || 0) + ')</span></td></tr>';
+      var star = (c.t != null && Math.abs(c.t) >= 2) ? ' ★' : '';
+      return '<tr><td>' + chip + '</td><td style="' + btColor(v) + '"><b class="' + (v >= 0 ? 'pos' : 'neg') + '">' + f(v) + '%' + star + '</b></td>' +
+        '<td>' + c.up + '%</td><td>' + f(c.med) + '%</td><td><b class="' + (c.diff >= 0 ? 'pos' : 'neg') + '">' + f(c.diff) + '</b></td><td>' + c.n + '</td></tr>';
+    }).join('');
+    h += '</tbody></table>';
+    document.getElementById('sbt-body').innerHTML = h;
+    // plain-language reading
+    var ok = rows.filter(function(x){ return x.c.diff != null; });
+    var txt = '';
+    if (ok.length >= 2) {
+      var srt = ok.slice().sort(function(a, b){ return b.c.diff - a.c.diff; });
+      var bst = srt[0], wst = srt[srt.length - 1];
+      var L = function(k){ return '<b>' + esc((st[k] || {label: k}).label) + '</b>'; };
+      txt += '<b>อ่านผล (ล่วงหน้า ' + _sbtHz + ' สัปดาห์):</b> สถานะที่ตามด้วยผลดีที่สุดคือ ' + L(bst.k) + ' (ต่างจาก baseline ' + f(bst.c.diff) + ' จุด, ราคาขึ้น ' + bst.c.up + '% ของครั้ง) แย่ที่สุดคือ ' + L(wst.k) + ' (' + f(wst.c.diff) + ' จุด, ขึ้น ' + wst.c.up + '%). ';
+      var su = blk.STRONG_UP, dn = blk.DOWN;
+      if (su && dn && su.diff != null && dn.diff != null) {
+        var sp = su.diff - dn.diff;
+        if (sp > 1) txt += 'ขาขึ้นแข็งแรงนำหน้าขาลง ' + sp.toFixed(2) + ' จุด แปลว่าในอดีต "แนวโน้มมักต่อเนื่อง" (momentum) ไม่ใช่เด้งกลับ. ';
+        else if (sp < -1) txt += 'ขาลงกลับทำได้ดีกว่าขาขึ้นแข็งแรง ' + (-sp).toFixed(2) + ' จุด แปลว่าในอดีต "มักกลับตัว" (mean-reversion) ในกลุ่มนี้. ';
+        else txt += 'ขาขึ้นแข็งแรงกับขาลงต่างกันเพียง ' + sp.toFixed(2) + ' จุด สัญญาณนี้แยกผลได้ไม่ชัดในกลุ่ม/ช่วงนี้. ';
+      }
+      txt += 'ช่อง ★ = ค่า t ≥ 2 (ยังมองโลกในแง่ดีเกินจริง) ถ้า "ราคาขึ้น %" สูงกว่า 50% แปลว่าซื้อแล้วมักได้กำไรจริง แต่เมื่อตลาดโดยรวมขึ้นแรง ทุกสถานะจะดูดี ให้ดูคอลัมน์ "ต่างจาก baseline" เป็นหลัก';
+    }
+    if (_sbtReg === 'BEAR_T') txt += ' <br><b>ช่วงตลาดขาลง ณ วันซื้อ:</b> นับเฉพาะสัปดาห์ที่ ACWI ต่ำกว่าเส้นเฉลี่ย 40 สัปดาห์ (รู้ได้ตอนตัดสินใจจริง) ตัวอย่างกระจุกในไม่กี่ช่วง เช่น 2018, 2020, 2022';
+    if (_sbtReg === 'FALL') txt += ' <br><b>ช่วงที่ตลาดลงจริง:</b> ใช้ดูว่าสถานะไหนเสียหายน้อยกว่าเมื่อตลาดลง แต่ไม่รู้ล่วงหน้าตอนซื้อ จึงไม่ใช่สัญญาณซื้อขาย';
+    document.getElementById('sbt-read').innerHTML = txt;
+  }
+  function loadSbt(){
+    getJ(SBT_URL).then(function(d){
+      _sbt = d;
+      var names = Object.keys(d.groups || {});
+      if (!names.length) { document.getElementById('sbt-note').textContent = 'ไม่มีข้อมูล'; return; }
+      _sbtGroup = names[0];
+      if ((d.horizons_weeks || []).indexOf(13) < 0) _sbtHz = String((d.horizons_weeks || [4])[0]);
+      document.getElementById('sbt-note').textContent = d.note || '';
+      document.getElementById('sbt-updated').textContent = d.generated_at_utc ? ('อัปเดตล่าสุด (UTC): ' + d.generated_at_utc) : '';
+      sbtGroups(); sbtDraw();
+    }).catch(function(err){
+      document.getElementById('sbt-note').textContent = '';
+      document.getElementById('sbt-body').innerHTML = '<div class="sig-error">โหลดข้อมูลไม่สำเร็จ: ' + esc(err.message) + ' (ยังไม่ได้รัน workflow Backtest Signals?)</div>';
+    });
   }
 
   // ── COT tab ──
