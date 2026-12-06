@@ -24,9 +24,9 @@
   iframe.active{display:block;}
 
   /* ── Native tabs (own data, not iframes) ── */
-  #panel-signals,#panel-set100,#panel-etf,#panel-rrg{position:absolute;top:0;left:0;width:100%;height:100%;overflow-y:auto;
+  #panel-signals,#panel-set100,#panel-etf,#panel-rrg,#panel-bt{position:absolute;top:0;left:0;width:100%;height:100%;overflow-y:auto;
     background:#fff;display:none;padding:20px 24px 56px;box-sizing:border-box;}
-  #panel-signals.active,#panel-set100.active,#panel-etf.active,#panel-rrg.active{display:block;}
+  #panel-signals.active,#panel-set100.active,#panel-etf.active,#panel-rrg.active,#panel-bt.active{display:block;}
   .sig-wrap{max-width:1240px;margin:0 auto;}
   .sig-head{margin-bottom:14px;}
   .sig-head h1{font-size:20px;margin:0 0 4px;color:var(--ink);}
@@ -66,6 +66,13 @@
   .rrg-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin-top:14px;}
   .rrg-q{border:1px solid #e5e7eb;border-radius:10px;padding:10px 12px;font-size:12px;line-height:1.7;}
   .rrg-q b{display:block;margin-bottom:2px;}
+  .bt-warn{background:#fff7ed;border:1px solid #fed7aa;color:#9a3412;border-radius:8px;padding:10px 14px;font-size:12px;line-height:1.7;margin-top:12px;max-width:980px;}
+  .bt-table td,.bt-table th{text-align:center;}
+  .bt-table td:first-child,.bt-table th:first-child{text-align:left;}
+  .bt-table td{font-family:inherit;line-height:1.35;}
+  .bt-table .sub{display:block;font-size:10.5px;color:#777;font-weight:400;}
+  .bt-table td.best{outline:2px solid var(--cyan);outline-offset:-2px;}
+  .bt-read{font-size:12.5px;line-height:1.8;margin-top:14px;max-width:980px;color:#333;}
   .pos{color:#047857;font-weight:700;} .neg{color:#dc2626;font-weight:700;}
   .sig-loading,.sig-error{color:#888;font-size:13px;padding:20px 0;}
 </style>
@@ -77,6 +84,7 @@
       <a data-target="panel-set100">SET100 Signals</a>
       <a data-target="panel-etf">Performance</a>
       <a data-target="panel-rrg">RRG</a>
+      <a data-target="panel-bt">RRG Backtest</a>
       <a data-target="frame-longterm">Long-term Markets</a>
     </nav>
   </div>
@@ -142,12 +150,30 @@
       </div>
     </div>
     <div id="rrg-tip"></div>
+    <div id="panel-bt">
+      <div class="sig-wrap">
+        <div class="sig-head">
+          <h1>RRG Backtest - quadrant ไหนพยากรณ์ได้</h1>
+          <p id="bt-note">กำลังโหลด...</p>
+          <p id="bt-updated" style="margin-top:4px"></p>
+        </div>
+        <div id="bt-groups" class="grp-bar"></div>
+        <div class="rrg-ctl">
+          <span class="lbl2">ดูผลล่วงหน้า (สัปดาห์):</span><span id="bt-hz"></span>
+        </div>
+        <div id="bt-bench" class="sig-head" style="margin:8px 0 0"></div>
+        <div id="bt-body"><div class="sig-loading">กำลังโหลดข้อมูล...</div></div>
+        <div id="bt-read" class="bt-read"></div>
+        <div class="bt-warn"><b>ข้อควรระวังก่อนเชื่อผล:</b> (1) รายชื่อหลักทรัพย์เป็นของ "วันนี้" ซึ่งมักเป็นตัวที่รอดและโตมา ผลย้อนหลังจึงดูดีเกินจริง โดยเฉพาะกลุ่มหุ้นรายตัว (2) ข้อมูลช่วงซ้อนทับและหลักทรัพย์เคลื่อนไหวพร้อมกัน ค่า t จึงมองโลกในแง่ดีเกินจริง (3) ไม่รวมค่าธรรมเนียม/ส่วนต่างราคา (4) ลองหลายชุดพารามิเตอร์ ชุดที่ดูดีที่สุดบางส่วนเป็นเรื่องโชค (5) อดีตไม่รับประกันอนาคต เหมาะใช้เปรียบเทียบว่า quadrant ไหนดีกว่าอันไหน มากกว่าเชื่อตัวเลขเป๊ะๆ</div>
+      </div>
+    </div>
   </div>
 
 <script>
   var SIGNALS_URL = 'https://arnupapchomsri-cloud.github.io/market-signal/data/signals.json';
   var SET100_URL  = 'https://arnupapchomsri-cloud.github.io/market-signal/data/set100_signals.json';
   var RRG_URL     = 'https://arnupapchomsri-cloud.github.io/market-signal/data/rrg.json';
+  var BT_URL      = 'https://arnupapchomsri-cloud.github.io/market-signal/data/rrg_backtest.json';
   var ETF_URL     = 'https://arnupapchomsri-cloud.github.io/market-signal/data/etf_perf.json';
 
   // Each panel loads its data the first time its tab is opened.
@@ -156,7 +182,7 @@
       var targetId = link.getAttribute('data-target');
       document.querySelectorAll('.site-nav a').forEach(function(a){ a.classList.remove('active'); });
       link.classList.add('active');
-      document.querySelectorAll('iframe, #panel-signals, #panel-set100, #panel-etf, #panel-rrg').forEach(function(f){ f.classList.remove('active'); });
+      document.querySelectorAll('iframe, #panel-signals, #panel-set100, #panel-etf, #panel-rrg, #panel-bt').forEach(function(f){ f.classList.remove('active'); });
       var frame = document.getElementById(targetId);
       if (frame.tagName === 'IFRAME' && !frame.getAttribute('src') && frame.getAttribute('data-src')) {
         frame.setAttribute('src', frame.getAttribute('data-src'));
@@ -169,6 +195,10 @@
       if (targetId === 'panel-set100' && !window._sig100Loaded) {
         window._sig100Loaded = true;
         loadSignals(SET100_URL, 'sig100-methodology', 'sig100-updated', 'sig100-body');
+      }
+      if (targetId === 'panel-bt' && !window._btLoaded) {
+        window._btLoaded = true;
+        loadBt();
       }
       if (targetId === 'panel-rrg' && !window._rrgLoaded) {
         window._rrgLoaded = true;
@@ -391,6 +421,97 @@
         document.getElementById('rrg-clear').addEventListener('click', function(){ _rrgSel = {}; _rrgQuery = ''; document.getElementById('rrg-search').value = ''; rrgDraw(); });
       })
       .catch(function(err){ document.getElementById('rrg-note').textContent = 'โหลดข้อมูลไม่สำเร็จ: ' + err.message; });
+  }
+
+  // ── RRG Backtest tab ──
+  var _bt = null, _btGroup = null, _btHz = '13';
+  function btColor(v){
+    if (v == null) return '';
+    var a = Math.min(Math.abs(v) / 8, 1) * 0.35;
+    return v >= 0 ? 'background:rgba(22,163,74,' + a.toFixed(2) + ')' : 'background:rgba(220,38,38,' + a.toFixed(2) + ')';
+  }
+  function btCell(r, best){
+    if (!r || r.excess == null) return '<td>' + (r ? '<span class="sub">n=' + r.n + '</span>' : '-') + '</td>';
+    var star = Math.abs(r.t) >= 2 ? ' ★' : '';
+    return '<td class="' + (best ? 'best' : '') + '" style="' + btColor(r.excess) + '" title="t = ' + r.t + '">' +
+      '<b class="' + (r.excess >= 0 ? 'pos' : 'neg') + '">' + (r.excess >= 0 ? '+' : '') + r.excess.toFixed(2) + '%' + star + '</b>' +
+      '<span class="sub">ชนะตลาด ' + r.hit + '% · n=' + r.n + '</span></td>';
+  }
+  function btGroups(){
+    var names = Object.keys(_bt.groups || {});
+    document.getElementById('bt-groups').innerHTML = names.map(function(n){
+      return '<button data-g="' + n + '" class="' + (n === _btGroup ? 'on' : '') + '">' + n + '</button>';
+    }).join('');
+    document.querySelectorAll('#bt-groups button').forEach(function(b){
+      b.addEventListener('click', function(){ _btGroup = b.getAttribute('data-g'); btGroups(); btDraw(); });
+    });
+    document.getElementById('bt-hz').innerHTML = (_bt.horizons_weeks || []).map(function(t){
+      return '<button class="mini ' + (String(t) === _btHz ? 'on' : '') + '" data-t="' + t + '">' + t + '</button>';
+    }).join(' ');
+    document.querySelectorAll('#bt-hz button').forEach(function(b){
+      b.addEventListener('click', function(){ _btHz = b.getAttribute('data-t'); btGroups(); btDraw(); });
+    });
+  }
+  function btDraw(){
+    var g = _bt.groups[_btGroup];
+    document.getElementById('bt-bench').innerHTML = '<p>เทียบกับ: <b>' + esc(g.benchmark_label) + '</b> · จำนวนหลักทรัพย์ในกลุ่ม: ' + g.securities + ' · พารามิเตอร์ = SMA เร็ว / SMA ช้า / โมเมนตัม (สัปดาห์)</p>';
+    var plist = Object.keys(g.params || {});
+    if (!plist.length) { document.getElementById('bt-body').innerHTML = '<div class="sig-error">ไม่มีข้อมูล</div>'; document.getElementById('bt-read').innerHTML=''; return; }
+    var cols = ['Leading','Weakening','Improving','Lagging'];
+    var rows = plist.map(function(p){
+      var r = g.params[p][_btHz] || {};
+      var spread = (r.Leading && r.Lagging && r.Leading.excess != null && r.Lagging.excess != null) ? +(r.Leading.excess - r.Lagging.excess).toFixed(2) : null;
+      return {p: p, r: r, spread: spread};
+    });
+    var bestSpread = null;
+    rows.forEach(function(x){ if (x.spread != null && (bestSpread == null || x.spread > bestSpread)) bestSpread = x.spread; });
+    var bestPerQ = {};
+    cols.forEach(function(q){
+      var m = null;
+      rows.forEach(function(x){ var v = x.r[q] && x.r[q].excess; if (v != null && (m == null || v > m)) m = v; });
+      bestPerQ[q] = m;
+    });
+    var h = '<table class="perf-table bt-table"><thead><tr><th>พารามิเตอร์</th>' + cols.map(function(c){ return '<th>' + c + '</th>'; }).join('') +
+      '<th>ทั้งหมด (baseline)</th><th>Leading − Lagging</th></tr></thead><tbody>';
+    h += rows.map(function(x){
+      var sp = x.spread == null ? '<td>-</td>' :
+        '<td class="' + (x.spread === bestSpread ? 'best' : '') + '" style="' + btColor(x.spread) + '"><b class="' + (x.spread >= 0 ? 'pos' : 'neg') + '">' + (x.spread >= 0 ? '+' : '') + x.spread.toFixed(2) + ' จุด</b></td>';
+      return '<tr><td><b>' + x.p + '</b></td>' + cols.map(function(q){
+        return btCell(x.r[q], x.r[q] && x.r[q].excess != null && x.r[q].excess === bestPerQ[q]);
+      }).join('') + btCell(x.r.All, false) + sp + '</tr>';
+    }).join('');
+    document.getElementById('bt-body').innerHTML = h + '</tbody></table>';
+    // plain-language reading
+    var best = rows.filter(function(x){ return x.spread === bestSpread; })[0];
+    var txt = '';
+    if (best && best.spread != null) {
+      var r = best.r;
+      txt += '<b>อ่านผล (ล่วงหน้า ' + _btHz + ' สัปดาห์):</b> ชุดที่แยก Leading ออกจาก Lagging ได้ชัดที่สุดคือ <b>' + best.p + '</b> ' +
+        '(Leading ' + (r.Leading.excess >= 0 ? '+' : '') + r.Leading.excess + '% vs Lagging ' + (r.Lagging.excess >= 0 ? '+' : '') + r.Lagging.excess + '% เทียบตลาดอ้างอิง ' +
+        'ส่วนเฉลี่ยทั้งหมดอยู่ที่ ' + (r.All.excess >= 0 ? '+' : '') + r.All.excess + '%). ';
+      txt += best.spread > 0 ? 'ถ้า Leading ชนะ Lagging สม่ำเสมอในหลายกลุ่มและหลายช่วงเวลา แปลว่า RRG มีสัญญาณต่อเนื่อง (momentum) จริง ' :
+        'ค่านี้ติดลบ แปลว่า Lagging กลับมาชนะ Leading คือสัญญาณกลับตัว (mean reversion) มากกว่าตามน้ำ ';
+      txt += 'ช่อง ★ = ค่า t ≥ 2 (ยังมองโลกในแง่ดีเกินจริง ดูข้อควรระวังด้านล่าง) กรอบสีฟ้า = ค่าดีที่สุดในคอลัมน์นั้น';
+    }
+    document.getElementById('bt-read').innerHTML = txt;
+  }
+  function loadBt(){
+    fetch(BT_URL, {cache: 'no-store'})
+      .then(function(r){ if (!r.ok) throw new Error('HTTP ' + r.status + ' (ยังไม่ได้รัน workflow Backtest RRG?)'); return r.json(); })
+      .then(function(d){
+        _bt = d;
+        var names = Object.keys(d.groups || {});
+        if (!names.length) { document.getElementById('bt-note').textContent = 'ไม่มีข้อมูล'; return; }
+        _btGroup = names[0];
+        if ((d.horizons_weeks || []).indexOf(13) < 0) _btHz = String((d.horizons_weeks || [4])[0]);
+        document.getElementById('bt-note').textContent = d.note || '';
+        document.getElementById('bt-updated').textContent = d.generated_at_utc ? ('อัปเดตล่าสุด (UTC): ' + d.generated_at_utc) : '';
+        btGroups(); btDraw();
+      })
+      .catch(function(err){
+        document.getElementById('bt-note').textContent = '';
+        document.getElementById('bt-body').innerHTML = '<div class="sig-error">โหลดข้อมูลไม่สำเร็จ: ' + err.message + '</div>';
+      });
   }
 
   // First tab is Market Signals: load it right away.
