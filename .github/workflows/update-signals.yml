@@ -31,11 +31,14 @@ jobs:
       - name: Fetch performance table
         run: python scripts/fetch_etf_perf.py
 
+      - name: Fetch RRG data
+        run: python scripts/fetch_rrg.py
+
       - name: Commit updated data
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add data/signals.json data/set100_signals.json data/etf_perf.json
+          git add data/signals.json data/set100_signals.json data/etf_perf.json data/rrg.json
           if ! git diff --cached --quiet; then
             git commit -m "chore: daily market signals update"
             git pull --rebase origin main
