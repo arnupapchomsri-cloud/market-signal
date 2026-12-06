@@ -167,6 +167,12 @@
           <button class="mini" id="bt-m-exc">เทียบตลาด</button>
           <button class="mini" id="bt-m-base">ต่างจาก baseline</button>
         </div>
+        <div class="rrg-ctl">
+          <span class="lbl2">ช่วงตลาด:</span>
+          <button class="mini on" id="bt-r-all">ทุกช่วง</button>
+          <button class="mini" id="bt-r-bear">ตลาดอยู่ขาลง (ณ วันซื้อ)</button>
+          <button class="mini" id="bt-r-fall">ตลาดลงจริงในช่วงถือ</button>
+        </div>
         <div id="bt-bench" class="sig-head" style="margin:8px 0 0"></div>
         <div id="bt-body"><div class="sig-loading">กำลังโหลดข้อมูล...</div></div>
         <div id="bt-read" class="bt-read"></div>
@@ -430,7 +436,7 @@
   }
 
   // ── RRG Backtest tab ──
-  var _bt = null, _btGroup = null, _btHz = '13', _btMode = 'ret';
+  var _bt = null, _btGroup = null, _btHz = '13', _btMode = 'ret', _btReg = '';
   function btColor(v){
     if (v == null) return '';
     var a = Math.min(Math.abs(v) / 8, 1) * 0.35;
@@ -472,6 +478,7 @@
     var cols = ['Leading','Weakening','Improving','Lagging'];
     var rows = plist.map(function(p){
       var r = g.params[p][_btHz] || {};
+      if (_btReg) r = r[_btReg] || {};
       if (_btMode === 'base') {
         var usePrice = r.All && r.All.ret != null;
         var ref = r.All ? (usePrice ? r.All.ret : r.All.excess) : null;
@@ -520,8 +527,20 @@
         txt += 'ช่อง ★ = ค่า t ≥ 2 (ยังมองโลกในแง่ดีเกินจริง) กรอบสีฟ้า = ค่าดีที่สุดในคอลัมน์นั้น';
       }
     }
+    if (_btReg === 'BEAR_T') txt += ' <br><b>ช่วงตลาดขาลง ณ วันซื้อ:</b> นับเฉพาะสัปดาห์ที่ตลาดอ้างอิงอยู่ต่ำกว่าเส้นเฉลี่ย 40 สัปดาห์ ซึ่งรู้ได้ตอนตัดสินใจจริง ตัวอย่างน้อยลงและอยู่กระจุกในไม่กี่ช่วง (เช่น 2018, 2020, 2022) ผลจึงไม่นิ่งเท่าแบบทุกช่วง';
+    if (_btReg === 'FALL') txt += ' <br><b>ช่วงที่ตลาดลงจริง:</b> นับเฉพาะครั้งที่ตลาดอ้างอิงติดลบในช่วงถือ ใช้ดูว่า quadrant ไหนลงน้อยหรือเสียหายน้อยกว่าเมื่อตลาดลง แต่ไม่รู้ล่วงหน้าตอนซื้อ จึงเป็นข้อมูลเชิงเข้าใจ ไม่ใช่สัญญาณซื้อขาย';
     document.getElementById('bt-read').innerHTML = txt;
   }
+  function btRegSet(k){
+    _btReg = k;
+    document.getElementById('bt-r-all').className = 'mini' + (k === '' ? ' on' : '');
+    document.getElementById('bt-r-bear').className = 'mini' + (k === 'BEAR_T' ? ' on' : '');
+    document.getElementById('bt-r-fall').className = 'mini' + (k === 'FALL' ? ' on' : '');
+    if (_bt) btDraw();
+  }
+  document.getElementById('bt-r-all').addEventListener('click', function(){ btRegSet(''); });
+  document.getElementById('bt-r-bear').addEventListener('click', function(){ btRegSet('BEAR_T'); });
+  document.getElementById('bt-r-fall').addEventListener('click', function(){ btRegSet('FALL'); });
   function btModeSet(m){
     _btMode = m;
     document.getElementById('bt-m-ret').className = 'mini' + (m === 'ret' ? ' on' : '');
