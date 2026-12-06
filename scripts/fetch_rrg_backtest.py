@@ -73,12 +73,15 @@ def observations(price, bench, fast, slow, mom_n):
     ratio = 100 * rs.rolling(fast).mean() / rs.rolling(slow).mean()
     mom = 100 * ratio / ratio.shift(mom_n)
     out = pd.DataFrame({"q": quad_series(ratio, mom)})
+    # market regime at week t: benchmark below its own 40-week average = down-trend
+    out["bear"] = (df["b"] < df["b"].rolling(40).mean()).astype(bool)
     valid = ratio.notna() & mom.notna()
     for h in HORIZONS:
         fp = df["p"].shift(-h) / df["p"] - 1
         fb = df["b"].shift(-h) / df["b"] - 1
         out[f"x{h}"] = (fp - fb) * 100
         out[f"r{h}"] = fp * 100
+        out[f"bf{h}"] = fb * 100
     return out[valid].dropna(subset=[f"x{HORIZONS[0]}"])
 
 
@@ -109,13 +112,21 @@ def aggregate(frames):
         return None
     allobs = pd.concat(frames, ignore_index=True)
     res = {}
-    for h in HORIZONS:
-        col = f"x{h}"
-        rc = f"r{h}"
-        r = {"All": price_stats(stats(allobs[col], h), allobs[rc])}
+
+    def block(d, h):
+        col, rc = f"x{h}", f"r{h}"
+        r = {"All": price_stats(stats(d[col], h), d[rc])}
         for q in QUADS:
-            m = allobs["q"] == q
-            r[q] = price_stats(stats(allobs.loc[m, col], h), allobs.loc[m, rc])
+            m = d["q"] == q
+            r[q] = price_stats(stats(d.loc[m, col], h), d.loc[m, rc])
+        return r
+
+    for h in HORIZONS:
+        r = block(allobs, h)
+        # BEAR_T: benchmark in a down-trend on the day you would buy (knowable in advance)
+        r["BEAR_T"] = block(allobs[allobs["bear"]], h)
+        # FALL: benchmark actually fell over the holding period (hindsight - "if the market drops")
+        r["FALL"] = block(allobs[allobs[f"bf{h}"] < 0], h)
         res[str(h)] = r
     return res
 
@@ -185,6 +196,7 @@ def main():
         "generated_at_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "params_meaning": "fast SMA / slow SMA / momentum lookback (all in weeks)",
         "horizons_weeks": HORIZONS,
+        "regimes": {"BEAR_T": "benchmark below its 40-week average at purchase date", "FALL": "benchmark fell over the holding period (hindsight)"},
         "note": ("Walk-forward back-test, ~10y of weekly data. Excess = forward return of the security "
                  "minus the benchmark's, in %. CAUTION: (1) survivorship bias - the lists are TODAY's "
                  "constituents/winners, so results are flattered, especially for stock groups; "
