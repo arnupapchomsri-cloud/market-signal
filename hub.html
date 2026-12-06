@@ -161,6 +161,11 @@
         <div class="rrg-ctl">
           <span class="lbl2">ดูผลล่วงหน้า (สัปดาห์):</span><span id="bt-hz"></span>
         </div>
+        <div class="rrg-ctl">
+          <span class="lbl2">แสดงผลแบบ:</span>
+          <button class="mini on" id="bt-m-ret">ราคาจริง (ขึ้น/ลง)</button>
+          <button class="mini" id="bt-m-exc">เทียบตลาด</button>
+        </div>
         <div id="bt-bench" class="sig-head" style="margin:8px 0 0"></div>
         <div id="bt-body"><div class="sig-loading">กำลังโหลดข้อมูล...</div></div>
         <div id="bt-read" class="bt-read"></div>
@@ -424,18 +429,22 @@
   }
 
   // ── RRG Backtest tab ──
-  var _bt = null, _btGroup = null, _btHz = '13';
+  var _bt = null, _btGroup = null, _btHz = '13', _btMode = 'ret';
   function btColor(v){
     if (v == null) return '';
     var a = Math.min(Math.abs(v) / 8, 1) * 0.35;
     return v >= 0 ? 'background:rgba(22,163,74,' + a.toFixed(2) + ')' : 'background:rgba(220,38,38,' + a.toFixed(2) + ')';
   }
   function btCell(r, best){
-    if (!r || r.excess == null) return '<td>' + (r ? '<span class="sub">n=' + r.n + '</span>' : '-') + '</td>';
-    var star = Math.abs(r.t) >= 2 ? ' ★' : '';
-    return '<td class="' + (best ? 'best' : '') + '" style="' + btColor(r.excess) + '" title="t = ' + r.t + '">' +
-      '<b class="' + (r.excess >= 0 ? 'pos' : 'neg') + '">' + (r.excess >= 0 ? '+' : '') + r.excess.toFixed(2) + '%' + star + '</b>' +
-      '<span class="sub">ชนะตลาด ' + r.hit + '% · n=' + r.n + '</span></td>';
+    if (!r) return '<td>-</td>';
+    var ret = _btMode === 'ret';
+    var v = ret ? r.ret : r.excess;
+    if (v == null) return '<td><span class="sub">n=' + r.n + '</span></td>';
+    var star = (!ret && Math.abs(r.t) >= 2) ? ' ★' : '';
+    var sub = ret ? ('ราคาขึ้น ' + r.up + '% ของครั้ง · n=' + r.n) : ('ชนะตลาด ' + r.hit + '% · n=' + r.n);
+    return '<td class="' + (best ? 'best' : '') + '" style="' + btColor(v) + '">' +
+      '<b class="' + (v >= 0 ? 'pos' : 'neg') + '">' + (v >= 0 ? '+' : '') + v.toFixed(2) + '%' + star + '</b>' +
+      '<span class="sub">' + sub + '</span></td>';
   }
   function btGroups(){
     var names = Object.keys(_bt.groups || {});
@@ -452,6 +461,7 @@
       b.addEventListener('click', function(){ _btHz = b.getAttribute('data-t'); btGroups(); btDraw(); });
     });
   }
+  function bv(c){ return _btMode === 'ret' ? c.ret : c.excess; }
   function btDraw(){
     var g = _bt.groups[_btGroup];
     document.getElementById('bt-bench').innerHTML = '<p>เทียบกับ: <b>' + esc(g.benchmark_label) + '</b> · จำนวนหลักทรัพย์ในกลุ่ม: ' + g.securities + ' · พารามิเตอร์ = SMA เร็ว / SMA ช้า / โมเมนตัม (สัปดาห์)</p>';
@@ -460,7 +470,7 @@
     var cols = ['Leading','Weakening','Improving','Lagging'];
     var rows = plist.map(function(p){
       var r = g.params[p][_btHz] || {};
-      var spread = (r.Leading && r.Lagging && r.Leading.excess != null && r.Lagging.excess != null) ? +(r.Leading.excess - r.Lagging.excess).toFixed(2) : null;
+      var spread = (r.Leading && r.Lagging && bv(r.Leading) != null && bv(r.Lagging) != null) ? +(bv(r.Leading) - bv(r.Lagging)).toFixed(2) : null;
       return {p: p, r: r, spread: spread};
     });
     var bestSpread = null;
@@ -468,7 +478,7 @@
     var bestPerQ = {};
     cols.forEach(function(q){
       var m = null;
-      rows.forEach(function(x){ var v = x.r[q] && x.r[q].excess; if (v != null && (m == null || v > m)) m = v; });
+      rows.forEach(function(x){ var v = x.r[q] && bv(x.r[q]); if (v != null && (m == null || v > m)) m = v; });
       bestPerQ[q] = m;
     });
     var h = '<table class="perf-table bt-table"><thead><tr><th>พารามิเตอร์</th>' + cols.map(function(c){ return '<th>' + c + '</th>'; }).join('') +
@@ -477,24 +487,37 @@
       var sp = x.spread == null ? '<td>-</td>' :
         '<td class="' + (x.spread === bestSpread ? 'best' : '') + '" style="' + btColor(x.spread) + '"><b class="' + (x.spread >= 0 ? 'pos' : 'neg') + '">' + (x.spread >= 0 ? '+' : '') + x.spread.toFixed(2) + ' จุด</b></td>';
       return '<tr><td><b>' + x.p + '</b></td>' + cols.map(function(q){
-        return btCell(x.r[q], x.r[q] && x.r[q].excess != null && x.r[q].excess === bestPerQ[q]);
+        return btCell(x.r[q], x.r[q] && bv(x.r[q]) != null && bv(x.r[q]) === bestPerQ[q]);
       }).join('') + btCell(x.r.All, false) + sp + '</tr>';
     }).join('');
     document.getElementById('bt-body').innerHTML = h + '</tbody></table>';
     // plain-language reading
     var best = rows.filter(function(x){ return x.spread === bestSpread; })[0];
     var txt = '';
+    var unit = _btMode === 'ret' ? 'ราคาเปลี่ยนเฉลี่ย' : 'ชนะตลาดเฉลี่ย';
+    var fmt = function(v){ return (v >= 0 ? '+' : '') + v; };
     if (best && best.spread != null) {
       var r = best.r;
-      txt += '<b>อ่านผล (ล่วงหน้า ' + _btHz + ' สัปดาห์):</b> ชุดที่แยก Leading ออกจาก Lagging ได้ชัดที่สุดคือ <b>' + best.p + '</b> ' +
-        '(Leading ' + (r.Leading.excess >= 0 ? '+' : '') + r.Leading.excess + '% vs Lagging ' + (r.Lagging.excess >= 0 ? '+' : '') + r.Lagging.excess + '% เทียบตลาดอ้างอิง ' +
-        'ส่วนเฉลี่ยทั้งหมดอยู่ที่ ' + (r.All.excess >= 0 ? '+' : '') + r.All.excess + '%). ';
-      txt += best.spread > 0 ? 'ถ้า Leading ชนะ Lagging สม่ำเสมอในหลายกลุ่มและหลายช่วงเวลา แปลว่า RRG มีสัญญาณต่อเนื่อง (momentum) จริง ' :
-        'ค่านี้ติดลบ แปลว่า Lagging กลับมาชนะ Leading คือสัญญาณกลับตัว (mean reversion) มากกว่าตามน้ำ ';
-      txt += 'ช่อง ★ = ค่า t ≥ 2 (ยังมองโลกในแง่ดีเกินจริง ดูข้อควรระวังด้านล่าง) กรอบสีฟ้า = ค่าดีที่สุดในคอลัมน์นั้น';
+      txt += '<b>อ่านผล (ล่วงหน้า ' + _btHz + ' สัปดาห์, ' + unit + '):</b> ชุดที่แยก Leading ออกจาก Lagging ชัดที่สุดคือ <b>' + best.p + '</b> (Leading ' + fmt(bv(r.Leading)) + '% vs Lagging ' + fmt(bv(r.Lagging)) + '%, เฉลี่ยทั้งหมด ' + fmt(bv(r.All)) + '%). ';
+      if (_btMode === 'ret') {
+        var qs = ['Leading','Weakening','Improving','Lagging'].filter(function(q){ return r[q] && r[q].up != null; });
+        qs.sort(function(a,b){ return r[b].up - r[a].up; });
+        if (qs.length) txt += 'Quadrant ที่ราคาขึ้นบ่อยที่สุดคือ <b>' + qs[0] + '</b> (ขึ้น ' + r[qs[0]].up + '% ของครั้ง) ส่วนน้อยสุดคือ <b>' + qs[qs.length-1] + '</b> (' + r[qs[qs.length-1]].up + '%). ';
+        txt += 'ถ้าเลข "ราคาขึ้น % ของครั้ง" สูงกว่า 50% แปลว่าซื้อแล้วมักได้กำไรจริง ไม่ใช่แค่ชนะตลาด แต่ช่วงที่ตลาดโดยรวมขึ้นแรง ทุก quadrant จะดูดีขึ้นตามไปด้วย';
+      } else {
+        txt += 'ช่อง ★ = ค่า t ≥ 2 (ยังมองโลกในแง่ดีเกินจริง) กรอบสีฟ้า = ค่าดีที่สุดในคอลัมน์นั้น';
+      }
     }
     document.getElementById('bt-read').innerHTML = txt;
   }
+  function btModeSet(m){
+    _btMode = m;
+    document.getElementById('bt-m-ret').className = 'mini' + (m === 'ret' ? ' on' : '');
+    document.getElementById('bt-m-exc').className = 'mini' + (m === 'exc' ? ' on' : '');
+    if (_bt) btDraw();
+  }
+  document.getElementById('bt-m-ret').addEventListener('click', function(){ btModeSet('ret'); });
+  document.getElementById('bt-m-exc').addEventListener('click', function(){ btModeSet('exc'); });
   function loadBt(){
     fetch(BT_URL, {cache: 'no-store'})
       .then(function(r){ if (!r.ok) throw new Error('HTTP ' + r.status + ' (ยังไม่ได้รัน workflow Backtest RRG?)'); return r.json(); })
