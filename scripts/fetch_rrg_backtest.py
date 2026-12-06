@@ -78,6 +78,7 @@ def observations(price, bench, fast, slow, mom_n):
         fp = df["p"].shift(-h) / df["p"] - 1
         fb = df["b"].shift(-h) / df["b"] - 1
         out[f"x{h}"] = (fp - fb) * 100
+        out[f"r{h}"] = fp * 100
     return out[valid].dropna(subset=[f"x{HORIZONS[0]}"])
 
 
@@ -93,6 +94,15 @@ def stats(values, h):
     return {"n": n, "excess": round(mean, 2), "hit": round(float((v > 0).mean() * 100), 1), "t": round(t, 2)}
 
 
+def price_stats(st, rets):
+    """Add absolute price outcome: avg price change (%) and share of times price rose (%)."""
+    v = rets.dropna()
+    if len(v) >= 30:
+        st["ret"] = round(float(v.mean()), 2)
+        st["up"] = round(float((v > 0).mean() * 100), 1)
+    return st
+
+
 def aggregate(frames):
     """frames: list of observation DataFrames -> {horizon: {quadrant|All: stats}}"""
     if not frames:
@@ -101,9 +111,11 @@ def aggregate(frames):
     res = {}
     for h in HORIZONS:
         col = f"x{h}"
-        r = {"All": stats(allobs[col], h)}
+        rc = f"r{h}"
+        r = {"All": price_stats(stats(allobs[col], h), allobs[rc])}
         for q in QUADS:
-            r[q] = stats(allobs.loc[allobs["q"] == q, col], h)
+            m = allobs["q"] == q
+            r[q] = price_stats(stats(allobs.loc[m, col], h), allobs.loc[m, rc])
         res[str(h)] = r
     return res
 
