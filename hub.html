@@ -171,6 +171,10 @@
         </div>
         <div class="bt-warn" id="cot-caveat" style="margin-top:0;margin-bottom:10px"></div>
         <div id="cot-hl" class="cot-hi" style="display:none"></div>
+        <div class="rrg-ctl" style="margin-bottom:6px">
+          <button class="mini on" id="cot-report" style="padding:8px 16px;font-size:13px">สร้างรายงาน (ทุกตลาด + กราฟ) &rarr; พิมพ์ / บันทึก PDF</button>
+          <span class="lbl2" style="font-weight:400">เปิดหน้ารายงานใหม่ แล้วกดปุ่มพิมพ์ เลือก "Save as PDF"</span>
+        </div>
         <div id="cot-cats" class="grp-bar"></div>
         <div id="cot-body"><div class="sig-loading">กำลังโหลดข้อมูล...</div></div>
         <p style="font-size:11.5px;color:#777;max-width:980px;margin-top:10px">COT Index: 0 = ถือ short มากสุด/long น้อยสุดในรอบ 3 ปี, 100 = ถือ long มากสุด · สีส้ม = สุดโต่งฝั่งสูง (≥90), สีฟ้า = สุดโต่งฝั่งต่ำ (≤10) · ข้อมูลรายสัปดาห์ (CFTC ประกาศวันศุกร์ ข้อมูล ณ วันอังคาร) · ราคาจาก Yahoo Finance (ฟิวเจอร์สต่อเนื่อง)</p>
@@ -680,6 +684,42 @@
       });
     });
   }
+  function cotReport(){
+    if (!_cot) { alert('ข้อมูลยังไม่โหลด'); return; }
+    var ms = _cot.markets || [];
+    var css = 'body{font-family:Tahoma,"Noto Sans Thai","Leelawadee UI",sans-serif;color:#1a1a1a;margin:0;padding:24px;max-width:1000px;margin:0 auto;font-size:13px}' +
+      'h1{font-size:22px;margin:0 0 4px}h2{font-size:17px;margin:0 0 6px}.sub{color:#666;font-size:12px;margin-bottom:10px}' +
+      '.warn{background:#fff7ed;border:1px solid #fed7aa;color:#9a3412;border-radius:6px;padding:8px 12px;font-size:12px;margin:10px 0}' +
+      'table{border-collapse:collapse;width:100%;font-size:12px}th{background:#2d1a4a;color:#fff;padding:6px 8px;text-align:center}td{padding:5px 8px;border-bottom:1px solid #eee;text-align:center}' +
+      'td:first-child,th:first-child{text-align:left}.chip{border-radius:100px;padding:1px 8px;font-weight:700;font-size:11px;white-space:nowrap}' +
+      '.pos{color:#047857;font-weight:700}.neg{color:#dc2626;font-weight:700}.mk{page-break-before:always;padding-top:6px}' +
+      'ul{margin:6px 0;padding-left:18px;line-height:1.7}.cot-legend{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;margin:6px 0}' +
+      '.cot-legend i{display:inline-block;width:14px;height:3px;vertical-align:middle;margin-right:5px}' +
+      '.btn{position:fixed;top:12px;right:12px;background:#2d1a4a;color:#fff;border:0;border-radius:6px;padding:10px 16px;font-size:14px;cursor:pointer}' +
+      '@media print{.btn{display:none}body{padding:0}}';
+    var b = '<button class="btn" onclick="window.print()">พิมพ์ / บันทึกเป็น PDF</button>';
+    b += '<h1>รายงาน COT ทุกตลาด</h1><div class="sub">ข้อมูล COT ณ ' + esc(_cot.cot_date) + ' · สร้างเมื่อ ' + esc(_cot.generated_at_utc) + ' (UTC) · ที่มา CFTC และ Yahoo Finance</div>';
+    b += '<div class="warn"><b>ข้อควรระวัง:</b> ' + esc(_cot.caveat || '') + '</div>';
+    if ((_cot.highlights || []).length) b += '<h2>ไฮไลต์สัปดาห์นี้</h2><ul>' + _cot.highlights.map(function(t){ return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>';
+    b += '<h2>สรุปทุกตลาด</h2><table><thead><tr><th>ตลาด</th><th>ป้าย</th><th>ราคา</th><th>13 สัปดาห์</th><th>Comm</th><th>Non-comm</th><th>รายย่อย</th><th>กองทุน</th></tr></thead><tbody>';
+    ms.forEach(function(m){
+      var g = m.groups || {}, ch = m.price_chg_13w_pct;
+      var ix = function(k){ var v = g[k] && g[k].idx3y; return v == null ? '-' : Math.round(v); };
+      b += '<tr><td><b>' + esc(m.name) + '</b></td><td><span class="chip" style="background:' + (COT_TILT_BG[m.tilt_code] || '#eee') + '">' + esc(m.tilt_label) + '</span></td><td>' + m.price + '</td><td>' +
+        (COT_TREND[m.price_trend_13w] || '-') + (ch != null ? ' ' + (ch >= 0 ? '+' : '') + ch + '%' : '') + '</td><td>' + ix('comm') + '</td><td>' + ix('large') + '</td><td>' + ix('small') + '</td><td>' + ix('fund') + '</td></tr>';
+    });
+    b += '</tbody></table><div class="sub" style="margin-top:8px">COT Index 0-100 เทียบ 3 ปี: ≥90 สุดโต่งฝั่ง long, ≤10 สุดโต่งฝั่ง short ป้ายสร้างตามกฎคงที่ ไม่ใช่คำแนะนำการลงทุน</div>';
+    ms.forEach(function(m){
+      b += '<div class="mk"><h2>' + esc(m.name) + ' <span class="chip" style="background:' + (COT_TILT_BG[m.tilt_code] || '#eee') + '">' + esc(m.tilt_label) + '</span></h2>' +
+        '<div class="sub">' + esc(m.category) + ' · COT ' + esc(m.cot_date) + ' · ' + esc(m.tilt_text || '') + '</div>' +
+        cotChart(m) + '<ul>' + (m.analysis || []).map(function(a){ return '<li>' + esc(a[1]) + '</li>'; }).join('') + '</ul></div>';
+    });
+    var doc = '<!doctype html><html lang="th"><head><meta charset="utf-8"><title>COT Report ' + esc(_cot.cot_date) + '</title><style>' + css + '</style></head><body>' + b + '</body></html>';
+    var url = URL.createObjectURL(new Blob([doc], {type: 'text/html;charset=utf-8'}));
+    var w = window.open(url, '_blank');
+    if (!w) alert('เบราว์เซอร์บล็อกหน้าต่างใหม่ ให้อนุญาต pop-up สำหรับเว็บนี้แล้วกดอีกครั้ง');
+  }
+  document.getElementById('cot-report').addEventListener('click', cotReport);
   function loadCot(){
     fetch(COT_URL, {cache: 'no-store'})
       .then(function(r){ if (!r.ok) throw new Error('HTTP ' + r.status + ' (ยังไม่ได้รัน workflow Update COT?)'); return r.json(); })
