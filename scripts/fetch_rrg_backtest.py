@@ -30,7 +30,7 @@ import fetch_rrg as rrg
 
 # (fast SMA weeks, slow SMA weeks, momentum lookback weeks)
 PARAMS = [(5, 20, 2), (5, 20, 4), (10, 40, 4), (10, 40, 8), (13, 52, 4), (13, 52, 8), (20, 60, 4)]
-HORIZONS = [1, 4, 8, 13, 26]            # weeks ahead
+HORIZONS = [1, 2, 3, 4, 8, 13, 26]            # weeks ahead
 QUADS = ["Leading", "Weakening", "Lagging", "Improving"]
 POOLED = "All USD groups (pooled, de-duplicated)"
 MIN_WEEKS = 120
