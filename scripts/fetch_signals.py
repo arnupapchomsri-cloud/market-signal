@@ -1,17 +1,7 @@
 #!/usr/bin/env python3
-"""
-Daily market signal fetcher.
-
-For each ticker in TICKERS: pulls ~1y of daily closes via yfinance,
-computes EMA20 / EMA50 (standard exponential moving average), 52-week
-high/low (used as TP/SL reference bands), remaining % to each band, and
-a simple R:R ratio. Writes everything to data/signals.json.
-
-Trend status is fully mechanical (no discretionary calls):
-  - price > EMA20 and price > EMA50            -> UPTREND
-  - price < EMA20 and price < EMA50            -> DOWNTREND
-  - anything else (mixed)                       -> SIDEWAYS / MIXED
-"""
+"""Daily market signal fetcher (ETFs / indices / FX / crypto).
+Status is mechanical: UPTREND if price > EMA20 and EMA50, DOWNTREND if below both,
+otherwise SIDEWAYS / MIXED. Educational use only, not investment advice."""
 
 import json
 import sys
@@ -24,6 +14,16 @@ except ImportError:
     print("Missing dependency: pip install yfinance pandas", file=sys.stderr)
     raise
 
+OUT_FILE = "data/signals.json"
+METHODOLOGY = (
+    "EMA20/EMA50 = % price is above/below the 20- and 50-day exponential "
+    "moving average. TP/SL reference = 52-week high/low of daily closes. "
+    "R:R = remaining upside % to 52w high divided by remaining downside % "
+    "to 52w low. Status is mechanical: UPTREND if price is above both EMAs, "
+    "DOWNTREND if below both, otherwise SIDEWAYS / MIXED. Educational use "
+    "only, not investment advice."
+)
+
 TICKERS = {
     "XLE":    ("XLE",       "Energy Select Sector SPDR"),
     "XLF":    ("XLF",       "Financial Select Sector SPDR"),
@@ -32,6 +32,8 @@ TICKERS = {
     "XLV":    ("XLV",       "Health Care Select Sector SPDR"),
     "XLY":    ("XLY",       "Consumer Discretionary Select SPDR"),
     "XLP":    ("XLP",       "Consumer Staples Select SPDR"),
+    "XLC":    ("XLC",       "Communication Services Select SPDR"),
+    "XLRE":   ("XLRE",      "Real Estate Select Sector SPDR"),
     "SOXX":   ("SOXX",      "iShares Semiconductor ETF"),
     "SPX":    ("^GSPC",     "S&P 500"),
     "IXIC":   ("^IXIC",     "Nasdaq Composite"),
@@ -41,21 +43,19 @@ TICKERS = {
     "KOSPI":  ("^KS11",     "KOSPI Composite (Korea)"),
     "HSI":    ("^HSI",      "Hang Seng Index (Hong Kong)"),
     "CSI300": ("000300.SS", "CSI 300 Index (China)"),
-    "GOLD":   ("GLD",       "SPDR Gold Shares ETF"),
-    "BTCUSD": ("BTC-USD",   "Bitcoin / USD"),
-    "ETHUSD": ("ETH-USD",   "Ethereum / USD"),
-    "ESPO":   ("ESPO",      "VanEck Video Gaming & eSports ETF"),
-    "PSEI":   ("PSEI.PS",   "Philippine Stock Exchange Index"),
     "SET":    ("^SET.BK",   "SET Index (Thailand)"),
     "VNI":    ("^VNINDEX.VN", "VN-Index (Vietnam)"),
-    "XLC":    ("XLC",       "Communication Services Select Sector SPDR"),
-    "XLRE":   ("XLRE",      "Real Estate Select Sector SPDR"),
+    "PSEI":   ("PSEI.PS",   "Philippine Stock Exchange Index"),
+    "GOLD":   ("GLD",       "SPDR Gold Shares ETF"),
     "WTI":    ("CL=F",      "WTI Crude Oil Futures"),
     "DXY":    ("DX-Y.NYB",  "US Dollar Index"),
     "USDTHB": ("THB=X",     "USD / Thai Baht"),
     "USDJPY": ("JPY=X",     "USD / Japanese Yen"),
     "TLT":    ("TLT",       "iShares 20+ Year Treasury Bond ETF"),
     "IEF":    ("IEF",       "iShares 7-10 Year Treasury Bond ETF"),
+    "BTCUSD": ("BTC-USD",   "Bitcoin / USD"),
+    "ETHUSD": ("ETH-USD",   "Ethereum / USD"),
+    "ESPO":   ("ESPO",      "VanEck Video Gaming & eSports ETF"),
 }
 
 
@@ -65,8 +65,7 @@ def ema(series, span):
 
 def get_close_series(hist):
     """yfinance sometimes returns a MultiIndex-column DataFrame even for a
-    single ticker (depending on version/args). Normalize to a plain 1-D
-    Series of closes no matter what shape came back."""
+    single ticker. Normalize to a plain 1-D Series of closes."""
     close = hist["Close"]
     if isinstance(close, pd.DataFrame):
         close = close.iloc[:, 0]
@@ -84,7 +83,6 @@ def compute_signal(yahoo_ticker, label):
         return {"ticker": yahoo_ticker, "label": label, "error": "insufficient_data"}
 
     price = float(close.iloc[-1])
-
     ema20 = float(ema(close, 20).iloc[-1])
     ema50 = float(ema(close, 50).iloc[-1])
     ema20_pct = (price - ema20) / ema20 * 100
@@ -92,7 +90,6 @@ def compute_signal(yahoo_ticker, label):
 
     high_52w = float(close.max())
     low_52w = float(close.min())
-
     up_pct = (high_52w - price) / price * 100
     down_pct = (price - low_52w) / price * 100
     rr = round(up_pct / down_pct, 2) if down_pct > 0 else None
@@ -133,21 +130,12 @@ def main():
 
     payload = {
         "generated_at_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-        "methodology": (
-            "EMA20/EMA50 = % price is above/below the 20- and 50-day exponential "
-            "moving average. TP/SL reference = 52-week high/low of daily closes. "
-            "R:R = remaining upside % to 52w high divided by remaining downside % "
-            "to 52w low. Status is mechanical: UPTREND if price is above both EMAs, "
-            "DOWNTREND if below both, otherwise SIDEWAYS / MIXED. Educational use "
-            "only, not investment advice."
-        ),
+        "methodology": METHODOLOGY,
         "signals": results,
     }
-
-    with open("data/signals.json", "w", encoding="utf-8") as f:
+    with open(OUT_FILE, "w", encoding="utf-8") as f:
         json.dump(payload, f, ensure_ascii=False, indent=2)
-
-    print(f"Wrote data/signals.json with {len(results)} tickers")
+    print(f"Wrote {OUT_FILE} with {len(results)} tickers")
 
 
 if __name__ == "__main__":
