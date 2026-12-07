@@ -9,6 +9,7 @@ Writes data/signals.json:
 """
 
 import json
+import math
 import sys
 from datetime import datetime, timezone
 
@@ -185,8 +186,23 @@ def compute_signal(yahoo_ticker, label):
     if len(close) > 21 and float(close.iloc[-22]):
         chg1m = round((price / float(close.iloc[-22]) - 1) * 100, 1)
 
+    # risk columns: 3-month realised volatility (annualised), how it compares with this security's own
+    # typical level over the window we have (~1y), and the worst peak-to-trough drop in the last year
+    vol63 = volx = mdd1y = None
+    try:
+        lr = (close / close.shift(1)).apply(lambda x: math.log(x) if x and x > 0 else float("nan")).dropna()
+        roll = (lr.rolling(63).std() * math.sqrt(252) * 100).dropna()
+        if len(roll) >= 1:
+            vol63 = round(float(roll.iloc[-1]), 1)
+        if len(roll) >= 60 and float(roll.median()) > 0:
+            volx = round(float(roll.iloc[-1]) / float(roll.median()), 2)
+        mdd1y = round(float((year / year.cummax() - 1).min() * 100), 1)
+    except Exception:
+        pass
+
     return {
         "ticker": yahoo_ticker, "label": label,
+        "vol63": vol63, "volx": volx, "mdd1y": mdd1y,
         "price": round(price, 4), "chg1d_pct": round(chg1d, 2), "chg1m_pct": chg1m,
         "ema20_pct": round(e20p, 2), "ema50_pct": round(e50p, 2),
         "high_52w": round(high_52w, 4), "low_52w": round(low_52w, 4),
