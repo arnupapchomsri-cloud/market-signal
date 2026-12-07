@@ -24,9 +24,9 @@
   iframe.active{display:block;}
 
   /* ── Native tabs (own data, not iframes) ── */
-  #panel-overview,#panel-signals,#panel-etf,#panel-rrg,#panel-bt,#panel-sbt,#panel-cot{position:absolute;top:0;left:0;width:100%;height:100%;overflow-y:auto;
+  #panel-overview,#panel-regime,#panel-signals,#panel-etf,#panel-rrg,#panel-bt,#panel-sbt,#panel-cot{position:absolute;top:0;left:0;width:100%;height:100%;overflow-y:auto;
     background:#fff;display:none;padding:20px 24px 56px;box-sizing:border-box;}
-  #panel-overview.active,#panel-signals.active,#panel-etf.active,#panel-rrg.active,#panel-bt.active,#panel-sbt.active,#panel-cot.active{display:block;}
+  #panel-overview.active,#panel-regime.active,#panel-signals.active,#panel-etf.active,#panel-rrg.active,#panel-bt.active,#panel-sbt.active,#panel-cot.active{display:block;}
   .sig-wrap{max-width:1240px;margin:0 auto;}
   .sig-head{margin-bottom:14px;}
   .sig-head h1{font-size:20px;margin:0 0 4px;color:var(--ink);}
@@ -97,7 +97,7 @@
   .sg-sum div b{display:block;font-size:20px;line-height:1.2;}
   .sg-sum div.on{border-color:var(--scb-d);}
   .sg-tbl td.rd{text-align:left;font-size:11.5px;color:#444;font-family:inherit;max-width:380px;}
-  .sg-tbl td,.sg-tbl th{white-space:nowrap;} .sg-tbl td.rd{white-space:normal;}
+  .sg-tbl td,.sg-tbl th{white-space:nowrap;} .sg-tbl td.rd{white-space:normal;min-width:260px;} #sig-body{overflow-x:auto;}
   .ov-head{background:linear-gradient(135deg,#f5effd,#eef7fd);border:1px solid #d9c9f0;border-radius:12px;padding:14px 18px;font-size:14px;line-height:1.8;max-width:1000px;}
   .ov-head b{color:var(--scb-d);}
   .ov-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(440px,1fr));gap:14px;margin-top:14px;}
@@ -126,6 +126,7 @@
   <div class="site-nav-wrap">
     <nav class="site-nav">
       <a data-target="panel-overview" class="active">ภาพรวม</a>
+      <a data-target="panel-regime">สภาพตลาด</a>
       <a data-target="panel-signals">Market Signals</a>
       <a data-target="panel-etf">Performance</a>
       <a data-target="panel-rrg">RRG</a>
@@ -180,6 +181,18 @@
       </div>
     </div>
 
+    <div id="panel-regime">
+      <div class="sig-wrap">
+        <div class="sig-head">
+          <h1>สภาพตลาด - ความกลัว/ความโลภ และตัวชี้วัดความเครียด</h1>
+          <p>บอก "ตอนนี้ตลาดเครียดหรือสบายใจแค่ไหน" ไม่ใช่สัญญาณซื้อขาย ดัชนีกลัว-โลภในหน้านี้เราคำนวณเองจากข้อมูลฟรี ไม่ใช่ CNN Fear &amp; Greed Index</p>
+          <p id="reg-updated" style="margin-top:4px"></p>
+        </div>
+        <div id="reg-head" class="ov-head">กำลังโหลด...</div>
+        <div id="reg-body"></div>
+        <div class="bt-warn" id="reg-note" style="margin-top:14px"></div>
+      </div>
+    </div>
     <div id="panel-signals">
       <div class="sig-wrap">
         <div class="rrg-sw"><button data-go="panel-signals" class="on">สถานะปัจจุบัน</button><button data-go="panel-sbt">Backtest: สถานะไหนพยากรณ์ได้</button></div>
@@ -191,7 +204,7 @@
         <details class="sg-how" open>
           <summary>วิธีอ่านสถานะ (กดเพื่อซ่อน/แสดง)</summary>
           <div id="sg-legend"></div>
-          <div class="sg-hint">ลำดับจากแข็งแรงไปอ่อนแรง: ขาขึ้นแข็งแรง &rarr; เริ่มฟื้นตัว / พักตัวในขาขึ้น &rarr; เด้งในขาลง &rarr; ขาขึ้นเริ่มเสีย &rarr; ขาลง · R:R = ที่ว่างขึ้นถึงจุดสูง 52 สัปดาห์ หารด้วยที่ว่างลงถึงจุดต่ำ 52 สัปดาห์ (ยิ่งสูงยิ่งเหลือที่ขึ้นมากเทียบกับที่ลง) · ราคาเป็นสกุลเงินของแต่ละตัว</div>
+          <div class="sg-hint">ลำดับจากแข็งแรงไปอ่อนแรง: ขาขึ้นแข็งแรง &rarr; เริ่มฟื้นตัว / พักตัวในขาขึ้น &rarr; เด้งในขาลง &rarr; ขาขึ้นเริ่มเสีย &rarr; ขาลง · R:R = ที่ว่างขึ้นถึงจุดสูง 52 สัปดาห์ หารด้วยที่ว่างลงถึงจุดต่ำ 52 สัปดาห์ (ยิ่งสูงยิ่งเหลือที่ขึ้นมากเทียบกับที่ลง) · ราคาเป็นสกุลเงินของแต่ละตัว · DD สูงสุด 1Y = ราคาเคยร่วงจากจุดสูงสุดลึกสุดกี่ % ในรอบปี · Vol 3M = ความผันผวนต่อปีจากข้อมูล 3 เดือนล่าสุด · Vol เทียบปกติ = Vol 3M หารด้วยค่ากลางของตัวเองในช่วงที่มีข้อมูล (มากกว่า 1.5× = แกว่งแรงผิดปกติ) ใช้ดูความเสี่ยง ไม่ใช่สัญญาณซื้อขาย</div>
         </details>
         <div id="sg-groups" class="grp-bar"></div>
         <div class="rrg-ctl">
@@ -323,6 +336,7 @@
   var RRG_URL     = 'https://arnupapchomsri-cloud.github.io/market-signal/data/rrg.json';
   var COT_URL     = 'https://arnupapchomsri-cloud.github.io/market-signal/data/cot.json';
   var SBT_URL     = 'https://arnupapchomsri-cloud.github.io/market-signal/data/signals_backtest.json';
+  var REGIME_URL  = 'https://arnupapchomsri-cloud.github.io/market-signal/data/regime.json';
   var BT_URL      = 'https://arnupapchomsri-cloud.github.io/market-signal/data/rrg_backtest.json';
   var ETF_URL     = 'https://arnupapchomsri-cloud.github.io/market-signal/data/etf_perf.json';
 
@@ -338,7 +352,7 @@
       link.classList.add('active');
       if (targetId === 'panel-bt') document.querySelector('.site-nav a[data-target="panel-rrg"]').classList.add('active');
       if (targetId === 'panel-sbt') document.querySelector('.site-nav a[data-target="panel-signals"]').classList.add('active');
-      document.querySelectorAll('iframe, #panel-overview, #panel-signals, #panel-etf, #panel-rrg, #panel-bt, #panel-sbt, #panel-cot').forEach(function(f){ f.classList.remove('active'); });
+      document.querySelectorAll('iframe, #panel-overview, #panel-regime, #panel-signals, #panel-etf, #panel-rrg, #panel-bt, #panel-sbt, #panel-cot').forEach(function(f){ f.classList.remove('active'); });
       var frame = document.getElementById(targetId);
       if (frame.tagName === 'IFRAME' && !frame.getAttribute('src') && frame.getAttribute('data-src')) {
         frame.setAttribute('src', frame.getAttribute('data-src'));
@@ -353,6 +367,7 @@
         window._cotLoaded = true;
         loadCot();
       }
+      if (targetId === 'panel-regime' && !window._regLoaded) { window._regLoaded = true; loadRegime(); }
       if (targetId === 'panel-sbt' && !window._sbtLoaded) { window._sbtLoaded = true; loadSbt(); }
       if (targetId === 'panel-bt' && !window._btLoaded) {
         window._btLoaded = true;
@@ -422,17 +437,20 @@
       if (typeof x === 'string' || typeof y === 'string') return dir * String(x || '').localeCompare(String(y || ''));
       if (x == null) return 1; if (y == null) return -1; return dir * (x - y);
     });
-    var cols = [['_k','หลักทรัพย์'],['_ord','สถานะ'],['price','ราคา'],['chg1d_pct','1D'],['chg1m_pct','1M'],['ema20_pct','vs EMA20'],['ema50_pct','vs EMA50'],['from_high_pct','ห่างจุดสูง 52w'],['rr','R:R'],['reading','คำอธิบาย']];
+    var cols = [['_k','หลักทรัพย์'],['_ord','สถานะ'],['price','ราคา'],['chg1d_pct','1D'],['chg1m_pct','1M'],['ema20_pct','vs EMA20'],['ema50_pct','vs EMA50'],['from_high_pct','ห่างจุดสูง 52w'],['mdd1y','DD สูงสุด 1Y'],['vol63','Vol 3M'],['volx','Vol เทียบปกติ'],['rr','R:R'],['reading','คำอธิบาย']];
     var h = '<table class="perf-table sg-tbl"><thead><tr>' + cols.map(function(c){
       return '<th data-k="' + c[0] + '">' + c[1] + (_sgSort.key === c[0] ? (_sgSort.dir > 0 ? ' &#9650;' : ' &#9660;') : '') + '</th>'; }).join('') + '</tr></thead><tbody>';
     h += vis.map(function(r){
-      if (r.error) return '<tr><td><b>' + esc(r._k) + '</b><span class="lbl">' + esc(r.label || '') + '</span></td><td colspan="9" class="sig-err" style="text-align:left">ดึงข้อมูลไม่สำเร็จ: ' + esc(r.error) + '</td></tr>';
+      if (r.error) return '<tr><td><b>' + esc(r._k) + '</b><span class="lbl">' + esc(r.label || '') + '</span></td><td colspan="12" class="sig-err" style="text-align:left">ดึงข้อมูลไม่สำเร็จ: ' + esc(r.error) + '</td></tr>';
       var s = st[r.state] || st.MIXED;
       return '<tr><td><b>' + esc(r._k) + '</b><span class="lbl">' + esc(r.label || '') + '</span></td>' +
         '<td><span class="st ' + s.cls + '" title="' + esc(s.meaning) + '">' + esc(s.label) + '</span></td>' +
         '<td>' + r.price + '</td><td>' + sgPct(r.chg1d_pct, 2) + '</td><td>' + sgPct(r.chg1m_pct) + '</td>' +
         '<td>' + sgPct(r.ema20_pct) + '</td><td>' + sgPct(r.ema50_pct) + '</td>' +
-        '<td>' + (r.from_high_pct != null ? '-' + r.from_high_pct + '%' : '—') + '</td><td>' + (r.rr != null ? r.rr : '—') + '</td>' +
+        '<td>' + (r.from_high_pct != null ? '-' + r.from_high_pct + '%' : '—') + '</td>' +
+        '<td>' + (r.mdd1y != null ? r.mdd1y + '%' : '—') + '</td><td>' + (r.vol63 != null ? r.vol63 + '%' : '—') + '</td>' +
+        '<td>' + (r.volx != null ? '<span class="' + (r.volx >= 1.5 ? 'neg' : (r.volx <= 0.7 ? 'pos' : '')) + '" title="' + (r.volx >= 1.5 ? 'แกว่งแรงกว่าปกติของตัวเอง' : (r.volx <= 0.7 ? 'นิ่งกว่าปกติของตัวเอง' : 'ใกล้เคียงปกติ')) + '">' + r.volx + '×</span>' : '—') + '</td>' +
+        '<td>' + (r.rr != null ? r.rr : '—') + '</td>' +
         '<td class="rd">' + esc(r.reading || '') + '</td></tr>';
     }).join('');
     document.getElementById('sig-body').innerHTML = h + '</tbody></table><div class="sg-hint">แสดง ' + vis.length + ' จาก ' + rows.length + ' รายการ · กดหัวคอลัมน์เพื่อเรียง · กดกล่องสีด้านบนเพื่อกรองตามสถานะ · เอาเมาส์ชี้ที่ป้ายสถานะเพื่อดูความหมาย</div>';
@@ -780,6 +798,94 @@
         document.getElementById('bt-note').textContent = '';
         document.getElementById('bt-body').innerHTML = '<div class="sig-error">โหลดข้อมูลไม่สำเร็จ: ' + err.message + '</div>';
       });
+  }
+
+  // ── Market regime tab ──
+  var REG_COL = {EXTREME_FEAR:'#dc2626', FEAR:'#f97316', NEUTRAL:'#9ca3af', GREED:'#84cc16', EXTREME_GREED:'#16a34a'};
+  function regSpark(series, w, h){
+    if (!series || series.length < 3) return '';
+    var v = series.map(function(x){ return x[1]; }), mn = Math.min.apply(null, v), mx = Math.max.apply(null, v), rg = (mx - mn) || 1;
+    var pts = v.map(function(y, i){ return (i / (v.length - 1) * w).toFixed(1) + ',' + (h - 2 - (y - mn) / rg * (h - 4)).toFixed(1); }).join(' ');
+    return '<svg viewBox="0 0 ' + w + ' ' + h + '" style="width:100%;height:' + h + 'px"><polyline points="' + pts + '" fill="none" stroke="#6b4fa3" stroke-width="1.5"/></svg>';
+  }
+  function regGauge(fg){
+    var cx = 150, cy = 140, r = 110, h = '<svg viewBox="0 0 300 175" style="width:100%;max-width:300px">';
+    var pt = function(val, rad){ var a = Math.PI * (1 - val / 100); return [cx + rad * Math.cos(a), cy - rad * Math.sin(a)]; };
+    fg.zones.forEach(function(z){
+      var a = pt(z.lo, r), b = pt(z.hi, r);
+      h += '<path d="M' + a[0].toFixed(1) + ' ' + a[1].toFixed(1) + ' A' + r + ' ' + r + ' 0 0 1 ' + b[0].toFixed(1) + ' ' + b[1].toFixed(1) + '" fill="none" stroke="' + REG_COL[z.code] + '" stroke-width="22"/>';
+    });
+    var n = pt(fg.value, r - 6);
+    h += '<line x1="' + cx + '" y1="' + cy + '" x2="' + n[0].toFixed(1) + '" y2="' + n[1].toFixed(1) + '" stroke="#222" stroke-width="3" stroke-linecap="round"/><circle cx="' + cx + '" cy="' + cy + '" r="7" fill="#222"/>';
+    h += '<text x="' + cx + '" y="' + (cy + 30) + '" text-anchor="middle" font-size="30" font-weight="700" fill="#222">' + fg.value + '</text>';
+    h += '<text x="12" y="' + (cy + 18) + '" font-size="10" fill="#666">กลัว</text><text x="288" y="' + (cy + 18) + '" font-size="10" fill="#666" text-anchor="end">โลภ</text></svg>';
+    return h;
+  }
+  function regHist(fg){
+    var s = fg.series; if (!s || s.length < 5) return '';
+    var W = 900, H = 200, L = 30, R = 10, T = 8, B = 20, n = s.length;
+    var x = function(i){ return L + (W - L - R) * i / (n - 1); }, y = function(v){ return T + (H - T - B) * (1 - v / 100); };
+    var h = '<svg viewBox="0 0 ' + W + ' ' + H + '" style="width:100%;max-width:900px;background:#fff">';
+    fg.zones.forEach(function(z){ h += '<rect x="' + L + '" y="' + y(z.hi).toFixed(1) + '" width="' + (W - L - R) + '" height="' + (y(z.lo) - y(z.hi)).toFixed(1) + '" fill="' + REG_COL[z.code] + '" opacity="0.13"/>'; });
+    [0, 25, 50, 75, 100].forEach(function(v){ h += '<text x="' + (L - 4) + '" y="' + (y(v) + 3) + '" font-size="9.5" fill="#666" text-anchor="end">' + v + '</text>'; });
+    h += '<polyline fill="none" stroke="#2a1745" stroke-width="1.5" points="' + s.map(function(r, i){ return x(i).toFixed(1) + ',' + y(r[1]).toFixed(1); }).join(' ') + '"/>';
+    var last = ''; s.forEach(function(r, i){ var yr = r[0].slice(0, 4); if (yr !== last && r[0].slice(5, 7) <= '02') { last = yr; h += '<text x="' + x(i).toFixed(1) + '" y="' + (H - 5) + '" font-size="9.5" fill="#666">' + yr + '</text>'; } });
+    return h + '</svg>';
+  }
+  function drawRegime(d){
+    var fg = d.fg, inds = (d.indicators || []).filter(function(i){ return !i.error; });
+    document.getElementById('reg-updated').textContent = d.generated_at_utc ? ('อัปเดตล่าสุด (UTC): ' + d.generated_at_utc) : '';
+    document.getElementById('reg-note').innerHTML = '<b>อ่านอย่างไร / ข้อจำกัด:</b> ' + esc(d.note || '');
+    var warn = inds.filter(function(i){ return i.cls === 'r1' || i.cls === 'o1'; });
+    var head = '';
+    if (fg) {
+      head += 'ดัชนีกลัว-โลภ (คำนวณเอง) อยู่ที่ <b>' + fg.value + '</b> = <b>' + esc(fg.zone_th) + '</b>';
+      if (fg.prev_week != null) head += ' (สัปดาห์ก่อน ' + fg.prev_week + (fg.prev_month != null ? ', เดือนก่อน ' + fg.prev_month : '') + ')';
+      head += '. ';
+    }
+    head += warn.length ? 'ตัวชี้วัดที่ส่งสัญญาณเตือนตอนนี้: <b>' + warn.map(function(i){ return esc(i.label.split(' (')[0]) + ' (' + esc(i.status) + ')'; }).join(', ') + '</b>. ' : 'ตอนนี้ไม่มีตัวชี้วัดไหนส่งสัญญาณเตือนตามเกณฑ์ที่ตั้งไว้. ';
+    head += '<span style="color:#777;font-size:12px">บอกสภาพตลาด ไม่ใช่การพยากรณ์</span>';
+    document.getElementById('reg-head').innerHTML = head;
+    var h = '';
+    if (fg) {
+      h += '<div class="ov-grid"><div class="ov-card" style="text-align:center"><h2>ดัชนีกลัว-โลภ (คำนวณเอง)</h2><div style="display:flex;justify-content:center">' + regGauge(fg) + '</div><div style="font-size:15px;font-weight:700;color:' + REG_COL[fg.zone] + '">' + esc(fg.zone_th) + '</div><p class="ov-sub">ข้อมูล ณ ' + esc(fg.asof) + '</p></div>';
+      h += '<div class="ov-card"><h2>ส่วนประกอบ 6 ตัว (คะแนน 0 = กลัว, 100 = โลภ)</h2><p class="ov-sub">แต่ละตัวเทียบอันดับกับ 3 ปีย้อนหลังของตัวเอง แล้วเฉลี่ยเป็นดัชนี</p>';
+      fg.components.forEach(function(c){
+        var sc = c.score == null ? 0 : c.score, col = sc < 25 ? REG_COL.EXTREME_FEAR : sc < 45 ? REG_COL.FEAR : sc < 55 ? REG_COL.NEUTRAL : sc < 75 ? REG_COL.GREED : REG_COL.EXTREME_GREED;
+        h += '<div class="ov-bar" style="cursor:default"><span class="nm" style="width:260px;white-space:normal;font-size:11.5px" title="' + esc(c.label) + '">' + esc(c.label) + '</span><span class="tr"><span style="width:' + sc + '%;background:' + col + '"></span></span><span class="v">' + (c.score == null ? '—' : c.score) + '</span></div>';
+      });
+      h += '</div></div><div class="ov-card" style="margin-top:14px"><h2>ประวัติดัชนี (5 ปี, รายสัปดาห์)</h2>' + regHist(fg) + '</div>';
+    }
+    h += '<h2 style="font-size:15px;margin:18px 0 0;color:var(--ink)">ตัวชี้วัดความเครียด</h2><div class="ov-grid">';
+    inds.forEach(function(i){
+      var ch = function(v, pct){ return v == null ? '—' : (v >= 0 ? '+' : '') + v + (pct ? '%' : ''); };
+      var isPct = i.id === 'CREDIT' || i.id === 'DXY' || i.id === 'BREADTH';
+      h += '<div class="ov-card"><h2>' + esc(i.label) + '</h2><p class="ov-sub">' + esc(i.desc) + '</p>' +
+        '<div style="display:flex;align-items:center;gap:10px;margin:4px 0"><b style="font-size:22px">' + i.value + '</b><span class="st ' + i.cls + '">' + esc(i.status) + '</span></div>' +
+        regSpark(i.series, 400, 44) +
+        '<p class="ov-sub" style="margin-top:6px">เปลี่ยนใน 1 เดือน ' + ch(i.chg1m, isPct) + ' · 3 เดือน ' + ch(i.chg3m, isPct) + (i.pct3y != null ? ' · สูงกว่า ' + i.pct3y + '% ของ 3 ปีที่ผ่านมา' : '') + ' · ณ ' + esc(i.asof) + '<br>เกณฑ์สี (กฎทั่วไป ไม่ได้ทดสอบ): ' + esc(i.thresholds || '-') + '</p></div>';
+    });
+    h += '</div>';
+    if (fg && fg.backtest && fg.backtest.zones) {
+      var bt = fg.backtest, hz = Object.keys(bt.baseline || {});
+      h += '<div class="ov-card" style="margin-top:14px"><h2>ย้อนดู: หลังดัชนีอยู่ในโซนนี้ S&amp;P 500 ทำอะไรต่อ (ตั้งแต่ ' + esc(bt.from) + ', รายสัปดาห์)</h2><p class="ov-sub">ตัวเลขใหญ่ = ราคา S&amp;P 500 เปลี่ยนเฉลี่ยหลังจากนั้น · เล็ก = ราคาขึ้น % ของครั้ง · ต่างจากค่าเฉลี่ยทุกครั้ง (baseline) · ★ = ค่า t ≥ 2</p>';
+      h += '<table class="perf-table bt-table"><thead><tr><th>โซน</th>' + hz.map(function(x){ return '<th>ล่วงหน้า ' + x + ' สัปดาห์</th>'; }).join('') + '</tr></thead><tbody>';
+      h += '<tr><td><b>ทุกสัปดาห์ (baseline)</b></td>' + hz.map(function(x){ var b = bt.baseline[x]; return '<td><b>' + (b.ret >= 0 ? '+' : '') + b.ret + '%</b><span class="sub">ขึ้น ' + b.up + '% · n=' + b.n + '</span></td>'; }).join('') + '</tr>';
+      fg.zones.forEach(function(z){
+        h += '<tr><td><b style="color:' + REG_COL[z.code] + '">' + esc(z.th) + '</b></td>' + hz.map(function(x){
+          var c = (bt.zones[z.code] || {})[x] || {};
+          if (c.ret == null) return '<td><span class="sub">ตัวอย่างน้อย (n=' + (c.n || 0) + ')</span></td>';
+          return '<td style="' + btColor(c.diff) + '"><b class="' + (c.ret >= 0 ? 'pos' : 'neg') + '">' + (c.ret >= 0 ? '+' : '') + c.ret + '%' + (Math.abs(c.t) >= 2 ? ' ★' : '') + '</b><span class="sub">ขึ้น ' + c.up + '% · ต่างจาก baseline ' + (c.diff >= 0 ? '+' : '') + c.diff + ' · n=' + c.n + '</span></td>';
+        }).join('') + '</tr>';
+      });
+      h += '</tbody></table><p class="ov-sub" style="margin-top:8px">ข้อมูลประมาณ 7 ปี และสัปดาห์ซ้อนทับกัน โซนสุดขีดมีตัวอย่างน้อย ควรอ่านเป็นภาพรวม อย่าเชื่อตัวเลขเป๊ะๆ</p></div>';
+    }
+    document.getElementById('reg-body').innerHTML = h;
+  }
+  function loadRegime(){
+    getJ(REGIME_URL).then(drawRegime).catch(function(err){
+      document.getElementById('reg-head').innerHTML = '<div class="sig-error">โหลดข้อมูลไม่สำเร็จ: ' + esc(err.message) + ' (ยังไม่ได้รัน workflow Update Regime?)</div>';
+    });
   }
 
   // ── Signals Backtest tab ──
