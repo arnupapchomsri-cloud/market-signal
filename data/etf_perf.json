@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-06T15:04:55+00:00",
+  "generated_at_utc": "2026-12-07T01:11:30+00:00",
   "note": "End-of-day closes from Yahoo Finance (price-adjusted), not real-time, in each security's local currency. 1W = vs 7 days ago, 1M = vs 1 month ago, MTD = vs last close of prior month, YTD = vs last close of prior year, 1Y = vs 1 year ago. Educational use only, not investment advice.",
   "groups": {
     "Sector & Key ETFs": {
@@ -1156,26 +1156,26 @@
       "NIKKEI": {
         "ticker": "^N225",
         "label": "Nikkei 225 (Japan)",
-        "price": 59944.73,
-        "as_of": "2026-12-04",
-        "d1": -2.7,
-        "w1": 2.1,
-        "m1": -3.61,
-        "mtd": -0.21,
-        "ytd": 19.08,
-        "y1": 17.47
+        "price": 59950.93,
+        "as_of": "2026-12-07",
+        "d1": 0.01,
+        "w1": -0.2,
+        "m1": 4.38,
+        "mtd": -0.2,
+        "ytd": 19.09,
+        "y1": 18.73
       },
       "KOSPI": {
         "ticker": "^KS11",
         "label": "KOSPI (Korea)",
-        "price": 5241.55,
-        "as_of": "2026-12-04",
-        "d1": -5.01,
-        "w1": 6.63,
-        "m1": -7.78,
-        "mtd": 0.39,
-        "ytd": 24.38,
-        "y1": 30.11
+        "price": 5201.26,
+        "as_of": "2026-12-07",
+        "d1": -0.77,
+        "w1": -0.38,
+        "m1": 2.8,
+        "mtd": -0.38,
+        "ytd": 23.42,
+        "y1": 26.86
       },
       "HSI": {
         "ticker": "^HSI",
@@ -1432,14 +1432,7 @@
       "UNH": {
         "ticker": "UNH",
         "label": "UnitedHealth",
-        "price": 362.16,
-        "as_of": "2026-12-04",
-        "d1": -0.22,
-        "w1": 3.06,
-        "m1": -11.53,
-        "mtd": 1.98,
-        "ytd": 11.88,
-        "y1": 11.49
+        "error": "no_data"
       },
       "XOM": {
         "ticker": "XOM",
@@ -2034,14 +2027,14 @@
       "7203.T": {
         "ticker": "7203.T",
         "label": "Toyota (Tokyo)",
-        "price": 3474.0,
-        "as_of": "2026-12-04",
-        "d1": 0.78,
-        "w1": 2.66,
-        "m1": 14.73,
-        "mtd": 1.91,
-        "ytd": 6.85,
-        "y1": 15.56
+        "price": 3515.0,
+        "as_of": "2026-12-07",
+        "d1": 1.18,
+        "w1": 3.11,
+        "m1": 5.3,
+        "mtd": 3.11,
+        "ytd": 8.11,
+        "y1": 19.66
       },
       "MC.PA": {
         "ticker": "MC.PA",
@@ -2070,14 +2063,14 @@
       "005930.KS": {
         "ticker": "005930.KS",
         "label": "Samsung Electronics (Korea)",
-        "price": 188800.0,
-        "as_of": "2026-12-04",
-        "d1": -6.07,
-        "w1": 5.42,
-        "m1": -13.39,
-        "mtd": -1.51,
-        "ytd": 60.7,
-        "y1": 84.22
+        "price": 186700.0,
+        "as_of": "2026-12-07",
+        "d1": -1.11,
+        "w1": -2.61,
+        "m1": -1.06,
+        "mtd": -2.61,
+        "ytd": 58.92,
+        "y1": 76.63
       }
     },
     "SET100": {
@@ -3622,26 +3615,26 @@
       "005930": {
         "ticker": "005930.KS",
         "label": "Samsung Electronics",
-        "price": 188800.0,
-        "as_of": "2026-12-04",
-        "d1": -6.07,
-        "w1": 5.42,
-        "m1": -13.39,
-        "mtd": -1.51,
-        "ytd": 60.7,
-        "y1": 84.22
+        "price": 186700.0,
+        "as_of": "2026-12-07",
+        "d1": -1.11,
+        "w1": -2.61,
+        "m1": -1.06,
+        "mtd": -2.61,
+        "ytd": 58.92,
+        "y1": 76.63
       },
       "000660": {
         "ticker": "000660.KS",
         "label": "SK Hynix",
-        "price": 1253000.0,
-        "as_of": "2026-12-04",
-        "d1": -6.28,
-        "w1": 12.88,
-        "m1": -8.51,
-        "mtd": 1.29,
-        "ytd": 96.64,
-        "y1": 136.18
+        "price": 1226000.0,
+        "as_of": "2026-12-07",
+        "d1": -2.15,
+        "w1": -0.89,
+        "m1": 10.4,
+        "mtd": -0.89,
+        "ytd": 92.4,
+        "y1": 130.24
       },
       "MU": {
         "ticker": "MU",
@@ -3694,14 +3687,14 @@
       "285A": {
         "ticker": "285A.T",
         "label": "Kioxia Holdings",
-        "price": 9743.0,
-        "as_of": "2026-12-04",
-        "d1": -6.05,
-        "w1": 15.3,
-        "m1": -9.24,
-        "mtd": 2.6,
-        "ytd": 180.58,
-        "y1": 222.8
+        "price": 10450.0,
+        "as_of": "2026-12-07",
+        "d1": 7.26,
+        "w1": 10.05,
+        "m1": 22.78,
+        "mtd": 10.05,
+        "ytd": 200.94,
+        "y1": 233.01
       }
     }
   }

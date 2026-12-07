@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-06T15:05:55+00:00",
+  "generated_at_utc": "2026-12-07T01:12:29+00:00",
   "note": "Approximate Relative Rotation Graph (weekly closes). RS-Ratio = 100 x SMA10/SMA40 of price/benchmark; RS-Momentum = RS-Ratio vs 4 weeks ago. Educational use only, not investment advice.",
   "tail_weeks": 26,
   "groups": {
@@ -924,7 +924,7 @@
             ],
             [
               98.52,
-              99.45
+              99.46
             ],
             [
               98.33,
