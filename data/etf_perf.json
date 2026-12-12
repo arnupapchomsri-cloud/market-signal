@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-11T21:39:28+00:00",
+  "generated_at_utc": "2026-12-12T20:22:18+00:00",
   "note": "End-of-day closes from Yahoo Finance (price-adjusted), not real-time, in each security's local currency. 1W = vs 7 days ago, 1M = vs 1 month ago, MTD = vs last close of prior month, YTD = vs last close of prior year, 1Y = vs 1 year ago. Educational use only, not investment advice.",
   "groups": {
     "Sector & Key ETFs": {
@@ -758,12 +758,12 @@
         "label": "First Trust Cybersecurity",
         "price": 106.08,
         "as_of": "2026-12-11",
-        "d1": -0.12,
-        "w1": -4.84,
-        "m1": 10.21,
-        "mtd": 4.82,
-        "ytd": 48.86,
-        "y1": 40.78
+        "d1": -0.06,
+        "w1": -4.78,
+        "m1": 10.28,
+        "mtd": 4.88,
+        "ytd": 48.94,
+        "y1": 40.86
       },
       "ITA": {
         "ticker": "ITA",
@@ -1156,38 +1156,38 @@
       "NIKKEI": {
         "ticker": "^N225",
         "label": "Nikkei 225 (Japan)",
-        "price": 59814.04,
-        "as_of": "2026-12-10",
-        "d1": 0.77,
-        "w1": -2.91,
-        "m1": -1.07,
-        "mtd": -0.43,
-        "ytd": 18.82,
-        "y1": 18.2
+        "price": 57564.61,
+        "as_of": "2026-12-11",
+        "d1": -3.76,
+        "w1": -3.97,
+        "m1": -6.01,
+        "mtd": -4.17,
+        "ytd": 14.35,
+        "y1": 14.79
       },
       "KOSPI": {
         "ticker": "^KS11",
         "label": "KOSPI (Korea)",
-        "price": 5351.09,
-        "as_of": "2026-12-10",
-        "d1": 1.71,
-        "w1": -3.03,
-        "m1": 2.14,
-        "mtd": 2.49,
-        "ytd": 26.98,
-        "y1": 29.41
+        "price": 5064.32,
+        "as_of": "2026-12-11",
+        "d1": -5.36,
+        "w1": -3.38,
+        "m1": -5.79,
+        "mtd": -3.0,
+        "ytd": 20.17,
+        "y1": 23.2
       },
       "HSI": {
         "ticker": "^HSI",
         "label": "Hang Seng (Hong Kong)",
-        "price": 22424.43,
-        "as_of": "2026-12-10",
-        "d1": -0.08,
-        "w1": -0.5,
-        "m1": -8.68,
-        "mtd": -2.09,
-        "ytd": -12.51,
-        "y1": -12.2
+        "price": 22227.41,
+        "as_of": "2026-12-11",
+        "d1": -0.88,
+        "w1": -0.2,
+        "m1": -8.59,
+        "mtd": -2.95,
+        "ytd": -13.28,
+        "y1": -12.94
       },
       "CSI300": {
         "ticker": "000300.SS",
@@ -1197,14 +1197,14 @@
       "SENSEX": {
         "ticker": "^BSESN",
         "label": "BSE Sensex (India)",
-        "price": 83839.77,
-        "as_of": "2026-12-10",
-        "d1": -0.8,
-        "w1": 0.57,
-        "m1": 3.37,
-        "mtd": -1.39,
-        "ytd": -1.62,
-        "y1": -0.65
+        "price": 84605.19,
+        "as_of": "2026-12-11",
+        "d1": 0.91,
+        "w1": 0.96,
+        "m1": 3.33,
+        "mtd": -0.49,
+        "ytd": -0.72,
+        "y1": -0.25
       },
       "SXXP": {
         "ticker": "^STOXX",
@@ -1233,7 +1233,7 @@
       "FTSE": {
         "ticker": "^FTSE",
         "label": "FTSE 100 (UK)",
-        "price": 10790.92,
+        "price": 10790.9,
         "as_of": "2026-12-11",
         "d1": -0.79,
         "w1": -1.69,
@@ -1458,12 +1458,12 @@
         "label": "Walmart",
         "price": 124.17,
         "as_of": "2026-12-11",
-        "d1": -0.36,
-        "w1": -2.04,
-        "m1": -1.19,
-        "mtd": -4.51,
-        "ytd": 12.16,
-        "y1": 8.39
+        "d1": -0.16,
+        "w1": -1.85,
+        "m1": -1.0,
+        "mtd": -4.32,
+        "ytd": 12.39,
+        "y1": 8.61
       },
       "COST": {
         "ticker": "COST",
@@ -1890,14 +1890,14 @@
       "TCEHY": {
         "ticker": "TCEHY",
         "label": "Tencent (US OTC)",
-        "price": 44.81,
+        "price": 44.77,
         "as_of": "2026-12-11",
-        "d1": 1.86,
-        "w1": 4.7,
-        "m1": -12.75,
-        "mtd": -0.44,
-        "ytd": -40.78,
-        "y1": -41.63
+        "d1": 1.77,
+        "w1": 4.6,
+        "m1": -12.83,
+        "mtd": -0.53,
+        "ytd": -40.83,
+        "y1": -41.68
       },
       "SHEL": {
         "ticker": "SHEL",

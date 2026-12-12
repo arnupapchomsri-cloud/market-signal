@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-11T21:40:21+00:00",
+  "generated_at_utc": "2026-12-12T20:23:32+00:00",
   "note": "Approximate Relative Rotation Graph (weekly closes). RS-Ratio = 100 x SMA10/SMA40 of price/benchmark; RS-Momentum = RS-Ratio vs 4 weeks ago. Educational use only, not investment advice.",
   "tail_weeks": 26,
   "groups": {
@@ -6868,7 +6868,7 @@
         "CIBR": {
           "label": "First Trust Cybersecurity",
           "x": 114.86,
-          "y": 99.64,
+          "y": 99.65,
           "quadrant": "Weakening",
           "tail": [
             [
@@ -6973,7 +6973,7 @@
             ],
             [
               114.86,
-              99.64
+              99.65
             ]
           ]
         },
@@ -11592,8 +11592,8 @@
         },
         "WMT": {
           "label": "Walmart",
-          "x": 104.63,
-          "y": 111.12,
+          "x": 104.65,
+          "y": 111.13,
           "quadrant": "Leading",
           "tail": [
             [
@@ -11697,8 +11697,8 @@
               111.02
             ],
             [
-              104.63,
-              111.12
+              104.65,
+              111.13
             ]
           ]
         },
@@ -15631,8 +15631,8 @@
         },
         "TCEHY": {
           "label": "Tencent (US OTC)",
-          "x": 86.22,
-          "y": 99.09,
+          "x": 86.21,
+          "y": 99.08,
           "quadrant": "Lagging",
           "tail": [
             [
@@ -15736,8 +15736,8 @@
               99.03
             ],
             [
-              86.22,
-              99.09
+              86.21,
+              99.08
             ]
           ]
         },
