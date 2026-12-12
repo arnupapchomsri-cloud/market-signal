@@ -2,7 +2,10 @@ name: Update COT
 
 on:
   schedule:
-    - cron: '30 4 * * 6'   # every Saturday (CFTC publishes on Friday)
+    # CFTC publishes Friday ~15:30 US Eastern (about 20:30-21:30 UTC). Three tries so one skipped run does not matter.
+    - cron: '45 21 * * 5'  # Friday evening UTC (04:45 Saturday Bangkok)
+    - cron: '30 4 * * 6'   # Saturday morning UTC
+    - cron: '30 4 * * 0'   # Sunday morning UTC (safety net)
   workflow_dispatch:
 
 permissions:
