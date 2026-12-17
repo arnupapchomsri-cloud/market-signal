@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-16T15:47:48+00:00",
+  "generated_at_utc": "2026-12-17T11:24:59+00:00",
   "note": "Approximate Relative Rotation Graph (weekly closes). RS-Ratio = 100 x SMA10/SMA40 of price/benchmark; RS-Momentum = RS-Ratio vs 4 weeks ago. Educational use only, not investment advice.",
   "tail_weeks": 26,
   "groups": {
@@ -10,8 +10,8 @@
       "points": {
         "XLE": {
           "label": "Energy Select Sector SPDR",
-          "x": 107.34,
-          "y": 100.44,
+          "x": 107.3,
+          "y": 100.41,
           "quadrant": "Leading",
           "tail": [
             [
@@ -115,15 +115,15 @@
               100.67
             ],
             [
-              107.34,
-              100.44
+              107.3,
+              100.41
             ]
           ]
         },
         "XLF": {
           "label": "Financial Select Sector SPDR",
-          "x": 104.65,
-          "y": 102.92,
+          "x": 104.62,
+          "y": 102.9,
           "quadrant": "Leading",
           "tail": [
             [
@@ -227,15 +227,15 @@
               102.82
             ],
             [
-              104.65,
-              102.92
+              104.62,
+              102.9
             ]
           ]
         },
         "XLK": {
           "label": "Technology Select Sector SPDR",
-          "x": 97.43,
-          "y": 93.74,
+          "x": 97.47,
+          "y": 93.78,
           "quadrant": "Lagging",
           "tail": [
             [
@@ -339,15 +339,15 @@
               94.11
             ],
             [
-              97.43,
-              93.74
+              97.47,
+              93.78
             ]
           ]
         },
         "XLU": {
           "label": "Utilities Select Sector SPDR",
-          "x": 99.79,
-          "y": 106.83,
+          "x": 99.76,
+          "y": 106.8,
           "quadrant": "Improving",
           "tail": [
             [
@@ -451,15 +451,15 @@
               106.78
             ],
             [
-              99.79,
-              106.83
+              99.76,
+              106.8
             ]
           ]
         },
         "XLV": {
           "label": "Health Care Select Sector SPDR",
-          "x": 113.16,
-          "y": 104.51,
+          "x": 113.09,
+          "y": 104.45,
           "quadrant": "Leading",
           "tail": [
             [
@@ -563,15 +563,15 @@
               105.02
             ],
             [
-              113.16,
-              104.51
+              113.09,
+              104.45
             ]
           ]
         },
         "XLY": {
           "label": "Consumer Discretionary Select SPDR",
-          "x": 102.21,
-          "y": 105.49,
+          "x": 102.17,
+          "y": 105.45,
           "quadrant": "Leading",
           "tail": [
             [
@@ -675,15 +675,15 @@
               105.54
             ],
             [
-              102.21,
-              105.49
+              102.17,
+              105.45
             ]
           ]
         },
         "XLP": {
           "label": "Consumer Staples Select SPDR",
-          "x": 107.72,
-          "y": 106.92,
+          "x": 107.64,
+          "y": 106.85,
           "quadrant": "Leading",
           "tail": [
             [
@@ -787,15 +787,15 @@
               107.43
             ],
             [
-              107.72,
-              106.92
+              107.64,
+              106.85
             ]
           ]
         },
         "XLC": {
           "label": "Communication Services Select SPDR",
-          "x": 97.72,
-          "y": 103.43,
+          "x": 97.77,
+          "y": 103.48,
           "quadrant": "Improving",
           "tail": [
             [
@@ -899,15 +899,15 @@
               102.57
             ],
             [
-              97.72,
-              103.43
+              97.77,
+              103.48
             ]
           ]
         },
         "XLRE": {
           "label": "Real Estate Select Sector SPDR",
-          "x": 101.82,
-          "y": 105.42,
+          "x": 101.81,
+          "y": 105.41,
           "quadrant": "Leading",
           "tail": [
             [
@@ -1011,15 +1011,15 @@
               104.92
             ],
             [
-              101.82,
-              105.42
+              101.81,
+              105.41
             ]
           ]
         },
         "XLI": {
           "label": "Industrial Select Sector SPDR",
-          "x": 97.28,
-          "y": 102.77,
+          "x": 97.27,
+          "y": 102.75,
           "quadrant": "Improving",
           "tail": [
             [
@@ -1123,15 +1123,15 @@
               102.51
             ],
             [
-              97.28,
-              102.77
+              97.27,
+              102.75
             ]
           ]
         },
         "XLB": {
           "label": "Materials Select Sector SPDR",
-          "x": 101.77,
-          "y": 104.53,
+          "x": 101.69,
+          "y": 104.45,
           "quadrant": "Leading",
           "tail": [
             [
@@ -1235,15 +1235,15 @@
               104.47
             ],
             [
-              101.77,
-              104.53
+              101.69,
+              104.45
             ]
           ]
         },
         "SOXX": {
           "label": "iShares Semiconductor ETF",
-          "x": 88.98,
-          "y": 89.09,
+          "x": 89.05,
+          "y": 89.16,
           "quadrant": "Lagging",
           "tail": [
             [
@@ -1347,8 +1347,8 @@
               89.41
             ],
             [
-              88.98,
-              89.09
+              89.05,
+              89.16
             ]
           ]
         },
@@ -1358,8 +1358,8 @@
         },
         "ESPO": {
           "label": "VanEck Video Gaming & eSports ETF",
-          "x": 108.02,
-          "y": 104.42,
+          "x": 107.93,
+          "y": 104.34,
           "quadrant": "Leading",
           "tail": [
             [
@@ -1463,15 +1463,15 @@
               104.48
             ],
             [
-              108.02,
-              104.42
+              107.93,
+              104.34
             ]
           ]
         },
         "GLD": {
           "label": "SPDR Gold Shares",
-          "x": 91.12,
-          "y": 101.46,
+          "x": 91.11,
+          "y": 101.45,
           "quadrant": "Improving",
           "tail": [
             [
@@ -1575,15 +1575,15 @@
               100.71
             ],
             [
-              91.12,
-              101.46
+              91.11,
+              101.45
             ]
           ]
         },
         "TLT": {
           "label": "iShares 20+ Year Treasury Bond ETF",
-          "x": 100.16,
-          "y": 105.77,
+          "x": 100.08,
+          "y": 105.7,
           "quadrant": "Leading",
           "tail": [
             [
@@ -1687,15 +1687,15 @@
               105.44
             ],
             [
-              100.16,
-              105.77
+              100.08,
+              105.7
             ]
           ]
         },
         "IEF": {
           "label": "iShares 7-10 Year Treasury Bond ETF",
-          "x": 100.84,
-          "y": 105.01,
+          "x": 100.75,
+          "y": 104.92,
           "quadrant": "Leading",
           "tail": [
             [
@@ -1799,8 +1799,8 @@
               104.79
             ],
             [
-              100.84,
-              105.01
+              100.75,
+              104.92
             ]
           ]
         }
@@ -1814,7 +1814,7 @@
         "SPY": {
           "label": "SPDR S&P 500 ETF",
           "x": 101.07,
-          "y": 99.86,
+          "y": 99.85,
           "quadrant": "Weakening",
           "tail": [
             [
@@ -1919,7 +1919,7 @@
             ],
             [
               101.07,
-              99.86
+              99.85
             ]
           ]
         },
@@ -2037,8 +2037,8 @@
         },
         "QQQ": {
           "label": "Invesco QQQ (NASDAQ-100)",
-          "x": 98.03,
-          "y": 97.25,
+          "x": 98.04,
+          "y": 97.26,
           "quadrant": "Lagging",
           "tail": [
             [
@@ -2142,15 +2142,15 @@
               97.42
             ],
             [
-              98.03,
-              97.25
+              98.04,
+              97.26
             ]
           ]
         },
         "DIA": {
           "label": "SPDR Dow Jones ETF",
-          "x": 101.3,
-          "y": 101.65,
+          "x": 101.27,
+          "y": 101.62,
           "quadrant": "Leading",
           "tail": [
             [
@@ -2254,8 +2254,8 @@
               101.59
             ],
             [
-              101.3,
-              101.65
+              101.27,
+              101.62
             ]
           ]
         },
@@ -2373,7 +2373,7 @@
         },
         "VTI": {
           "label": "Vanguard Total US Market",
-          "x": 101.01,
+          "x": 101.0,
           "y": 100.06,
           "quadrant": "Leading",
           "tail": [
@@ -2478,15 +2478,15 @@
               100.18
             ],
             [
-              101.01,
+              101.0,
               100.06
             ]
           ]
         },
         "RSP": {
           "label": "Invesco S&P 500 Equal Weight",
-          "x": 104.07,
-          "y": 103.31,
+          "x": 104.05,
+          "y": 103.29,
           "quadrant": "Leading",
           "tail": [
             [
@@ -2590,15 +2590,15 @@
               103.29
             ],
             [
-              104.07,
-              103.31
+              104.05,
+              103.29
             ]
           ]
         },
         "VUG": {
           "label": "Vanguard Growth ETF",
-          "x": 98.51,
-          "y": 97.68,
+          "x": 98.52,
+          "y": 97.69,
           "quadrant": "Lagging",
           "tail": [
             [
@@ -2702,15 +2702,15 @@
               97.99
             ],
             [
-              98.51,
-              97.68
+              98.52,
+              97.69
             ]
           ]
         },
         "VTV": {
           "label": "Vanguard Value ETF",
-          "x": 104.78,
-          "y": 102.62,
+          "x": 104.75,
+          "y": 102.6,
           "quadrant": "Leading",
           "tail": [
             [
@@ -2814,15 +2814,15 @@
               102.6
             ],
             [
-              104.78,
-              102.62
+              104.75,
+              102.6
             ]
           ]
         },
         "SCHD": {
           "label": "Schwab US Dividend Equity",
-          "x": 107.71,
-          "y": 104.11,
+          "x": 107.68,
+          "y": 104.08,
           "quadrant": "Leading",
           "tail": [
             [
@@ -2926,15 +2926,15 @@
               104.05
             ],
             [
-              107.71,
-              104.11
+              107.68,
+              104.08
             ]
           ]
         },
         "VIG": {
           "label": "Vanguard Dividend Appreciation",
-          "x": 104.85,
-          "y": 103.35,
+          "x": 104.81,
+          "y": 103.31,
           "quadrant": "Leading",
           "tail": [
             [
@@ -3038,15 +3038,15 @@
               103.49
             ],
             [
-              104.85,
-              103.35
+              104.81,
+              103.31
             ]
           ]
         },
         "MTUM": {
           "label": "iShares MSCI USA Momentum",
-          "x": 93.06,
-          "y": 94.82,
+          "x": 93.07,
+          "y": 94.83,
           "quadrant": "Lagging",
           "tail": [
             [
@@ -3150,15 +3150,15 @@
               94.89
             ],
             [
-              93.06,
-              94.82
+              93.07,
+              94.83
             ]
           ]
         },
         "QUAL": {
           "label": "iShares MSCI USA Quality",
           "x": 102.68,
-          "y": 100.89,
+          "y": 100.88,
           "quadrant": "Leading",
           "tail": [
             [
@@ -3263,7 +3263,7 @@
             ],
             [
               102.68,
-              100.89
+              100.88
             ]
           ]
         }
@@ -3276,8 +3276,8 @@
       "points": {
         "VT": {
           "label": "Vanguard Total World Stock",
-          "x": 99.91,
-          "y": 100.14,
+          "x": 99.9,
+          "y": 100.13,
           "quadrant": "Improving",
           "tail": [
             [
@@ -3381,15 +3381,15 @@
               100.12
             ],
             [
-              99.91,
-              100.14
+              99.9,
+              100.13
             ]
           ]
         },
         "VEA": {
           "label": "Vanguard Developed Markets",
-          "x": 98.77,
-          "y": 100.7,
+          "x": 98.75,
+          "y": 100.68,
           "quadrant": "Improving",
           "tail": [
             [
@@ -3493,15 +3493,15 @@
               100.41
             ],
             [
-              98.77,
-              100.7
+              98.75,
+              100.68
             ]
           ]
         },
         "VWO": {
           "label": "Vanguard Emerging Markets",
-          "x": 96.12,
-          "y": 99.44,
+          "x": 96.11,
+          "y": 99.43,
           "quadrant": "Lagging",
           "tail": [
             [
@@ -3605,15 +3605,15 @@
               99.19
             ],
             [
-              96.12,
-              99.44
+              96.11,
+              99.43
             ]
           ]
         },
         "EEM": {
           "label": "iShares MSCI Emerging Markets",
-          "x": 94.43,
-          "y": 97.55,
+          "x": 94.45,
+          "y": 97.56,
           "quadrant": "Lagging",
           "tail": [
             [
@@ -3717,15 +3717,15 @@
               97.2
             ],
             [
-              94.43,
-              97.55
+              94.45,
+              97.56
             ]
           ]
         },
         "EFA": {
           "label": "iShares MSCI EAFE",
-          "x": 99.81,
-          "y": 101.48,
+          "x": 99.79,
+          "y": 101.45,
           "quadrant": "Improving",
           "tail": [
             [
@@ -3829,15 +3829,15 @@
               101.29
             ],
             [
-              99.81,
-              101.48
+              99.79,
+              101.45
             ]
           ]
         },
         "EWJ": {
           "label": "iShares MSCI Japan",
-          "x": 99.29,
-          "y": 99.21,
+          "x": 99.28,
+          "y": 99.2,
           "quadrant": "Lagging",
           "tail": [
             [
@@ -3941,15 +3941,15 @@
               99.18
             ],
             [
-              99.29,
-              99.21
+              99.28,
+              99.2
             ]
           ]
         },
         "EWY": {
           "label": "iShares MSCI South Korea",
-          "x": 87.46,
-          "y": 92.12,
+          "x": 87.59,
+          "y": 92.25,
           "quadrant": "Lagging",
           "tail": [
             [
@@ -4053,15 +4053,15 @@
               91.07
             ],
             [
-              87.46,
-              92.12
+              87.59,
+              92.25
             ]
           ]
         },
         "EWT": {
           "label": "iShares MSCI Taiwan",
-          "x": 96.05,
-          "y": 90.59,
+          "x": 96.14,
+          "y": 90.67,
           "quadrant": "Lagging",
           "tail": [
             [
@@ -4165,15 +4165,15 @@
               90.59
             ],
             [
-              96.05,
-              90.59
+              96.14,
+              90.67
             ]
           ]
         },
         "FXI": {
           "label": "iShares China Large-Cap",
-          "x": 95.78,
-          "y": 102.04,
+          "x": 95.71,
+          "y": 101.97,
           "quadrant": "Improving",
           "tail": [
             [
@@ -4277,15 +4277,15 @@
               102.1
             ],
             [
-              95.78,
-              102.04
+              95.71,
+              101.97
             ]
           ]
         },
         "MCHI": {
           "label": "iShares MSCI China",
-          "x": 92.67,
-          "y": 101.53,
+          "x": 92.6,
+          "y": 101.46,
           "quadrant": "Improving",
           "tail": [
             [
@@ -4389,15 +4389,15 @@
               101.35
             ],
             [
-              92.67,
-              101.53
+              92.6,
+              101.46
             ]
           ]
         },
         "KWEB": {
           "label": "KraneShares China Internet",
-          "x": 88.76,
-          "y": 102.49,
+          "x": 88.71,
+          "y": 102.43,
           "quadrant": "Improving",
           "tail": [
             [
@@ -4501,15 +4501,15 @@
               102.38
             ],
             [
-              88.76,
-              102.49
+              88.71,
+              102.43
             ]
           ]
         },
         "INDA": {
           "label": "iShares MSCI India",
-          "x": 104.9,
-          "y": 108.1,
+          "x": 104.84,
+          "y": 108.03,
           "quadrant": "Leading",
           "tail": [
             [
@@ -4613,15 +4613,15 @@
               107.95
             ],
             [
-              104.9,
-              108.1
+              104.84,
+              108.03
             ]
           ]
         },
         "EWZ": {
           "label": "iShares MSCI Brazil",
-          "x": 94.02,
-          "y": 96.24,
+          "x": 93.97,
+          "y": 96.19,
           "quadrant": "Lagging",
           "tail": [
             [
@@ -4725,15 +4725,15 @@
               97.55
             ],
             [
-              94.02,
-              96.24
+              93.97,
+              96.19
             ]
           ]
         },
         "EWG": {
           "label": "iShares MSCI Germany",
-          "x": 99.61,
-          "y": 102.09,
+          "x": 99.58,
+          "y": 102.07,
           "quadrant": "Improving",
           "tail": [
             [
@@ -4837,15 +4837,15 @@
               101.93
             ],
             [
-              99.61,
-              102.09
+              99.58,
+              102.07
             ]
           ]
         },
         "EWU": {
           "label": "iShares MSCI United Kingdom",
-          "x": 101.7,
-          "y": 103.19,
+          "x": 101.63,
+          "y": 103.12,
           "quadrant": "Leading",
           "tail": [
             [
@@ -4949,15 +4949,15 @@
               102.9
             ],
             [
-              101.7,
-              103.19
+              101.63,
+              103.12
             ]
           ]
         },
         "EWQ": {
           "label": "iShares MSCI France",
-          "x": 97.2,
-          "y": 103.46,
+          "x": 97.15,
+          "y": 103.41,
           "quadrant": "Improving",
           "tail": [
             [
@@ -5061,15 +5061,15 @@
               102.81
             ],
             [
-              97.2,
-              103.46
+              97.15,
+              103.41
             ]
           ]
         },
         "EWH": {
           "label": "iShares MSCI Hong Kong",
-          "x": 100.77,
-          "y": 104.05,
+          "x": 100.71,
+          "y": 103.98,
           "quadrant": "Leading",
           "tail": [
             [
@@ -5173,15 +5173,15 @@
               104.1
             ],
             [
-              100.77,
-              104.05
+              100.71,
+              103.98
             ]
           ]
         },
         "EWS": {
           "label": "iShares MSCI Singapore",
-          "x": 97.97,
-          "y": 96.95,
+          "x": 97.93,
+          "y": 96.92,
           "quadrant": "Lagging",
           "tail": [
             [
@@ -5285,15 +5285,15 @@
               96.61
             ],
             [
-              97.97,
-              96.95
+              97.93,
+              96.92
             ]
           ]
         },
         "THD": {
           "label": "iShares MSCI Thailand",
-          "x": 97.03,
-          "y": 99.78,
+          "x": 96.99,
+          "y": 99.74,
           "quadrant": "Lagging",
           "tail": [
             [
@@ -5397,15 +5397,15 @@
               99.49
             ],
             [
-              97.03,
-              99.78
+              96.99,
+              99.74
             ]
           ]
         },
         "VNM": {
           "label": "VanEck Vietnam ETF",
-          "x": 95.06,
-          "y": 102.1,
+          "x": 95.14,
+          "y": 102.19,
           "quadrant": "Improving",
           "tail": [
             [
@@ -5509,15 +5509,15 @@
               102.04
             ],
             [
-              95.06,
-              102.1
+              95.14,
+              102.19
             ]
           ]
         },
         "EIDO": {
           "label": "iShares MSCI Indonesia",
-          "x": 84.12,
-          "y": 103.08,
+          "x": 84.08,
+          "y": 103.03,
           "quadrant": "Improving",
           "tail": [
             [
@@ -5621,15 +5621,15 @@
               102.65
             ],
             [
-              84.12,
-              103.08
+              84.08,
+              103.03
             ]
           ]
         },
         "EWM": {
           "label": "iShares MSCI Malaysia",
-          "x": 95.69,
-          "y": 101.81,
+          "x": 95.64,
+          "y": 101.76,
           "quadrant": "Improving",
           "tail": [
             [
@@ -5733,15 +5733,15 @@
               101.65
             ],
             [
-              95.69,
-              101.81
+              95.64,
+              101.76
             ]
           ]
         },
         "EPHE": {
           "label": "iShares MSCI Philippines",
-          "x": 93.46,
-          "y": 102.78,
+          "x": 93.42,
+          "y": 102.73,
           "quadrant": "Improving",
           "tail": [
             [
@@ -5845,15 +5845,15 @@
               101.97
             ],
             [
-              93.46,
-              102.78
+              93.42,
+              102.73
             ]
           ]
         },
         "EZA": {
           "label": "iShares MSCI South Africa",
-          "x": 95.99,
-          "y": 102.19,
+          "x": 95.98,
+          "y": 102.18,
           "quadrant": "Improving",
           "tail": [
             [
@@ -5957,8 +5957,8 @@
               101.21
             ],
             [
-              95.99,
-              102.19
+              95.98,
+              102.18
             ]
           ]
         }
@@ -5971,8 +5971,8 @@
       "points": {
         "SMH": {
           "label": "VanEck Semiconductor ETF",
-          "x": 89.67,
-          "y": 89.82,
+          "x": 89.72,
+          "y": 89.87,
           "quadrant": "Lagging",
           "tail": [
             [
@@ -6076,8 +6076,8 @@
               90.26
             ],
             [
-              89.67,
-              89.82
+              89.72,
+              89.87
             ]
           ]
         },
@@ -6195,8 +6195,8 @@
         },
         "ARKK": {
           "label": "ARK Innovation ETF",
-          "x": 96.74,
-          "y": 94.01,
+          "x": 96.8,
+          "y": 94.07,
           "quadrant": "Lagging",
           "tail": [
             [
@@ -6300,15 +6300,15 @@
               94.14
             ],
             [
-              96.74,
-              94.01
+              96.8,
+              94.07
             ]
           ]
         },
         "XBI": {
           "label": "SPDR S&P Biotech",
-          "x": 105.8,
-          "y": 102.17,
+          "x": 105.76,
+          "y": 102.13,
           "quadrant": "Leading",
           "tail": [
             [
@@ -6412,15 +6412,15 @@
               101.11
             ],
             [
-              105.8,
-              102.17
+              105.76,
+              102.13
             ]
           ]
         },
         "IBB": {
           "label": "iShares Biotechnology",
-          "x": 112.79,
-          "y": 103.62,
+          "x": 112.72,
+          "y": 103.55,
           "quadrant": "Leading",
           "tail": [
             [
@@ -6524,15 +6524,15 @@
               103.15
             ],
             [
-              112.79,
-              103.62
+              112.72,
+              103.55
             ]
           ]
         },
         "ICLN": {
           "label": "iShares Global Clean Energy",
-          "x": 85.14,
-          "y": 98.91,
+          "x": 85.15,
+          "y": 98.92,
           "quadrant": "Lagging",
           "tail": [
             [
@@ -6636,15 +6636,15 @@
               98.13
             ],
             [
-              85.14,
-              98.91
+              85.15,
+              98.92
             ]
           ]
         },
         "URA": {
           "label": "Global X Uranium",
-          "x": 74.15,
-          "y": 95.67,
+          "x": 74.17,
+          "y": 95.7,
           "quadrant": "Lagging",
           "tail": [
             [
@@ -6748,14 +6748,14 @@
               94.28
             ],
             [
-              74.15,
-              95.67
+              74.17,
+              95.7
             ]
           ]
         },
         "LIT": {
           "label": "Global X Lithium & Battery",
-          "x": 81.53,
+          "x": 81.52,
           "y": 96.37,
           "quadrant": "Lagging",
           "tail": [
@@ -6860,15 +6860,15 @@
               95.85
             ],
             [
-              81.53,
+              81.52,
               96.37
             ]
           ]
         },
         "CIBR": {
           "label": "First Trust Cybersecurity",
-          "x": 114.66,
-          "y": 99.47,
+          "x": 114.62,
+          "y": 99.44,
           "quadrant": "Weakening",
           "tail": [
             [
@@ -6972,15 +6972,15 @@
               99.65
             ],
             [
-              114.66,
-              99.47
+              114.62,
+              99.44
             ]
           ]
         },
         "ITA": {
           "label": "iShares US Aerospace & Defense",
-          "x": 95.35,
-          "y": 105.78,
+          "x": 95.3,
+          "y": 105.73,
           "quadrant": "Improving",
           "tail": [
             [
@@ -7084,15 +7084,15 @@
               104.68
             ],
             [
-              95.35,
-              105.78
+              95.3,
+              105.73
             ]
           ]
         },
         "KRE": {
           "label": "SPDR S&P Regional Banking",
-          "x": 98.83,
-          "y": 100.07,
+          "x": 98.82,
+          "y": 100.06,
           "quadrant": "Improving",
           "tail": [
             [
@@ -7196,15 +7196,15 @@
               100.61
             ],
             [
-              98.83,
-              100.07
+              98.82,
+              100.06
             ]
           ]
         },
         "XHB": {
           "label": "SPDR S&P Homebuilders",
-          "x": 98.94,
-          "y": 106.35,
+          "x": 98.89,
+          "y": 106.3,
           "quadrant": "Improving",
           "tail": [
             [
@@ -7308,15 +7308,15 @@
               106.64
             ],
             [
-              98.94,
-              106.35
+              98.89,
+              106.3
             ]
           ]
         },
         "JETS": {
           "label": "US Global Jets ETF",
-          "x": 99.23,
-          "y": 103.44,
+          "x": 99.16,
+          "y": 103.38,
           "quadrant": "Improving",
           "tail": [
             [
@@ -7420,15 +7420,15 @@
               103.56
             ],
             [
-              99.23,
-              103.44
+              99.16,
+              103.38
             ]
           ]
         },
         "BOTZ": {
           "label": "Global X Robotics & AI",
-          "x": 88.79,
-          "y": 98.79,
+          "x": 88.8,
+          "y": 98.81,
           "quadrant": "Lagging",
           "tail": [
             [
@@ -7532,15 +7532,15 @@
               98.46
             ],
             [
-              88.79,
-              98.79
+              88.8,
+              98.81
             ]
           ]
         },
         "AIQ": {
           "label": "Global X AI & Technology",
-          "x": 97.69,
-          "y": 95.74,
+          "x": 97.72,
+          "y": 95.76,
           "quadrant": "Lagging",
           "tail": [
             [
@@ -7644,15 +7644,15 @@
               95.6
             ],
             [
-              97.69,
-              95.74
+              97.72,
+              95.76
             ]
           ]
         },
         "COPX": {
           "label": "Global X Copper Miners",
-          "x": 85.71,
-          "y": 92.8,
+          "x": 85.73,
+          "y": 92.81,
           "quadrant": "Lagging",
           "tail": [
             [
@@ -7756,15 +7756,15 @@
               92.78
             ],
             [
-              85.71,
-              92.8
+              85.73,
+              92.81
             ]
           ]
         },
         "GDX": {
           "label": "VanEck Gold Miners",
-          "x": 94.24,
-          "y": 100.66,
+          "x": 94.27,
+          "y": 100.7,
           "quadrant": "Improving",
           "tail": [
             [
@@ -7868,15 +7868,15 @@
               99.34
             ],
             [
-              94.24,
-              100.66
+              94.27,
+              100.7
             ]
           ]
         },
         "XOP": {
           "label": "SPDR S&P Oil & Gas Exploration",
-          "x": 103.47,
-          "y": 97.78,
+          "x": 103.44,
+          "y": 97.75,
           "quadrant": "Weakening",
           "tail": [
             [
@@ -7980,15 +7980,15 @@
               97.88
             ],
             [
-              103.47,
-              97.78
+              103.44,
+              97.75
             ]
           ]
         },
         "OIH": {
           "label": "VanEck Oil Services",
-          "x": 92.89,
-          "y": 99.35,
+          "x": 92.87,
+          "y": 99.33,
           "quadrant": "Lagging",
           "tail": [
             [
@@ -8092,8 +8092,8 @@
               98.64
             ],
             [
-              92.89,
-              99.35
+              92.87,
+              99.33
             ]
           ]
         }
@@ -8106,8 +8106,8 @@
       "points": {
         "AGG": {
           "label": "iShares Core US Aggregate Bond",
-          "x": 101.11,
-          "y": 104.57,
+          "x": 101.03,
+          "y": 104.49,
           "quadrant": "Leading",
           "tail": [
             [
@@ -8211,15 +8211,15 @@
               104.39
             ],
             [
-              101.11,
-              104.57
+              101.03,
+              104.49
             ]
           ]
         },
         "BND": {
           "label": "Vanguard Total Bond Market",
-          "x": 101.13,
-          "y": 104.54,
+          "x": 101.05,
+          "y": 104.46,
           "quadrant": "Leading",
           "tail": [
             [
@@ -8323,15 +8323,15 @@
               104.37
             ],
             [
-              101.13,
-              104.54
+              101.05,
+              104.46
             ]
           ]
         },
         "LQD": {
           "label": "iShares Investment Grade Corp Bond",
-          "x": 100.31,
-          "y": 104.55,
+          "x": 100.24,
+          "y": 104.47,
           "quadrant": "Leading",
           "tail": [
             [
@@ -8435,15 +8435,15 @@
               104.37
             ],
             [
-              100.31,
-              104.55
+              100.24,
+              104.47
             ]
           ]
         },
         "HYG": {
           "label": "iShares High Yield Corp Bond",
-          "x": 100.49,
-          "y": 103.4,
+          "x": 100.43,
+          "y": 103.33,
           "quadrant": "Leading",
           "tail": [
             [
@@ -8547,15 +8547,15 @@
               103.22
             ],
             [
-              100.49,
-              103.4
+              100.43,
+              103.33
             ]
           ]
         },
         "TIP": {
           "label": "iShares TIPS Bond",
-          "x": 100.6,
-          "y": 104.24,
+          "x": 100.52,
+          "y": 104.16,
           "quadrant": "Leading",
           "tail": [
             [
@@ -8659,15 +8659,15 @@
               104.05
             ],
             [
-              100.6,
-              104.24
+              100.52,
+              104.16
             ]
           ]
         },
         "SHY": {
           "label": "iShares 1-3 Year Treasury",
-          "x": 101.99,
-          "y": 103.94,
+          "x": 101.91,
+          "y": 103.87,
           "quadrant": "Leading",
           "tail": [
             [
@@ -8771,15 +8771,15 @@
               103.87
             ],
             [
-              101.99,
-              103.94
+              101.91,
+              103.87
             ]
           ]
         },
         "EMB": {
           "label": "iShares JPM EM Bond",
-          "x": 99.85,
-          "y": 103.67,
+          "x": 99.78,
+          "y": 103.6,
           "quadrant": "Improving",
           "tail": [
             [
@@ -8883,15 +8883,15 @@
               103.42
             ],
             [
-              99.85,
-              103.67
+              99.78,
+              103.6
             ]
           ]
         },
         "VNQ": {
           "label": "Vanguard Real Estate ETF",
-          "x": 101.69,
-          "y": 105.22,
+          "x": 101.67,
+          "y": 105.19,
           "quadrant": "Leading",
           "tail": [
             [
@@ -8995,15 +8995,15 @@
               104.72
             ],
             [
-              101.69,
-              105.22
+              101.67,
+              105.19
             ]
           ]
         },
         "SLV": {
           "label": "iShares Silver Trust",
-          "x": 76.92,
-          "y": 95.61,
+          "x": 76.95,
+          "y": 95.65,
           "quadrant": "Lagging",
           "tail": [
             [
@@ -9107,15 +9107,15 @@
               94.79
             ],
             [
-              76.92,
-              95.61
+              76.95,
+              95.65
             ]
           ]
         },
         "USO": {
           "label": "United States Oil Fund",
-          "x": 110.1,
-          "y": 96.47,
+          "x": 110.11,
+          "y": 96.48,
           "quadrant": "Weakening",
           "tail": [
             [
@@ -9219,15 +9219,15 @@
               95.52
             ],
             [
-              110.1,
-              96.47
+              110.11,
+              96.48
             ]
           ]
         },
         "UNG": {
           "label": "United States Natural Gas Fund",
-          "x": 96.02,
-          "y": 104.63,
+          "x": 95.9,
+          "y": 104.51,
           "quadrant": "Improving",
           "tail": [
             [
@@ -9331,15 +9331,15 @@
               104.93
             ],
             [
-              96.02,
-              104.63
+              95.9,
+              104.51
             ]
           ]
         },
         "DBC": {
           "label": "Invesco DB Commodity Index",
-          "x": 103.91,
-          "y": 97.98,
+          "x": 103.87,
+          "y": 97.95,
           "quadrant": "Weakening",
           "tail": [
             [
@@ -9443,15 +9443,15 @@
               97.6
             ],
             [
-              103.91,
-              97.98
+              103.87,
+              97.95
             ]
           ]
         },
         "CPER": {
           "label": "United States Copper Index Fund",
-          "x": 96.11,
-          "y": 96.35,
+          "x": 96.08,
+          "y": 96.33,
           "quadrant": "Lagging",
           "tail": [
             [
@@ -9555,15 +9555,15 @@
               96.91
             ],
             [
-              96.11,
-              96.35
+              96.08,
+              96.33
             ]
           ]
         },
         "IBIT": {
           "label": "iShares Bitcoin Trust",
-          "x": 92.53,
-          "y": 87.81,
+          "x": 92.58,
+          "y": 87.86,
           "quadrant": "Lagging",
           "tail": [
             [
@@ -9667,15 +9667,15 @@
               90.14
             ],
             [
-              92.53,
-              87.81
+              92.58,
+              87.86
             ]
           ]
         },
         "ETHA": {
           "label": "iShares Ethereum Trust",
-          "x": 91.73,
-          "y": 85.48,
+          "x": 91.8,
+          "y": 85.55,
           "quadrant": "Lagging",
           "tail": [
             [
@@ -9779,15 +9779,15 @@
               86.52
             ],
             [
-              91.73,
-              85.48
+              91.8,
+              85.55
             ]
           ]
         },
         "UUP": {
           "label": "Invesco DB US Dollar Bullish",
-          "x": 105.45,
-          "y": 104.54,
+          "x": 105.39,
+          "y": 104.48,
           "quadrant": "Leading",
           "tail": [
             [
@@ -9891,8 +9891,8 @@
               104.49
             ],
             [
-              105.45,
-              104.54
+              105.39,
+              104.48
             ]
           ]
         }
@@ -9905,8 +9905,8 @@
       "points": {
         "AAPL": {
           "label": "Apple",
-          "x": 111.9,
-          "y": 101.26,
+          "x": 111.88,
+          "y": 101.24,
           "quadrant": "Leading",
           "tail": [
             [
@@ -10010,15 +10010,15 @@
               101.78
             ],
             [
-              111.9,
-              101.26
+              111.88,
+              101.24
             ]
           ]
         },
         "MSFT": {
           "label": "Microsoft",
-          "x": 111.2,
-          "y": 97.08,
+          "x": 111.17,
+          "y": 97.05,
           "quadrant": "Weakening",
           "tail": [
             [
@@ -10122,15 +10122,15 @@
               98.69
             ],
             [
-              111.2,
-              97.08
+              111.17,
+              97.05
             ]
           ]
         },
         "GOOGL": {
           "label": "Alphabet (Google)",
-          "x": 87.64,
-          "y": 94.89,
+          "x": 87.73,
+          "y": 94.98,
           "quadrant": "Lagging",
           "tail": [
             [
@@ -10234,15 +10234,15 @@
               95.42
             ],
             [
-              87.64,
-              94.89
+              87.73,
+              94.98
             ]
           ]
         },
         "AMZN": {
           "label": "Amazon",
-          "x": 102.13,
-          "y": 101.41,
+          "x": 102.17,
+          "y": 101.45,
           "quadrant": "Leading",
           "tail": [
             [
@@ -10346,15 +10346,15 @@
               101.44
             ],
             [
-              102.13,
-              101.41
+              102.17,
+              101.45
             ]
           ]
         },
         "NVDA": {
           "label": "NVIDIA",
-          "x": 84.32,
-          "y": 86.37,
+          "x": 84.41,
+          "y": 86.46,
           "quadrant": "Lagging",
           "tail": [
             [
@@ -10458,15 +10458,15 @@
               87.61
             ],
             [
-              84.32,
-              86.37
+              84.41,
+              86.46
             ]
           ]
         },
         "META": {
           "label": "Meta Platforms",
-          "x": 104.07,
-          "y": 99.63,
+          "x": 104.15,
+          "y": 99.7,
           "quadrant": "Weakening",
           "tail": [
             [
@@ -10570,15 +10570,15 @@
               99.38
             ],
             [
-              104.07,
-              99.63
+              104.15,
+              99.7
             ]
           ]
         },
         "TSLA": {
           "label": "Tesla",
-          "x": 100.91,
-          "y": 105.15,
+          "x": 100.85,
+          "y": 105.08,
           "quadrant": "Leading",
           "tail": [
             [
@@ -10682,8 +10682,8 @@
               105.3
             ],
             [
-              100.91,
-              105.15
+              100.85,
+              105.08
             ]
           ]
         }
@@ -10696,8 +10696,8 @@
       "points": {
         "AVGO": {
           "label": "Broadcom",
-          "x": 90.52,
-          "y": 100.8,
+          "x": 90.47,
+          "y": 100.75,
           "quadrant": "Improving",
           "tail": [
             [
@@ -10801,15 +10801,15 @@
               99.34
             ],
             [
-              90.52,
-              100.8
+              90.47,
+              100.75
             ]
           ]
         },
         "BRK-B": {
           "label": "Berkshire Hathaway B",
-          "x": 111.9,
-          "y": 106.67,
+          "x": 111.87,
+          "y": 106.64,
           "quadrant": "Leading",
           "tail": [
             [
@@ -10913,15 +10913,15 @@
               107.09
             ],
             [
-              111.9,
-              106.67
+              111.87,
+              106.64
             ]
           ]
         },
         "JPM": {
           "label": "JPMorgan Chase",
-          "x": 101.15,
-          "y": 99.29,
+          "x": 101.14,
+          "y": 99.27,
           "quadrant": "Weakening",
           "tail": [
             [
@@ -11025,15 +11025,15 @@
               99.21
             ],
             [
-              101.15,
-              99.29
+              101.14,
+              99.27
             ]
           ]
         },
         "V": {
           "label": "Visa",
-          "x": 117.88,
-          "y": 105.98,
+          "x": 117.8,
+          "y": 105.9,
           "quadrant": "Leading",
           "tail": [
             [
@@ -11137,15 +11137,15 @@
               106.12
             ],
             [
-              117.88,
-              105.98
+              117.8,
+              105.9
             ]
           ]
         },
         "MA": {
           "label": "Mastercard",
-          "x": 117.47,
-          "y": 106.77,
+          "x": 117.4,
+          "y": 106.7,
           "quadrant": "Leading",
           "tail": [
             [
@@ -11249,15 +11249,15 @@
               107.06
             ],
             [
-              117.47,
-              106.77
+              117.4,
+              106.7
             ]
           ]
         },
         "LLY": {
           "label": "Eli Lilly",
-          "x": 119.52,
-          "y": 106.81,
+          "x": 119.41,
+          "y": 106.71,
           "quadrant": "Leading",
           "tail": [
             [
@@ -11361,15 +11361,15 @@
               107.67
             ],
             [
-              119.52,
-              106.81
+              119.41,
+              106.71
             ]
           ]
         },
         "UNH": {
           "label": "UnitedHealth",
-          "x": 101.97,
-          "y": 98.66,
+          "x": 101.92,
+          "y": 98.61,
           "quadrant": "Weakening",
           "tail": [
             [
@@ -11473,15 +11473,15 @@
               98.68
             ],
             [
-              101.97,
-              98.66
+              101.92,
+              98.61
             ]
           ]
         },
         "XOM": {
           "label": "Exxon Mobil",
-          "x": 108.07,
-          "y": 101.05,
+          "x": 108.05,
+          "y": 101.03,
           "quadrant": "Leading",
           "tail": [
             [
@@ -11585,15 +11585,15 @@
               101.64
             ],
             [
-              108.07,
-              101.05
+              108.05,
+              101.03
             ]
           ]
         },
         "WMT": {
           "label": "Walmart",
-          "x": 106.76,
-          "y": 109.86,
+          "x": 106.66,
+          "y": 109.77,
           "quadrant": "Leading",
           "tail": [
             [
@@ -11697,15 +11697,15 @@
               111.13
             ],
             [
-              106.76,
-              109.86
+              106.66,
+              109.77
             ]
           ]
         },
         "COST": {
           "label": "Costco",
-          "x": 109.35,
-          "y": 109.68,
+          "x": 109.29,
+          "y": 109.62,
           "quadrant": "Leading",
           "tail": [
             [
@@ -11809,15 +11809,15 @@
               110.86
             ],
             [
-              109.35,
-              109.68
+              109.29,
+              109.62
             ]
           ]
         },
         "JNJ": {
           "label": "Johnson & Johnson",
-          "x": 107.95,
-          "y": 102.64,
+          "x": 107.81,
+          "y": 102.51,
           "quadrant": "Leading",
           "tail": [
             [
@@ -11921,15 +11921,15 @@
               102.84
             ],
             [
-              107.95,
-              102.64
+              107.81,
+              102.51
             ]
           ]
         },
         "PG": {
           "label": "Procter & Gamble",
-          "x": 113.3,
-          "y": 109.32,
+          "x": 113.24,
+          "y": 109.27,
           "quadrant": "Leading",
           "tail": [
             [
@@ -12033,15 +12033,15 @@
               109.9
             ],
             [
-              113.3,
-              109.32
+              113.24,
+              109.27
             ]
           ]
         },
         "HD": {
           "label": "Home Depot",
-          "x": 105.37,
-          "y": 111.42,
+          "x": 105.34,
+          "y": 111.39,
           "quadrant": "Leading",
           "tail": [
             [
@@ -12145,15 +12145,15 @@
               111.67
             ],
             [
-              105.37,
-              111.42
+              105.34,
+              111.39
             ]
           ]
         },
         "BAC": {
           "label": "Bank of America",
-          "x": 91.24,
-          "y": 96.85,
+          "x": 91.28,
+          "y": 96.9,
           "quadrant": "Lagging",
           "tail": [
             [
@@ -12257,15 +12257,15 @@
               95.95
             ],
             [
-              91.24,
-              96.85
+              91.28,
+              96.9
             ]
           ]
         },
         "NFLX": {
           "label": "Netflix",
-          "x": 81.82,
-          "y": 101.64,
+          "x": 81.84,
+          "y": 101.66,
           "quadrant": "Improving",
           "tail": [
             [
@@ -12369,15 +12369,15 @@
               99.52
             ],
             [
-              81.82,
-              101.64
+              81.84,
+              101.66
             ]
           ]
         },
         "ORCL": {
           "label": "Oracle",
-          "x": 78.7,
-          "y": 94.21,
+          "x": 78.77,
+          "y": 94.3,
           "quadrant": "Lagging",
           "tail": [
             [
@@ -12481,15 +12481,15 @@
               93.14
             ],
             [
-              78.7,
-              94.21
+              78.77,
+              94.3
             ]
           ]
         },
         "CRM": {
           "label": "Salesforce",
-          "x": 105.07,
-          "y": 93.41,
+          "x": 105.12,
+          "y": 93.45,
           "quadrant": "Weakening",
           "tail": [
             [
@@ -12593,15 +12593,15 @@
               93.55
             ],
             [
-              105.07,
-              93.41
+              105.12,
+              93.45
             ]
           ]
         },
         "ADBE": {
           "label": "Adobe",
-          "x": 97.78,
-          "y": 101.07,
+          "x": 97.85,
+          "y": 101.14,
           "quadrant": "Improving",
           "tail": [
             [
@@ -12705,15 +12705,15 @@
               101.4
             ],
             [
-              97.78,
-              101.07
+              97.85,
+              101.14
             ]
           ]
         },
         "AMD": {
           "label": "AMD",
-          "x": 104.3,
-          "y": 85.29,
+          "x": 104.47,
+          "y": 85.43,
           "quadrant": "Weakening",
           "tail": [
             [
@@ -12817,15 +12817,15 @@
               86.65
             ],
             [
-              104.3,
-              85.29
+              104.47,
+              85.43
             ]
           ]
         },
         "PLTR": {
           "label": "Palantir",
-          "x": 113.11,
-          "y": 98.47,
+          "x": 113.15,
+          "y": 98.5,
           "quadrant": "Weakening",
           "tail": [
             [
@@ -12929,15 +12929,15 @@
               98.66
             ],
             [
-              113.11,
-              98.47
+              113.15,
+              98.5
             ]
           ]
         },
         "UBER": {
           "label": "Uber",
-          "x": 93.1,
-          "y": 100.54,
+          "x": 93.27,
+          "y": 100.72,
           "quadrant": "Improving",
           "tail": [
             [
@@ -13041,15 +13041,15 @@
               101.15
             ],
             [
-              93.1,
-              100.54
+              93.27,
+              100.72
             ]
           ]
         },
         "KO": {
           "label": "Coca-Cola",
-          "x": 113.46,
-          "y": 104.74,
+          "x": 113.43,
+          "y": 104.71,
           "quadrant": "Leading",
           "tail": [
             [
@@ -13153,15 +13153,15 @@
               105.15
             ],
             [
-              113.46,
-              104.74
+              113.43,
+              104.71
             ]
           ]
         },
         "PEP": {
           "label": "PepsiCo",
-          "x": 99.84,
-          "y": 108.74,
+          "x": 99.8,
+          "y": 108.7,
           "quadrant": "Improving",
           "tail": [
             [
@@ -13265,15 +13265,15 @@
               108.24
             ],
             [
-              99.84,
-              108.74
+              99.8,
+              108.7
             ]
           ]
         },
         "MRK": {
           "label": "Merck",
-          "x": 110.56,
-          "y": 99.96,
+          "x": 110.41,
+          "y": 99.83,
           "quadrant": "Weakening",
           "tail": [
             [
@@ -13377,15 +13377,15 @@
               99.99
             ],
             [
-              110.56,
-              99.96
+              110.41,
+              99.83
             ]
           ]
         },
         "ABBV": {
           "label": "AbbVie",
-          "x": 118.74,
-          "y": 104.0,
+          "x": 118.68,
+          "y": 103.95,
           "quadrant": "Leading",
           "tail": [
             [
@@ -13489,8 +13489,8 @@
               104.89
             ],
             [
-              118.74,
-              104.0
+              118.68,
+              103.95
             ]
           ]
         },
@@ -13608,8 +13608,8 @@
         },
         "DIS": {
           "label": "Disney",
-          "x": 114.81,
-          "y": 109.62,
+          "x": 114.9,
+          "y": 109.71,
           "quadrant": "Leading",
           "tail": [
             [
@@ -13713,15 +13713,15 @@
               109.59
             ],
             [
-              114.81,
-              109.62
+              114.9,
+              109.71
             ]
           ]
         },
         "CSCO": {
           "label": "Cisco",
-          "x": 100.04,
-          "y": 100.1,
+          "x": 100.13,
+          "y": 100.19,
           "quadrant": "Leading",
           "tail": [
             [
@@ -13825,15 +13825,15 @@
               98.47
             ],
             [
-              100.04,
-              100.1
+              100.13,
+              100.19
             ]
           ]
         },
         "GE": {
           "label": "GE Aerospace",
-          "x": 100.37,
-          "y": 105.9,
+          "x": 100.2,
+          "y": 105.71,
           "quadrant": "Leading",
           "tail": [
             [
@@ -13937,15 +13937,15 @@
               105.1
             ],
             [
-              100.37,
-              105.9
+              100.2,
+              105.71
             ]
           ]
         },
         "CAT": {
           "label": "Caterpillar",
-          "x": 76.82,
-          "y": 90.03,
+          "x": 76.8,
+          "y": 90.0,
           "quadrant": "Lagging",
           "tail": [
             [
@@ -14049,15 +14049,15 @@
               89.91
             ],
             [
-              76.82,
-              90.03
+              76.8,
+              90.0
             ]
           ]
         },
         "GS": {
           "label": "Goldman Sachs",
-          "x": 91.02,
-          "y": 98.61,
+          "x": 91.05,
+          "y": 98.64,
           "quadrant": "Lagging",
           "tail": [
             [
@@ -14161,15 +14161,15 @@
               97.44
             ],
             [
-              91.02,
-              98.61
+              91.05,
+              98.64
             ]
           ]
         },
         "MCD": {
           "label": "McDonald's",
-          "x": 100.78,
-          "y": 113.07,
+          "x": 100.63,
+          "y": 112.89,
           "quadrant": "Leading",
           "tail": [
             [
@@ -14273,15 +14273,15 @@
               112.09
             ],
             [
-              100.78,
-              113.07
+              100.63,
+              112.89
             ]
           ]
         },
         "NKE": {
           "label": "Nike",
-          "x": 90.86,
-          "y": 110.11,
+          "x": 90.76,
+          "y": 109.98,
           "quadrant": "Improving",
           "tail": [
             [
@@ -14385,15 +14385,15 @@
               109.52
             ],
             [
-              90.86,
-              110.11
+              90.76,
+              109.98
             ]
           ]
         },
         "INTC": {
           "label": "Intel",
-          "x": 71.96,
-          "y": 74.85,
+          "x": 72.05,
+          "y": 74.95,
           "quadrant": "Lagging",
           "tail": [
             [
@@ -14497,8 +14497,8 @@
               76.08
             ],
             [
-              71.96,
-              74.85
+              72.05,
+              74.95
             ]
           ]
         }
@@ -14511,8 +14511,8 @@
       "points": {
         "TSM": {
           "label": "TSMC (ADR)",
-          "x": 93.97,
-          "y": 92.9,
+          "x": 93.98,
+          "y": 92.91,
           "quadrant": "Lagging",
           "tail": [
             [
@@ -14616,15 +14616,15 @@
               93.35
             ],
             [
-              93.97,
-              92.9
+              93.98,
+              92.91
             ]
           ]
         },
         "ASML": {
           "label": "ASML (Netherlands)",
-          "x": 90.9,
-          "y": 92.52,
+          "x": 90.87,
+          "y": 92.48,
           "quadrant": "Lagging",
           "tail": [
             [
@@ -14728,15 +14728,15 @@
               92.84
             ],
             [
-              90.9,
-              92.52
+              90.87,
+              92.48
             ]
           ]
         },
         "NVO": {
           "label": "Novo Nordisk (ADR)",
-          "x": 95.96,
-          "y": 104.28,
+          "x": 95.84,
+          "y": 104.15,
           "quadrant": "Improving",
           "tail": [
             [
@@ -14840,15 +14840,15 @@
               103.36
             ],
             [
-              95.96,
-              104.28
+              95.84,
+              104.15
             ]
           ]
         },
         "SAP": {
           "label": "SAP (ADR)",
-          "x": 115.01,
-          "y": 101.34,
+          "x": 115.02,
+          "y": 101.35,
           "quadrant": "Leading",
           "tail": [
             [
@@ -14952,15 +14952,15 @@
               102.08
             ],
             [
-              115.01,
-              101.34
+              115.02,
+              101.35
             ]
           ]
         },
         "TM": {
           "label": "Toyota (ADR)",
-          "x": 107.93,
-          "y": 109.61,
+          "x": 107.83,
+          "y": 109.52,
           "quadrant": "Leading",
           "tail": [
             [
@@ -15064,15 +15064,15 @@
               109.7
             ],
             [
-              107.93,
-              109.61
+              107.83,
+              109.52
             ]
           ]
         },
         "SONY": {
           "label": "Sony (ADR)",
-          "x": 115.39,
-          "y": 105.32,
+          "x": 115.32,
+          "y": 105.25,
           "quadrant": "Leading",
           "tail": [
             [
@@ -15176,15 +15176,15 @@
               106.5
             ],
             [
-              115.39,
-              105.32
+              115.32,
+              105.25
             ]
           ]
         },
         "BABA": {
           "label": "Alibaba (ADR)",
-          "x": 84.24,
-          "y": 98.76,
+          "x": 84.18,
+          "y": 98.69,
           "quadrant": "Lagging",
           "tail": [
             [
@@ -15288,15 +15288,15 @@
               99.15
             ],
             [
-              84.24,
-              98.76
+              84.18,
+              98.69
             ]
           ]
         },
         "PDD": {
           "label": "PDD Holdings (ADR)",
-          "x": 97.21,
-          "y": 110.6,
+          "x": 97.14,
+          "y": 110.52,
           "quadrant": "Improving",
           "tail": [
             [
@@ -15400,15 +15400,15 @@
               110.67
             ],
             [
-              97.21,
-              110.6
+              97.14,
+              110.52
             ]
           ]
         },
         "JD": {
           "label": "JD.com (ADR)",
-          "x": 95.52,
-          "y": 103.45,
+          "x": 95.45,
+          "y": 103.37,
           "quadrant": "Improving",
           "tail": [
             [
@@ -15512,15 +15512,15 @@
               102.81
             ],
             [
-              95.52,
-              103.45
+              95.45,
+              103.37
             ]
           ]
         },
         "BIDU": {
           "label": "Baidu (ADR)",
-          "x": 71.25,
-          "y": 97.4,
+          "x": 71.24,
+          "y": 97.39,
           "quadrant": "Lagging",
           "tail": [
             [
@@ -15624,15 +15624,15 @@
               97.04
             ],
             [
-              71.25,
-              97.4
+              71.24,
+              97.39
             ]
           ]
         },
         "TCEHY": {
           "label": "Tencent (US OTC)",
-          "x": 86.31,
-          "y": 99.36,
+          "x": 86.24,
+          "y": 99.27,
           "quadrant": "Lagging",
           "tail": [
             [
@@ -15736,15 +15736,15 @@
               99.08
             ],
             [
-              86.31,
-              99.36
+              86.24,
+              99.27
             ]
           ]
         },
         "SHEL": {
           "label": "Shell (ADR)",
-          "x": 110.74,
-          "y": 101.23,
+          "x": 110.65,
+          "y": 101.15,
           "quadrant": "Leading",
           "tail": [
             [
@@ -15848,15 +15848,15 @@
               101.44
             ],
             [
-              110.74,
-              101.23
+              110.65,
+              101.15
             ]
           ]
         },
         "AZN": {
           "label": "AstraZeneca (ADR)",
-          "x": 102.42,
-          "y": 109.64,
+          "x": 102.28,
+          "y": 109.49,
           "quadrant": "Leading",
           "tail": [
             [
@@ -15960,15 +15960,15 @@
               109.79
             ],
             [
-              102.42,
-              109.64
+              102.28,
+              109.49
             ]
           ]
         },
         "HSBC": {
           "label": "HSBC (ADR)",
           "x": 93.14,
-          "y": 95.84,
+          "y": 95.85,
           "quadrant": "Lagging",
           "tail": [
             [
@@ -16073,14 +16073,14 @@
             ],
             [
               93.14,
-              95.84
+              95.85
             ]
           ]
         },
         "NVS": {
           "label": "Novartis (ADR)",
-          "x": 103.5,
-          "y": 106.67,
+          "x": 103.39,
+          "y": 106.55,
           "quadrant": "Leading",
           "tail": [
             [
@@ -16184,15 +16184,15 @@
               107.26
             ],
             [
-              103.5,
-              106.67
+              103.39,
+              106.55
             ]
           ]
         },
         "HDB": {
           "label": "HDFC Bank (ADR)",
-          "x": 106.52,
-          "y": 115.0,
+          "x": 106.43,
+          "y": 114.9,
           "quadrant": "Leading",
           "tail": [
             [
@@ -16296,15 +16296,15 @@
               114.96
             ],
             [
-              106.52,
-              115.0
+              106.43,
+              114.9
             ]
           ]
         },
         "INFY": {
           "label": "Infosys (ADR)",
-          "x": 105.0,
-          "y": 111.54,
+          "x": 104.88,
+          "y": 111.41,
           "quadrant": "Leading",
           "tail": [
             [
@@ -16408,15 +16408,15 @@
               111.7
             ],
             [
-              105.0,
-              111.54
+              104.88,
+              111.41
             ]
           ]
         },
         "MELI": {
           "label": "MercadoLibre",
-          "x": 91.73,
-          "y": 97.83,
+          "x": 91.75,
+          "y": 97.84,
           "quadrant": "Lagging",
           "tail": [
             [
@@ -16520,15 +16520,15 @@
               97.97
             ],
             [
-              91.73,
-              97.83
+              91.75,
+              97.84
             ]
           ]
         },
         "SE": {
           "label": "Sea Ltd",
-          "x": 82.58,
-          "y": 93.55,
+          "x": 82.51,
+          "y": 93.47,
           "quadrant": "Lagging",
           "tail": [
             [
@@ -16632,15 +16632,15 @@
               92.21
             ],
             [
-              82.58,
-              93.55
+              82.51,
+              93.47
             ]
           ]
         },
         "SHOP": {
           "label": "Shopify",
-          "x": 116.68,
-          "y": 102.73,
+          "x": 116.59,
+          "y": 102.65,
           "quadrant": "Leading",
           "tail": [
             [
@@ -16744,15 +16744,15 @@
               102.84
             ],
             [
-              116.68,
-              102.73
+              116.59,
+              102.65
             ]
           ]
         },
         "SPOT": {
           "label": "Spotify",
-          "x": 117.03,
-          "y": 110.11,
+          "x": 117.02,
+          "y": 110.1,
           "quadrant": "Leading",
           "tail": [
             [
@@ -16856,8 +16856,8 @@
               109.53
             ],
             [
-              117.03,
-              110.11
+              117.02,
+              110.1
             ]
           ]
         }
@@ -16870,8 +16870,8 @@
       "points": {
         "AMD": {
           "label": "Advanced Micro Devices",
-          "x": 104.3,
-          "y": 85.29,
+          "x": 104.47,
+          "y": 85.43,
           "quadrant": "Weakening",
           "tail": [
             [
@@ -16975,15 +16975,15 @@
               86.65
             ],
             [
-              104.3,
-              85.29
+              104.47,
+              85.43
             ]
           ]
         },
         "NVDA": {
           "label": "NVIDIA",
-          "x": 84.32,
-          "y": 86.37,
+          "x": 84.41,
+          "y": 86.46,
           "quadrant": "Lagging",
           "tail": [
             [
@@ -17087,15 +17087,15 @@
               87.61
             ],
             [
-              84.32,
-              86.37
+              84.41,
+              86.46
             ]
           ]
         },
         "MU": {
           "label": "Micron Technology",
-          "x": 95.97,
-          "y": 85.12,
+          "x": 96.03,
+          "y": 85.17,
           "quadrant": "Lagging",
           "tail": [
             [
@@ -17199,15 +17199,15 @@
               84.22
             ],
             [
-              95.97,
-              85.12
+              96.03,
+              85.17
             ]
           ]
         },
         "AVGO": {
           "label": "Broadcom",
-          "x": 90.52,
-          "y": 100.8,
+          "x": 90.47,
+          "y": 100.75,
           "quadrant": "Improving",
           "tail": [
             [
@@ -17311,15 +17311,15 @@
               99.34
             ],
             [
-              90.52,
-              100.8
+              90.47,
+              100.75
             ]
           ]
         },
         "MRVL": {
           "label": "Marvell Technology",
-          "x": 86.35,
-          "y": 78.56,
+          "x": 86.48,
+          "y": 78.68,
           "quadrant": "Lagging",
           "tail": [
             [
@@ -17423,15 +17423,15 @@
               79.65
             ],
             [
-              86.35,
-              78.56
+              86.48,
+              78.68
             ]
           ]
         },
         "INTC": {
           "label": "Intel",
-          "x": 71.96,
-          "y": 74.85,
+          "x": 72.05,
+          "y": 74.95,
           "quadrant": "Lagging",
           "tail": [
             [
@@ -17535,15 +17535,15 @@
               76.08
             ],
             [
-              71.96,
-              74.85
+              72.05,
+              74.95
             ]
           ]
         },
         "TSM": {
           "label": "TSMC (ADR)",
-          "x": 93.97,
-          "y": 92.9,
+          "x": 93.98,
+          "y": 92.91,
           "quadrant": "Lagging",
           "tail": [
             [
@@ -17647,15 +17647,15 @@
               93.35
             ],
             [
-              93.97,
-              92.9
+              93.98,
+              92.91
             ]
           ]
         },
         "AMAT": {
           "label": "Applied Materials",
-          "x": 78.81,
-          "y": 86.57,
+          "x": 78.8,
+          "y": 86.56,
           "quadrant": "Lagging",
           "tail": [
             [
@@ -17759,15 +17759,15 @@
               88.09
             ],
             [
-              78.81,
-              86.57
+              78.8,
+              86.56
             ]
           ]
         },
         "ADI": {
           "label": "Analog Devices",
-          "x": 98.87,
-          "y": 97.32,
+          "x": 98.88,
+          "y": 97.33,
           "quadrant": "Lagging",
           "tail": [
             [
@@ -17871,15 +17871,15 @@
               98.3
             ],
             [
-              98.87,
-              97.32
+              98.88,
+              97.33
             ]
           ]
         },
         "KLAC": {
           "label": "KLA Corp",
-          "x": 81.29,
-          "y": 91.49,
+          "x": 81.25,
+          "y": 91.45,
           "quadrant": "Lagging",
           "tail": [
             [
@@ -17983,8 +17983,8 @@
               91.81
             ],
             [
-              81.29,
-              91.49
+              81.25,
+              91.45
             ]
           ]
         },
@@ -18102,8 +18102,8 @@
         },
         "TXN": {
           "label": "Texas Instruments",
-          "x": 105.04,
-          "y": 100.22,
+          "x": 105.06,
+          "y": 100.24,
           "quadrant": "Leading",
           "tail": [
             [
@@ -18207,8 +18207,8 @@
               100.82
             ],
             [
-              105.04,
-              100.22
+              105.06,
+              100.24
             ]
           ]
         },
@@ -18326,8 +18326,8 @@
         },
         "MPWR": {
           "label": "Monolithic Power Systems",
-          "x": 94.95,
-          "y": 101.27,
+          "x": 95.02,
+          "y": 101.35,
           "quadrant": "Improving",
           "tail": [
             [
@@ -18431,15 +18431,15 @@
               101.18
             ],
             [
-              94.95,
-              101.27
+              95.02,
+              101.35
             ]
           ]
         },
         "TER": {
           "label": "Teradyne",
-          "x": 74.43,
-          "y": 82.82,
+          "x": 74.5,
+          "y": 82.89,
           "quadrant": "Lagging",
           "tail": [
             [
@@ -18543,15 +18543,15 @@
               83.67
             ],
             [
-              74.43,
-              82.82
+              74.5,
+              82.89
             ]
           ]
         },
         "QCOM": {
           "label": "Qualcomm",
-          "x": 96.76,
-          "y": 96.83,
+          "x": 96.87,
+          "y": 96.94,
           "quadrant": "Lagging",
           "tail": [
             [
@@ -18655,15 +18655,15 @@
               96.34
             ],
             [
-              96.76,
-              96.83
+              96.87,
+              96.94
             ]
           ]
         },
         "ASML": {
           "label": "ASML Holding",
-          "x": 90.9,
-          "y": 92.52,
+          "x": 90.87,
+          "y": 92.48,
           "quadrant": "Lagging",
           "tail": [
             [
@@ -18767,15 +18767,15 @@
               92.84
             ],
             [
-              90.9,
-              92.52
+              90.87,
+              92.48
             ]
           ]
         },
         "ALAB": {
           "label": "Astera Labs",
-          "x": 83.05,
-          "y": 79.88,
+          "x": 83.29,
+          "y": 80.11,
           "quadrant": "Lagging",
           "tail": [
             [
@@ -18879,15 +18879,15 @@
               81.6
             ],
             [
-              83.05,
-              79.88
+              83.29,
+              80.11
             ]
           ]
         },
         "MCHP": {
           "label": "Microchip Technology",
-          "x": 84.77,
-          "y": 95.07,
+          "x": 84.75,
+          "y": 95.05,
           "quadrant": "Lagging",
           "tail": [
             [
@@ -18991,15 +18991,15 @@
               95.29
             ],
             [
-              84.77,
-              95.07
+              84.75,
+              95.05
             ]
           ]
         },
         "CRDO": {
           "label": "Credo Technology",
-          "x": 68.75,
-          "y": 77.52,
+          "x": 68.78,
+          "y": 77.55,
           "quadrant": "Lagging",
           "tail": [
             [
@@ -19103,15 +19103,15 @@
               81.78
             ],
             [
-              68.75,
-              77.52
+              68.78,
+              77.55
             ]
           ]
         },
         "ON": {
           "label": "ON Semiconductor",
           "x": 82.28,
-          "y": 96.25,
+          "y": 96.26,
           "quadrant": "Lagging",
           "tail": [
             [
@@ -19216,14 +19216,14 @@
             ],
             [
               82.28,
-              96.25
+              96.26
             ]
           ]
         },
         "ASX": {
           "label": "ASE Technology (ADR)",
-          "x": 97.57,
-          "y": 87.24,
+          "x": 97.62,
+          "y": 87.29,
           "quadrant": "Lagging",
           "tail": [
             [
@@ -19327,15 +19327,15 @@
               88.32
             ],
             [
-              97.57,
-              87.24
+              97.62,
+              87.29
             ]
           ]
         },
         "ENTG": {
           "label": "Entegris",
-          "x": 100.92,
-          "y": 98.87,
+          "x": 101.16,
+          "y": 99.11,
           "quadrant": "Weakening",
           "tail": [
             [
@@ -19439,15 +19439,15 @@
               99.72
             ],
             [
-              100.92,
-              98.87
+              101.16,
+              99.11
             ]
           ]
         },
         "MTSI": {
           "label": "MACOM Technology",
-          "x": 81.44,
-          "y": 91.63,
+          "x": 81.55,
+          "y": 91.76,
           "quadrant": "Lagging",
           "tail": [
             [
@@ -19551,15 +19551,15 @@
               92.44
             ],
             [
-              81.44,
-              91.63
+              81.55,
+              91.76
             ]
           ]
         },
         "UMC": {
           "label": "United Microelectronics (ADR)",
-          "x": 86.23,
-          "y": 78.03,
+          "x": 86.22,
+          "y": 78.02,
           "quadrant": "Lagging",
           "tail": [
             [
@@ -19663,15 +19663,15 @@
               78.88
             ],
             [
-              86.23,
-              78.03
+              86.22,
+              78.02
             ]
           ]
         },
         "ARM": {
           "label": "Arm Holdings",
-          "x": 76.4,
-          "y": 79.76,
+          "x": 76.44,
+          "y": 79.8,
           "quadrant": "Lagging",
           "tail": [
             [
@@ -19775,15 +19775,15 @@
               79.98
             ],
             [
-              76.4,
-              79.76
+              76.44,
+              79.8
             ]
           ]
         },
         "STM": {
           "label": "STMicroelectronics",
-          "x": 83.74,
-          "y": 92.47,
+          "x": 83.78,
+          "y": 92.53,
           "quadrant": "Lagging",
           "tail": [
             [
@@ -19887,15 +19887,15 @@
               91.92
             ],
             [
-              83.74,
-              92.47
+              83.78,
+              92.53
             ]
           ]
         },
         "SWKS": {
           "label": "Skyworks Solutions",
-          "x": 115.5,
-          "y": 98.15,
+          "x": 115.48,
+          "y": 98.12,
           "quadrant": "Weakening",
           "tail": [
             [
@@ -19999,15 +19999,15 @@
               96.51
             ],
             [
-              115.5,
-              98.15
+              115.48,
+              98.12
             ]
           ]
         },
         "NVMI": {
           "label": "Nova Ltd",
-          "x": 75.45,
-          "y": 99.51,
+          "x": 75.51,
+          "y": 99.59,
           "quadrant": "Lagging",
           "tail": [
             [
@@ -20111,15 +20111,15 @@
               98.27
             ],
             [
-              75.45,
-              99.51
+              75.51,
+              99.59
             ]
           ]
         },
         "RMBS": {
           "label": "Rambus",
-          "x": 78.15,
-          "y": 94.6,
+          "x": 78.29,
+          "y": 94.77,
           "quadrant": "Lagging",
           "tail": [
             [
@@ -20223,8 +20223,8 @@
               95.12
             ],
             [
-              78.15,
-              94.6
+              78.29,
+              94.77
             ]
           ]
         }
@@ -20237,8 +20237,8 @@
       "points": {
         "MU": {
           "label": "Micron Technology",
-          "x": 95.97,
-          "y": 85.12,
+          "x": 96.03,
+          "y": 85.17,
           "quadrant": "Lagging",
           "tail": [
             [
@@ -20342,15 +20342,15 @@
               84.22
             ],
             [
-              95.97,
-              85.12
+              96.03,
+              85.17
             ]
           ]
         },
         "SNDK": {
           "label": "SanDisk",
-          "x": 69.12,
-          "y": 71.14,
+          "x": 69.21,
+          "y": 71.24,
           "quadrant": "Lagging",
           "tail": [
             [
@@ -20454,15 +20454,15 @@
               71.98
             ],
             [
-              69.12,
-              71.14
+              69.21,
+              71.24
             ]
           ]
         },
         "STX": {
           "label": "Seagate Technology",
-          "x": 77.47,
-          "y": 82.22,
+          "x": 77.67,
+          "y": 82.43,
           "quadrant": "Lagging",
           "tail": [
             [
@@ -20566,15 +20566,15 @@
               81.26
             ],
             [
-              77.47,
-              82.22
+              77.67,
+              82.43
             ]
           ]
         },
         "WDC": {
           "label": "Western Digital",
-          "x": 74.37,
-          "y": 89.5,
+          "x": 74.54,
+          "y": 89.71,
           "quadrant": "Lagging",
           "tail": [
             [
@@ -20678,8 +20678,8 @@
               86.78
             ],
             [
-              74.37,
-              89.5
+              74.54,
+              89.71
             ]
           ]
         }
