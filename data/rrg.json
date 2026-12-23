@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-22T12:24:00+00:00",
+  "generated_at_utc": "2026-12-23T11:58:41+00:00",
   "note": "Approximate Relative Rotation Graph (weekly closes). RS-Ratio = 100 x SMA10/SMA40 of price/benchmark; RS-Momentum = RS-Ratio vs 4 weeks ago. Educational use only, not investment advice.",
   "tail_weeks": 26,
   "groups": {
@@ -15743,8 +15743,8 @@
         },
         "SHEL": {
           "label": "Shell (ADR)",
-          "x": 110.13,
-          "y": 100.41,
+          "x": 110.31,
+          "y": 100.58,
           "quadrant": "Leading",
           "tail": [
             [
@@ -15848,8 +15848,8 @@
               101.22
             ],
             [
-              110.13,
-              100.41
+              110.31,
+              100.58
             ]
           ]
         },
